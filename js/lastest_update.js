@@ -54,7 +54,7 @@ const rainfallMeterText = document.getElementById("rainfall_meter_text");
 
 
 /* ==========================================
-   3. REGION SETTINGS AND LOADING STATE
+   REGION SETTINGS AND LOADING STATE
 ========================================== */
 
 const centralRegions = ["sagaing", "magway"];
@@ -63,7 +63,7 @@ let isLoading = false;
 
 
 /* ==========================================
-   4. GET RAINFALL DATA
+   GET RAINFALL DATA
 ========================================== */
 
 async function getRainfallData() {
@@ -94,7 +94,7 @@ async function getRainfallData() {
 
 
     /* ==========================================
-       5. FETCH WEATHER DATA FROM THE API
+       FETCH WEATHER DATA FROM THE API
     ========================================== */
 
     try {
@@ -117,7 +117,7 @@ async function getRainfallData() {
 
 
         /* ==========================================
-           6. FIND THE MOST RECENT 24 HOURS OF RAINFALL
+         FIND THE MOST RECENT 24 HOURS OF RAINFALL
         ========================================== */
 
         const currentTime = data.current.time;
@@ -136,7 +136,7 @@ async function getRainfallData() {
 
 
         /* ==========================================
-           7. CALCULATE TOTAL 24-HOUR RAINFALL
+           CALCULATE TOTAL 24-HOUR RAINFALL
         ========================================== */
 
         const totalRainfall = recentRainfall.reduce((total, value) => total + value, 0 );
@@ -145,7 +145,7 @@ async function getRainfallData() {
 
 
         /* ==========================================
-           8. SET THE HEAVY-RAINFALL THRESHOLD
+           SET THE HEAVY-RAINFALL THRESHOLD
         ========================================== */
 
         let heavyRainfallThreshold;
@@ -160,7 +160,7 @@ async function getRainfallData() {
 
 
         /* ==========================================
-           9. CALCULATE THE RAINFALL PERCENTAGE
+           CALCULATE THE RAINFALL PERCENTAGE
         ========================================== */
 
         const percentage = (totalRainfall / heavyRainfallThreshold) * 100;
@@ -177,7 +177,7 @@ async function getRainfallData() {
 
 
         /* ==========================================
-           10. UPDATE THE FLOOD-RISK STATUS DISPLAY
+           UPDATE THE FLOOD-RISK STATUS DISPLAY
         ========================================== */
 
         const statusCard = document.querySelector(".alert_panel");
@@ -204,7 +204,7 @@ async function getRainfallData() {
 
 
         /* ==========================================
-           11. DISPLAY CURRENT PRECIPITATION AND TIME
+           DISPLAY CURRENT PRECIPITATION AND TIME
         ========================================== */
 
         const precipitation = data.current.precipitation;
@@ -215,7 +215,7 @@ async function getRainfallData() {
 
 
     /* ==========================================
-       12. HANDLE ERRORS
+       HANDLE ERRORS
     ========================================== */
 
     } catch (error) {
@@ -227,7 +227,7 @@ async function getRainfallData() {
 
 
     /* ==========================================
-       13. RESET LOADING STATE
+       RESET LOADING STATE
     ========================================== */
 
     } finally {
@@ -238,7 +238,7 @@ async function getRainfallData() {
 
 
 /* ==========================================
-   14. INITIAL LOAD AND EVENT LISTENERS
+   INITIAL LOAD AND EVENT LISTENERS
 ========================================== */
 
 // Load rainfall data when the page opens

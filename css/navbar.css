@@ -18,6 +18,26 @@
     z-index: 10;
 }
 
+/* Default: hide logged-in controls */
+#loggedInControls,
+#af_sign_in {
+    display: none;
+}
+
+/* When the user is already logged in */
+.logged-in #loggedOutControls,
+.logged-in #bf_sign_in {
+    display: none !important;
+}
+
+.logged-in #loggedInControls {
+    display: block;
+}
+
+.logged-in #af_sign_in {
+    display: list-item;
+}
+
 .flood-brand {
     display: flex;
     align-items: center;
