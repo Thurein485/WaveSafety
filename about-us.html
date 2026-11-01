@@ -1,132 +1,488 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us | WaveSafety</title>
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
 
     <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/about-us.css">
-</head>
+    <link rel="stylesheet" href="/css/about-us.css" />
+  </head>
 
-<body>
+  <body>
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="hero-label">A FLOOD AWARENESS PROJECT</span>
 
-    <main class="container py-5">
+            <h1>
+              When water rises,<br />
+              <span>knowledge matters.</span>
+            </h1>
 
-        <!-- Mission -->
-        <section class="row align-items-center g-0 mb-5">
-            <div class="col-4 col-md-3">
-                <div class="purpose-icon">
-                    <i class="bi bi-clipboard-check"></i>
-                </div>
+            <p>Floods can change lives in moments. Understanding the risks and knowing how to prepare can make a difference. We are here to make that knowledge accessible to everyone.</p>
+
+            <div class="hero-links">
+              <a href="#why-us" class="hero-button">
+                Discover our purpose
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+
+              <a href="#members" class="hero-secondary"> Meet our team </a>
             </div>
+          </div>
 
-            <div class="col-8 col-md-9">
-                <div class="purpose-content">
-                    <h2>Our Mission</h2>
-                    <p>
-                        Our mission is to raise awareness about flood risks and
-                        provide people with useful information to help them
-                        prepare for floods and stay safe during emergencies.
-                    </p>
-                </div>
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <div class="water-circle circle-one"></div>
+              <div class="water-circle circle-two"></div>
+              <div class="water-circle circle-three"></div>
+
+              <div class="hero-visual-text">
+                <i class="bi bi-water"></i>
+                <h2>Knowledge<br />is protection.</h2>
+                <span>UNDERSTAND · PREPARE · PROTECT</span>
+              </div>
+
+              <div class="hero-note">
+                <i class="bi bi-arrow-down-right"></i>
+                <span>Start with awareness</span>
+              </div>
             </div>
-        </section>
-
-        <!-- Vision -->
-        <section class="row align-items-center g-0 mb-5">
-            <div class="col-4 col-md-3">
-                <div class="purpose-icon">
-                    <i class="bi bi-eye-fill"></i>
-                </div>
-            </div>
-
-            <div class="col-8 col-md-9">
-                <div class="purpose-content">
-                    <h2>Our Vision</h2>
-                    <p>
-                        We envision communities that are better informed,
-                        prepared, and resilient against flooding through
-                        accessible knowledge and awareness.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Who We Are -->
-        <section class="row align-items-center g-4 my-5 py-4">
-            <div class="col-md-6">
-                <h2 class="section-heading">Who We Are?</h2>
-                <p>
-                    We are a team of students who want to make flood safety
-                    information easier to understand and access. Through
-                    WaveSafety, we aim to help communities learn about flood
-                    risks, recognise warning signs, and understand important
-                    safety measures.
-                </p>
-            </div>
-
-            <div class="col-md-6">
-                <img src="images/team.jpg" alt="WaveSafety team"
-                     class="img-fluid team-image">
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Members Section -->
-    <section class="members-section">
-
-        <h2 class="members-title">Meet Our Members</h2>
-
-        <div class="members-carousel">
-
-            <button class="member-arrow prev-btn" aria-label="Previous member">
-                <i class="bi bi-chevron-left"></i>
-            </button>
-
-            <div class="members-track">
-
-                <div class="member-card">
-                    <img src="images/member1.jpg" alt="Shin Phone Thant">
-                    <span class="member-role">Developer</span>
-                    <h3>Shin Phone Thant</h3>
-                </div>
-
-                <div class="member-card">
-                    <img src="images/member2.jpg" alt="Saw Lukey Lay Thar Wah">
-                    <span class="member-role">Developer</span>
-                    <h3>Saw Lukey Lay Thar Wah</h3>
-                </div>
-
-                <div class="member-card">
-                    <img src="images/member3.jpg" alt="Thurein Lin Thant">
-                    <span class="member-role">Developer</span>
-                    <h3>Thurein Lin Thant</h3>
-                </div>
-
-            </div>
-
-            <button class="member-arrow next-btn" aria-label="Next member">
-                <i class="bi bi-chevron-right"></i>
-            </button>
-
+          </div>
         </div>
-
+      </div>
     </section>
 
-    <!-- Bootstrap JS -->
+    <!-- Why We Exist -->
+    <section class="section-padding" id="why-us">
+      <div class="container">
+        <div class="section-heading">
+          <span>OUR PURPOSE</span>
+          <h2>Why Does WaveSafety Exist?</h2>
+          <p>Because being prepared can make a difference.</p>
+        </div>
+
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img src="/image/flood awareness.jpeg" alt="Flood awareness" class="img-fluid section-image" />
+          </div>
+
+          <div class="col-lg-6">
+            <h3 class="content-heading">Turning information into preparation.</h3>
+
+            <p class="section-description">
+              Flooding can affect homes, schools, roads, and entire communities. However, people may not always know how to recognise warning signs or what to do before and during a flood.
+            </p>
+
+            <p class="section-description">
+              That is why we created WaveSafety. We want to make flood-related information easier to understand and accessible to everyone. By sharing useful knowledge and practical safety guidance,
+              we hope to encourage people to become more prepared.
+            </p>
+
+            <div class="why-highlight">
+              <i class="bi bi-lightbulb-fill"></i>
+              <div>
+                <h5>Our Belief</h5>
+                <p>Everyone deserves access to information that can help them stay safe.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="section-padding soft-section">
+      <div class="container">
+        <div class="section-heading">
+          <span>HOW WE HELP</span>
+          <h2>What We Do</h2>
+          <p>We make important flood safety information easier to learn and understand.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="what-card">
+              <i class="bi bi-cloud-rain-heavy-fill"></i>
+              <h4>Flood Awareness</h4>
+              <p>Learn about flooding, its causes, possible impacts, and the risks it can bring to communities.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="what-card">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              <h4>Warning Signs</h4>
+              <p>Understand important warning signs and learn why recognising them early matters.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="what-card">
+              <i class="bi bi-shield-fill-check"></i>
+              <h4>Safety Guidance</h4>
+              <p>Explore practical information about preparing for floods and staying safe during emergencies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission and Vision -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-heading">
+          <span>WHAT DRIVES US</span>
+          <h2>Our Mission & Vision</h2>
+          <p>The values and goals behind WaveSafety.</p>
+        </div>
+
+        <div class="purpose-row">
+          <div class="purpose-icon">
+            <i class="bi bi-bullseye"></i>
+          </div>
+
+          <div class="purpose-content">
+            <span>01 / OUR MISSION</span>
+            <h3>Making Knowledge Accessible.</h3>
+            <p>Our mission is to raise awareness about flood risks and provide people with useful information to help them prepare for floods and stay safe during emergencies.</p>
+          </div>
+        </div>
+
+        <div class="purpose-row">
+          <div class="purpose-icon">
+            <i class="bi bi-eye-fill"></i>
+          </div>
+
+          <div class="purpose-content">
+            <span>02 / OUR VISION</span>
+            <h3>A Future with Safer Communities.</h3>
+            <p>We envision communities that are better informed, prepared, and resilient against flooding through accessible knowledge and awareness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section class="section-padding soft-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="section-label">THE PEOPLE BEHIND THE PROJECT</span>
+            <h2 class="content-heading">Who Are We?</h2>
+
+            <p class="section-description">We are a team of students who share an interest in using technology and information to make a positive difference.</p>
+
+            <p class="section-description">
+              Through WaveSafety, we aim to make flood safety information easier to access and understand. Each member contributes ideas, creativity, and skills to help bring this project to life.
+            </p>
+
+            <a href="#members" class="text-link"> Meet the team <i class="bi bi-arrow-right"></i> </a>
+          </div>
+
+          <div class="col-lg-6">
+            <img src="/images/team.jpg" alt="WaveSafety team" class="img-fluid section-image" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section class="members-section section-padding" id="members">
+      <div class="container">
+        <div class="section-heading">
+          <span>THE TEAM</span>
+          <h2>Meet Our Members</h2>
+          <p>The people working together to bring WaveSafety to life.</p>
+        </div>
+
+        <div class="members-carousel">
+          <button class="member-arrow prev-btn" aria-label="Previous member">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <div class="members-track">
+            <div class="member-card">
+              <img src="/image/indi pic.jpg" alt="Shin Phone Thant" />
+              <span class="member-role">Developer</span>
+              <h3>Shin Phone Thant</h3>
+            </div>
+
+            <div class="member-card">
+              <img src="/image/lukey pic.jpg" alt="Saw Lukey Lay Thar Wah" />
+              <span class="member-role">Developer</span>
+              <h3>Saw Lukey Lay Thar Wah</h3>
+            </div>
+
+            <div class="member-card">
+              <img src="/image/thurein.jpg" alt="Thurein Lin Thant" />
+              <span class="member-role">Developer</span>
+              <h3>Thurein Lin Thant</h3>
+            </div>
+          </div>
+
+          <button class="member-arrow next-btn" aria-label="Next member">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <p class="member-hint">
+          <i class="bi bi-hand-index-thumb"></i>
+          Click on a member to bring them to the centre.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding soft-section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span>GOT QUESTIONS?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Find answers to some common questions about WaveSafety.</p>
+        </div>
+
+        <div class="accordion faq-container" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">What is WaveSafety?</button>
+            </h2>
+
+            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">WaveSafety is a flood-awareness website designed to help people understand flood risks, recognise warning signs, and learn about safety measures.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">Why was WaveSafety created?</button>
+            </h2>
+
+            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We created WaveSafety to make flood-related information easier to access and understand. We believe awareness and preparation are important parts of community safety.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">Who can use this website?</button>
+            </h2>
+
+            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Anyone interested in learning about floods and flood safety can explore WaveSafety.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">Does WaveSafety provide real-time flood alerts?</button>
+            </h2>
+
+            <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                WaveSafety is primarily an educational and awareness platform. Visitors should also follow official weather warnings and emergency announcements for real-time updates.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFive">How can I contact the WaveSafety team?</button>
+            </h2>
+
+            <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">You can reach us through the contact form at the bottom of this page.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section-padding" id="reviews">
+      <div class="container">
+        <div class="section-heading">
+          <span>YOUR VOICE MATTERS</span>
+          <h2>What People Say</h2>
+          <p>Share your experience and help us improve WaveSafety.</p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <div class="review-form-card">
+              <h3>Leave a Review</h3>
+
+              <form id="reviewForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="reviewName" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="reviewName" placeholder="Your name" maxlength="40" required />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="reviewRole" class="form-label"> Role (optional) </label>
+                    <input type="text" class="form-control" id="reviewRole" placeholder="Student / Volunteer" maxlength="40" />
+                  </div>
+
+                  <div class="col-12">
+                    <label for="reviewRating" class="form-label"> Your Rating </label>
+                    <select class="form-select" id="reviewRating">
+                      <option value="5">★★★★★ (5)</option>
+                      <option value="4">★★★★☆ (4)</option>
+                      <option value="3">★★★☆☆ (3)</option>
+                      <option value="2">★★☆☆☆ (2)</option>
+                      <option value="1">★☆☆☆☆ (1)</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="reviewMessage" class="form-label"> Your Review </label>
+                    <textarea class="form-control" id="reviewMessage" rows="5" placeholder="Share your experience..." maxlength="500" required></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <button type="submit" class="submit-button">
+                      Submit Review
+                      <i class="bi bi-arrow-right"></i>
+                    </button>
+                    <p id="reviewMessageStatus" class="form-status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="reviews-list-header">
+              <div>
+                <h3>Latest Reviews</h3>
+                <p id="reviewCount">0 reviews</p>
+              </div>
+
+              <div class="sort-wrapper">
+                <label for="reviewSort">Sort</label>
+                <select id="reviewSort" class="form-select">
+                  <option value="newest">Newest</option>
+                  <option value="highest">Highest rating</option>
+                  <option value="lowest">Lowest rating</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="reviewsList" class="reviews-list">
+              <div class="empty-reviews">
+                <i class="bi bi-chat-square-heart"></i>
+                <h4>No reviews yet</h4>
+                <p>Be the first to share your experience!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-padding soft-section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span>LET'S CONNECT</span>
+          <h2>Get in Touch</h2>
+          <p>Have a question, suggestion, or feedback? We would love to hear from you.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="contact-info-card">
+              <span>CONTACT WAVESAFETY</span>
+              <h3>Let's make communities safer together.</h3>
+              <p>Your thoughts and suggestions can help us make this project better.</p>
+
+              <div class="contact-detail">
+                <i class="bi bi-envelope-fill"></i>
+                <div>
+                  <h5>Email</h5>
+                  <a href="mailto:your-email@example.com"> your-email@example.com </a>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <i class="bi bi-chat-dots-fill"></i>
+                <div>
+                  <h5>Feedback</h5>
+                  <p>Share your ideas and suggestions with us.</p>
+                </div>
+              </div>
+
+              <i class="bi bi-water contact-decoration"></i>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="contact-form-card">
+              <h3>Send Us a Message</h3>
+
+              <form id="contactForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label"> Your Name </label>
+                    <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label"> Email Address </label>
+                    <input type="email" id="contactEmail" class="form-control" placeholder="Enter your email" required />
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactSubject" class="form-label"> Subject </label>
+                    <input type="text" id="contactSubject" class="form-control" placeholder="What is your message about?" required />
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label"> Message </label>
+                    <textarea id="contactMessage" class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <button type="submit" class="submit-button">
+                      Send Message
+                      <i class="bi bi-send-fill"></i>
+                    </button>
+                    <p id="contactStatus" class="form-status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="final-cta">
+      <div class="container">
+        <i class="bi bi-shield-check"></i>
+        <h2>Awareness Starts With You.</h2>
+        <p>Learn, prepare, and share knowledge. Together, we can build safer communities.</p>
+        <a href="#why-us" class="hero-button"> Explore WaveSafety <i class="bi bi-arrow-up-right"></i> </a>
+      </div>
+    </section>
+
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Members JS -->
-    <script src="js/members.js"></script>
-
-</body>
+    <!-- Custom JavaScript -->
+    <script src="/js/about-us.js"></script>
+  </body>
 </html>
