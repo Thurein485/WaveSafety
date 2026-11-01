@@ -25,7 +25,7 @@ updateClock();
 setInterval(updateClock, 1000);
 
 
-/* Safety tips for the dashboard */
+// Safety tips for the dashboard
 const safetyTips = [
     {
         title: "Prepare an emergency bag",
@@ -68,7 +68,7 @@ if (nextTipButton) {
 }
 
 
-/* Action cards and tip panels */
+// Action cards and tip panels 
 const actionCards = document.querySelectorAll(".action-card");
 const tipPanels = document.querySelectorAll(".tip-panel");
 const closeButtons = document.querySelectorAll(".close-panel");
@@ -124,7 +124,7 @@ closeButtons.forEach(function (button) {
 });
 
 
-/* Checklist, progress, points, and rewards */
+// Checklist, progress, points, and rewards
 const checkboxes = document.querySelectorAll(".prep-check");
 const progressPercent = document.getElementById("progress-percent");
 const progressCount = document.getElementById("progress-count");
@@ -137,7 +137,7 @@ const storageName = "waveSafetyPreparedness";
 let toastTimer;
 
 
-/* Toast notifications */
+// Toast notifications 
 function showToast(message) {
     const toast = document.getElementById("toast-message");
     const toastText = document.getElementById("toast-text");
@@ -155,7 +155,7 @@ function showToast(message) {
 }
 
 
-/* Save completed checklist tasks */
+// Save completed checklist tasks 
 function saveChecklist() {
     const completedTasks = [];
 
@@ -173,7 +173,7 @@ function saveChecklist() {
 }
 
 
-/* Update checklist progress and rewards */
+// Update checklist progress and rewards
 function updateProgress() {
     let completed = 0;
 
@@ -205,7 +205,7 @@ function updateProgress() {
         progressRing.style.background = "conic-gradient(#2a4700 " + degrees + "deg, #e7ecdf " + degrees + "deg)";
     }
 
-    /* Progress message */
+    // Progress message 
     if (progressMessage) {
         if (total === 0) {
             progressMessage.textContent = "No checklist tasks found.";
@@ -220,7 +220,7 @@ function updateProgress() {
         }
     }
 
-    /* Points */
+    // Points 
     const pointsTotal = document.getElementById("points-total");
     const pointsBar = document.getElementById("points-bar");
     const pointsNext = document.getElementById("points-next");
@@ -233,7 +233,7 @@ function updateProgress() {
         pointsBar.style.width = (points / 80 * 100) + "%";
     }
 
-    /* Reward information */
+    // Reward information 
     const rewardCard = document.getElementById("reward-card");
     const rewardIcon = document.getElementById("reward-icon");
     const rewardLabel = document.getElementById("reward-label");
@@ -277,7 +277,7 @@ function updateProgress() {
 }
 
 
-/* Load saved checklist tasks */
+// Load saved checklist tasks
 function loadChecklist() {
     let savedTasks = null;
 
@@ -310,7 +310,7 @@ function loadChecklist() {
 }
 
 
-/* Listen for checklist changes */
+// Listen for checklist changes 
 checkboxes.forEach(function (checkbox) {
     checkbox.addEventListener("change", function () {
         saveChecklist();
@@ -325,7 +325,7 @@ checkboxes.forEach(function (checkbox) {
 });
 
 
-/* Reset checklist */
+// Reset checklist 
 if (resetButton) {
     resetButton.addEventListener("click", function () {
         const confirmed = confirm(
@@ -350,5 +350,5 @@ if (resetButton) {
 }
 
 
-/* Start the page */
+// Start the page 
 loadChecklist();
