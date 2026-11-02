@@ -48,10 +48,16 @@ function openLower() {
 // Upper compartment scrolling
 upperScroll.addEventListener("scroll", function () {
 
-    if (reachedBottom(upperScroll)) {
+    if (currentStage === "upper" && reachedBottom(upperScroll)) {
 
+        // Reset upper scroll position
+        upperScroll.scrollTop = 0;
+
+        // Open lower compartment
         openLower();
 
+        // Reset previous lower position
+        previousLowerScroll = 0;
     }
 
 });
@@ -60,14 +66,26 @@ upperScroll.addEventListener("scroll", function () {
 // Lower compartment scrolling
 lowerScroll.addEventListener("scroll", function () {
 
-    if (reachedTop(lowerScroll)) {
+    const currentLowerScroll = lowerScroll.scrollTop;
 
+    // Check whether the user is scrolling upwards
+    const scrollingUp = currentLowerScroll < previousLowerScroll;
+
+    if (currentStage === "lower" && scrollingUp && reachedTop(lowerScroll)) {
+
+        // Reset lower scroll position
+        lowerScroll.scrollTop = 0;
+
+        // Open upper compartment
         openUpper();
 
+        previousLowerScroll = 0;
     }
 
-});
+    // Save the current scroll position
+    previousLowerScroll = currentLowerScroll;
 
+});
 
 // Detect webpage scrolling
 window.addEventListener("scroll", function () {
