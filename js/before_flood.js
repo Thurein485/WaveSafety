@@ -25,7 +25,7 @@ updateClock();
 setInterval(updateClock, 1000);
 
 
-// Safety tips for the dashboard
+/* Safety tips for the dashboard */
 const safetyTips = [
     {
         title: "Prepare an emergency bag",
@@ -68,7 +68,7 @@ if (nextTipButton) {
 }
 
 
-// Action cards and tip panels 
+/* Action cards and tip panels */
 const actionCards = document.querySelectorAll(".action-card");
 const tipPanels = document.querySelectorAll(".tip-panel");
 const closeButtons = document.querySelectorAll(".close-panel");
@@ -124,7 +124,7 @@ closeButtons.forEach(function (button) {
 });
 
 
-// Checklist, progress, points, and rewards
+/* Checklist, progress, points, and rewards */
 const checkboxes = document.querySelectorAll(".prep-check");
 const progressPercent = document.getElementById("progress-percent");
 const progressCount = document.getElementById("progress-count");
@@ -137,7 +137,7 @@ const storageName = "waveSafetyPreparedness";
 let toastTimer;
 
 
-// Toast notifications 
+/* Toast notifications */
 function showToast(message) {
     const toast = document.getElementById("toast-message");
     const toastText = document.getElementById("toast-text");
@@ -155,7 +155,7 @@ function showToast(message) {
 }
 
 
-// Save completed checklist tasks 
+/* Save completed checklist tasks */
 function saveChecklist() {
     const completedTasks = [];
 
@@ -173,7 +173,7 @@ function saveChecklist() {
 }
 
 
-// Update checklist progress and rewards
+/* Update checklist progress and rewards */
 function updateProgress() {
     let completed = 0;
 
@@ -184,7 +184,9 @@ function updateProgress() {
     });
 
     const total = checkboxes.length;
-    const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+    const percentage = total > 0
+        ? Math.round((completed / total) * 100)
+        : 0;
 
     const points = completed * 10;
     const degrees = percentage * 3.6;
@@ -202,25 +204,31 @@ function updateProgress() {
     }
 
     if (progressRing) {
-        progressRing.style.background = "conic-gradient(#2a4700 " + degrees + "deg, #e7ecdf " + degrees + "deg)";
+        progressRing.style.background =
+            "conic-gradient(#2a4700 " + degrees +
+            "deg, #e7ecdf " + degrees + "deg)";
     }
 
-    // Progress message 
+    /* Progress message */
     if (progressMessage) {
         if (total === 0) {
             progressMessage.textContent = "No checklist tasks found.";
         } else if (percentage === 100) {
-            progressMessage.textContent = "Great job! You have completed every task.";
+            progressMessage.textContent =
+                "Great job! You have completed every task.";
         } else if (percentage >= 60) {
-            progressMessage.textContent = "Good progress! Keep going and finish your plan.";
+            progressMessage.textContent =
+                "Good progress! Keep going and finish your plan.";
         } else if (percentage > 0) {
-            progressMessage.textContent = "Nice start! Complete more tasks to prepare.";
+            progressMessage.textContent =
+                "Nice start! Complete more tasks to prepare.";
         } else {
-            progressMessage.textContent = "Start checking off your tasks to get ready.";
+            progressMessage.textContent =
+                "Start checking off your tasks to get ready.";
         }
     }
 
-    // Points 
+    /* Points */
     const pointsTotal = document.getElementById("points-total");
     const pointsBar = document.getElementById("points-bar");
     const pointsNext = document.getElementById("points-next");
@@ -233,20 +241,28 @@ function updateProgress() {
         pointsBar.style.width = (points / 80 * 100) + "%";
     }
 
-    // Reward information 
+    /* Reward information */
     const rewardCard = document.getElementById("reward-card");
     const rewardIcon = document.getElementById("reward-icon");
     const rewardLabel = document.getElementById("reward-label");
     const rewardTitle = document.getElementById("reward-title");
     const rewardDescription = document.getElementById("reward-description");
 
-    if (rewardCard && rewardIcon && rewardLabel && rewardTitle && rewardDescription && pointsNext) {
+    if (
+        rewardCard &&
+        rewardIcon &&
+        rewardLabel &&
+        rewardTitle &&
+        rewardDescription &&
+        pointsNext
+    ) {
         if (points >= 80) {
             rewardCard.classList.add("earned");
             rewardIcon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
             rewardLabel.textContent = "REWARD UNLOCKED!";
             rewardTitle.textContent = "Flood Ready Champion!";
-            rewardDescription.textContent = "Amazing! You completed every task and earned all 80 points.";
+            rewardDescription.textContent =
+                "Amazing! You completed every task and earned all 80 points.";
             pointsNext.textContent = "You reached the maximum score!";
 
         } else if (points >= 40) {
@@ -254,30 +270,36 @@ function updateProgress() {
             rewardIcon.innerHTML = '<i class="fa-solid fa-medal"></i>';
             rewardLabel.textContent = "SAFETY LEARNER";
             rewardTitle.textContent = "You're doing great!";
-            rewardDescription.textContent = "Keep going to unlock your Flood Ready Champion reward.";
-            pointsNext.textContent = (80 - points) + " more points to unlock your champion reward.";
+            rewardDescription.textContent =
+                "Keep going to unlock your Flood Ready Champion reward.";
+            pointsNext.textContent =
+                (80 - points) + " more points to unlock your champion reward.";
 
         } else if (points >= 10) {
             rewardCard.classList.remove("earned");
             rewardIcon.innerHTML = '<i class="fa-solid fa-star"></i>';
             rewardLabel.textContent = "FIRST STEP UNLOCKED";
             rewardTitle.textContent = "Nice start!";
-            rewardDescription.textContent = "You've started preparing. Complete more tasks to earn points.";
-            pointsNext.textContent = (80 - points) + " more points to unlock your champion reward.";
+            rewardDescription.textContent =
+                "You've started preparing. Complete more tasks to earn points.";
+            pointsNext.textContent =
+                (80 - points) + " more points to unlock your champion reward.";
 
         } else {
             rewardCard.classList.remove("earned");
             rewardIcon.innerHTML = '<i class="fa-solid fa-lock"></i>';
             rewardLabel.textContent = "REWARD LOCKED";
             rewardTitle.textContent = "Your reward is waiting!";
-            rewardDescription.textContent = "Complete tasks to collect points and unlock your reward.";
-            pointsNext.textContent = "Earn 10 points for every completed task.";
+            rewardDescription.textContent =
+                "Complete tasks to collect points and unlock your reward.";
+            pointsNext.textContent =
+                "Earn 10 points for every completed task.";
         }
     }
 }
 
 
-// Load saved checklist tasks
+/* Load saved checklist tasks */
 function loadChecklist() {
     let savedTasks = null;
 
@@ -310,7 +332,7 @@ function loadChecklist() {
 }
 
 
-// Listen for checklist changes 
+/* Listen for checklist changes */
 checkboxes.forEach(function (checkbox) {
     checkbox.addEventListener("change", function () {
         saveChecklist();
@@ -325,7 +347,7 @@ checkboxes.forEach(function (checkbox) {
 });
 
 
-// Reset checklist 
+/* Reset checklist */
 if (resetButton) {
     resetButton.addEventListener("click", function () {
         const confirmed = confirm(
@@ -350,5 +372,5 @@ if (resetButton) {
 }
 
 
-// Start the page 
+/* Start the page */
 loadChecklist();

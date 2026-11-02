@@ -1,0 +1,210 @@
+const medkitContainer = document.querySelector(".medkit_container");
+
+const upperScroll = document.getElementById("upper_scroll");
+const lowerScroll = document.getElementById("lower_scroll");
+
+let currentStage = "closed";
+
+
+// Check whether user reaches the bottom
+function reachedBottom(container) {
+
+    return container.scrollTop + container.clientHeight >= container.scrollHeight - 5;
+
+}
+
+
+// Check whether user reaches the top
+function reachedTop(container) {
+
+    return container.scrollTop <= 5;
+
+}
+
+
+// Open upper compartment
+function openUpper() {
+
+    currentStage = "upper";
+
+    medkitContainer.classList.remove("lower_open");
+    medkitContainer.classList.add("upper_open");
+
+}
+
+
+// Open lower compartment
+function openLower() {
+
+    currentStage = "lower";
+
+    medkitContainer.classList.remove("upper_open");
+    medkitContainer.classList.add("lower_open");
+
+}
+
+
+// Upper compartment scrolling
+upperScroll.addEventListener("scroll", function () {
+
+    if (reachedBottom(upperScroll)) {
+
+        openLower();
+
+    }
+
+});
+
+
+// Lower compartment scrolling
+lowerScroll.addEventListener("scroll", function () {
+
+    if (reachedTop(lowerScroll)) {
+
+        openUpper();
+
+    }
+
+});
+
+
+// Detect webpage scrolling
+window.addEventListener("scroll", function () {
+
+    const position = medkitContainer.getBoundingClientRect();
+
+    if (position.top < window.innerHeight * 0.7 &&
+        position.bottom > 100 &&
+        currentStage === "closed") {
+
+        openUpper();
+
+    }
+
+});
+
+const middleCross = document.getElementById("middle_cross");
+
+middleCross.addEventListener("click", function () {
+
+    // Close both compartments
+    medkitContainer.classList.remove("upper_open");
+    medkitContainer.classList.remove("lower_open");
+
+    // Reset scroll positions
+    upperScroll.scrollTop = 0;
+    lowerScroll.scrollTop = 0;
+
+    // Update current stage
+    currentStage = "closed";
+
+});
+
+const browserSearch = document.getElementById("browser_search");
+const searchInput = document.getElementById("search_input");
+
+const notFound = document.getElementById("not_found");
+const backHome = document.getElementById("back_home");
+
+const peopleTab = document.getElementById("people_tab");
+const communityTab = document.getElementById("community_tab");
+
+
+// Tab names
+const peopleName = "People MOST at risk during FLOOD";
+const communityName = "Flood Risks in Local Community";
+
+
+// Update search bar
+function updateSearchBar(tabName) {
+
+    searchInput.value = tabName;
+
+}
+
+
+// Clear search bar when clicked
+searchInput.addEventListener("focus", function () {
+
+    searchInput.value = "";
+
+});
+
+
+// Search
+browserSearch.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const searchValue = searchInput.value.trim().toLowerCase();
+
+    if (searchValue === peopleName.toLowerCase()) {
+
+        notFound.style.display = "none";
+
+        bootstrap.Tab.getOrCreateInstance(peopleTab).show();
+
+        updateSearchBar(peopleName);
+
+    } else if (searchValue === communityName.toLowerCase()) {
+
+        notFound.style.display = "none";
+
+        bootstrap.Tab.getOrCreateInstance(communityTab).show();
+
+        updateSearchBar(communityName);
+
+    } else {
+
+        // Hide tab contents
+        document.querySelectorAll(".browser_content .tab-pane").forEach(function (page) {
+
+            page.classList.remove("show", "active");
+
+        });
+
+        // Remove active tab styling
+        peopleTab.classList.remove("active");
+        communityTab.classList.remove("active");
+
+        // Show 404
+        notFound.style.display = "block";
+
+    }
+
+});
+
+
+// When clicking tabs manually
+peopleTab.addEventListener("shown.bs.tab", function () {
+
+    notFound.style.display = "none";
+
+    updateSearchBar(peopleName);
+
+});
+
+
+communityTab.addEventListener("shown.bs.tab", function () {
+
+    notFound.style.display = "none";
+
+    updateSearchBar(communityName);
+
+});
+
+
+// Back Home
+backHome.addEventListener("click", function () {
+
+    notFound.style.display = "none";
+
+    bootstrap.Tab.getOrCreateInstance(peopleTab).show();
+
+    updateSearchBar(peopleName);
+
+});
+
+
+// Initial search bar value
+updateSearchBar(peopleName);
