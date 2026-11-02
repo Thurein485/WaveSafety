@@ -1,0 +1,324 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4ebcd;
+}
+
+/* Main container */
+.medkit_container {
+    min-height: 200vh;
+    padding-top: 100px;
+}
+
+/* Medkit */
+.medkit {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+
+    position: sticky;
+    top: 80px;
+}
+
+/* Upper shell */
+.upper_shell {
+    width: 100%;
+    height: 120px;
+
+    background-color: #c92f2f;
+    border: 5px solid #851d1d;
+
+    border-radius: 25px 25px 5px 5px;
+
+    transform-origin: bottom;
+    transform: rotateX(0deg);
+
+    transition: transform 0.8s ease;
+
+    position: relative;
+    z-index: 3;
+}
+
+/* Upper compartment */
+.upper_content {
+    height: 0;
+    overflow: hidden;
+
+    background-color: #d94b43;
+
+    transition: height 0.8s ease;
+}
+
+/* Scrollable area */
+.scroll_container {
+    height: 100%;
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background-color: #fffaf0;
+    border-radius: 15px;
+}
+
+/* Middle cross */
+.middle_cross {
+    width: 100%;
+    height: 90px;
+    background-color: #c92f2f;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+.middle_cross:hover {
+    background-color: #a92323;
+}
+
+.middle_cross:active {
+    background-color: #851d1d;
+}
+/* Cross */
+.cross_vertical {
+    width: 25px;
+    height: 75px;
+
+    background-color: white;
+    border-radius: 5px;
+
+    position: absolute;
+}
+
+
+.cross_horizontal {
+    width: 75px;
+    height: 25px;
+
+    background-color: white;
+    border-radius: 5px;
+
+    position: absolute;
+}
+
+/* Lower compartment */
+.lower_content {
+    height: 0;
+    overflow: hidden;
+
+    background-color: #d94b43;
+
+    transition: height 0.8s ease;
+}
+
+/* Lower shell */
+.lower_shell {
+    height: 100px;
+
+    background-color: #c92f2f;
+    border: 5px solid #851d1d;
+
+    border-radius: 5px 5px 25px 25px;
+
+    transform-origin: top;
+    transform: rotateX(0deg);
+
+    transition: transform 0.8s ease;
+
+    position: relative;
+    z-index: 3;
+}
+
+/* Upper shell opening */
+.medkit_container.upper_open .upper_shell {
+    transform: rotateX(110deg);
+}
+
+.medkit_container.upper_open .upper_content {
+    height: 500px;
+}
+
+/* Lower shell opening */
+.medkit_container.lower_open .lower_shell {
+    transform: rotateX(-110deg);
+}
+
+.medkit_container.lower_open .lower_content {
+    height: 500px;
+}
+
+/* Sample content */
+.sample_content {
+    min-height: 250px;
+    padding: 25px;
+    margin-top: 20px;
+
+    background-color: #f4ebcd;
+    border-radius: 15px;
+}
+
+/* PC Container */
+.pc_container {
+    width: 100%;
+    padding: 100px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+/* PC */
+.pc {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* PC Screen */
+.pc_screen {
+    width: 100%;
+    min-height: 600px;
+    background-color: #252a32;
+    border: 12px solid #343a40;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Browser Top */
+.browser_top {
+    height: 45px;
+    background-color: #252a32;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.browser_top p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Browser Controls */
+.browser_controls {
+    position: absolute;
+    left: 15px;
+
+    display: flex;
+    gap: 7px;
+}
+
+.browser_controls span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #dc5353;
+}
+
+.browser_controls span:nth-child(2) {
+    background-color: #e9b44c;
+}
+
+.browser_controls span:nth-child(3) {
+    background-color: #65b879;
+}
+
+
+/* Search Bar */
+.browser_search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 15px;
+    background-color: #343a40;
+}
+
+.browser_search i {
+    color: white;
+}
+
+.browser_search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 15px;
+
+    border: none;
+    outline: none;
+    border-radius: 8px;
+}
+
+.browser_search button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+
+    background-color: #c92f2f;
+    color: white;
+}
+
+
+/* Bootstrap Tabs */
+.browser_tabs {
+    background-color: #343a40;
+    padding: 0 10px;
+    border-bottom: none;
+}
+
+.browser_tabs .nav-link {
+    color: white;
+    background-color: #454c55;
+
+    border: none;
+    border-radius: 10px 10px 0 0;
+
+    padding: 15px 20px;
+    font-size: 14px;
+}
+
+.browser_tabs .nav-link.active {
+    color: #252a32;
+    background-color: #fffaf0;
+}
+
+/* Tab Content */
+.browser_content {
+    min-height: 470px;
+    padding: 30px;
+    background-color: #fffaf0;
+}
+
+/* 404 */
+.not_found {
+    display: none;
+    text-align: center;
+    padding: 60px 10px;
+}
+
+.not_found h1 {
+    font-size: 100px;
+    color: #c92f2f;
+}
+
+/* PC Stand */
+.pc_stand {
+    width: 120px;
+    height: 80px;
+    background-color: #343a40;
+}
+
+/* PC Base */
+.pc_base {
+    width: 250px;
+    height: 15px;
+
+    background-color: #252a32;
+    border-radius: 50%;
+}
