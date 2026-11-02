@@ -24,23 +24,24 @@ function reachedTop(container) {
 
 // Open upper compartment
 function openUpper() {
-
     currentStage = "upper";
+
+    // Reset lower scroll position
+    lowerScroll.scrollTop = 0;
 
     medkitContainer.classList.remove("lower_open");
     medkitContainer.classList.add("upper_open");
-
 }
-
 
 // Open lower compartment
 function openLower() {
-
     currentStage = "lower";
+
+    // Reset upper scroll position
+    upperScroll.scrollTop = 0;
 
     medkitContainer.classList.remove("upper_open");
     medkitContainer.classList.add("lower_open");
-
 }
 
 
