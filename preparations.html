@@ -19,14 +19,12 @@
     <link rel="stylesheet" href="css/preparations.css">
 
     <style>
-        /* Scaffolding layout to prevent content overlapping */
         body {
             display: flex;
             min-height: 100vh;
             margin: 0;
         }
 
-        /* Sidebar container styling */
         .sidebar {
             width: 260px;
             flex-shrink: 0;
@@ -38,7 +36,6 @@
             overflow-y: auto;
         }
 
-        /* Shift main content wrapper clear of fixed sidebar width */
         .page-content {
             flex-grow: 1;
             margin-left: 260px;
@@ -46,7 +43,6 @@
             min-height: 100vh;
         }
 
-        /* Responsive behavior for mobile viewports */
         @media (max-width: 768px) {
             .sidebar {
                 transform: translateX(-100%);
@@ -79,7 +75,7 @@
         <!-- Logo -->
         <div class="sidebar-logo">
             <div class="logo-icon">
-                <img src="image/favicon.png" alt="Logo" style="width: 50px; height: 50px;">
+                <a href="index.html"><img src="image/favicon.png" alt="Logo" style="width: 50px; height: 50px;"></a>
             </div>
 
             <div class="logo-text">
