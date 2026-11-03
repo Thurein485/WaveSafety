@@ -23,24 +23,11 @@ let year = date.getFullYear();
 let selectedDay = date.getDate();
 
 
-// sample flood risk information for november 2026
 
 const floodRisks = {
     "2026-11-03": "low",
     "2026-11-04": "moderate",
     "2026-11-05": "high",
-    "2026-11-06": "high",
-    "2026-11-07": "moderate",
-    "2026-11-08": "low",
-    "2026-11-12": "moderate",
-    "2026-11-13": "high",
-    "2026-11-14": "moderate",
-    "2026-11-20": "low",
-    "2026-11-21": "moderate",
-    "2026-11-22": "high",
-    "2026-11-23": "moderate",
-    "2026-11-27": "low",
-    "2026-11-28": "moderate"
 };
 
 
