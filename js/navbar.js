@@ -90,6 +90,7 @@ const dropdownAvatar = document.querySelectorAll(
 authLogin.forEach(function (authLog) {
     authLog.style.display = "none";
 });
+
 // ==================== SIGN UP ====================
 
 const signUpCloseBtn = document.getElementById("signup_close_btn")
