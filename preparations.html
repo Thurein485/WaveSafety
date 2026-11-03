@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveSafety | Flood Preparation</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/preparations.css">
+</head>
+
+<body>
+
+    <div class="preparation-page">
+
+        <!-- hero -->
+        <section class="prep-hero">
+            <div class="hero-content">
+                <span class="hero-label">
+                    <i class="bi bi-shield-check"></i> FLOOD SAFETY PLANNER
+                </span>
+
+                <h1>Prepare Today.<br><span>Stay Safe Tomorrow.</span></h1>
+
+                <p>
+                    Plan ahead for floods in Myanmar. Monitor flood-risk
+                    information, organize important dates, and keep your
+                    family's preparation notes in one place.
+                </p>
+
+                <a href="#flood-calendar" class="hero-btn">
+                    Start Preparing <i class="bi bi-arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-icon">
+                    <i class="bi bi-house-check-fill"></i>
+                </div>
+
+                <div class="hero-message">
+                    <span>YOUR SAFETY MATTERS</span>
+                    <h3>A little preparation<br>can save lives.</h3>
+                    <p>Know the risks. Make a plan. Stay prepared.</p>
+                </div>
+
+                <i class="bi bi-water hero-water"></i>
+            </div>
+        </section>
+
+
+        <!-- overview -->
+        <section class="overview-section">
+
+            <div class="overview-heading">
+                <div>
+                    <span class="section-label">YOUR PREPAREDNESS</span>
+                    <h2>Preparation Overview</h2>
+                </div>
+
+                <p>Keep track of your flood safety activities.</p>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="overview-card">
+                        <div class="overview-icon green-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <span>Scheduled Events</span>
+                            <h3 id="totalEvents">0</h3>
+                            <small>Planned activities</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="overview-card">
+                        <div class="overview-icon orange-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+
+                        <div>
+                            <span>Saved Notes</span>
+                            <h3 id="totalNotes">0</h3>
+                            <small>Preparation reminders</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="overview-card">
+                        <div class="overview-icon red-icon">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+
+                        <div>
+                            <span>High-Risk Days</span>
+                            <h3 id="totalRisk">0</h3>
+                            <small>Sample calendar data</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- flood calendar -->
+        <section class="calendar-section" id="flood-calendar">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">PLAN AHEAD</span>
+                    <h2>Flood Risk Calendar</h2>
+                    <p>Check the risk level and organize your upcoming activities.</p>
+                </div>
+
+                <span class="calendar-tag">
+                    <i class="bi bi-calendar3"></i> Monthly Planner
+                </span>
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- calendar -->
+                <div class="col-lg-8">
+
+                    <div class="calendar-card">
+
+                        <div class="calendar-top">
+                            <div>
+                                <span>MONTHLY OVERVIEW</span>
+                                <h3 id="monthYear"></h3>
+                            </div>
+
+                            <div class="calendar-navigation">
+                                <button id="prevBtn" aria-label="Previous month">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+
+                                <button id="todayBtn">Today</button>
+
+                                <button id="nextBtn" aria-label="Next month">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="calendar-legend">
+                            <span><i class="legend-dot low"></i> Low risk</span>
+                            <span><i class="legend-dot moderate"></i> Moderate risk</span>
+                            <span><i class="legend-dot high"></i> High risk</span>
+                            <span><i class="legend-dot no-data"></i> No data</span>
+                        </div>
+
+
+                        <div class="calendar-weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+
+                        <div class="calendar-days" id="calendarDays"></div>
+
+                        <div class="calendar-footer">
+                            <i class="bi bi-info-circle"></i>
+                            Select a date to view its flood-risk information.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- selected date -->
+                <div class="col-lg-4">
+
+                    <div class="selected-card">
+
+                        <div class="selected-header">
+                            <span>SELECTED DATE</span>
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                        <h3 id="selectedDate">Select a date</h3>
+
+                        <div class="risk-information">
+                            <span>Flood Risk Level</span>
+                            <div id="riskBadge" class="risk-badge no-data-badge">
+                                No forecast data
+                            </div>
+
+                            <p id="riskDescription">
+                                Select a date on the calendar to view its
+                                sample flood-risk information.
+                            </p>
+                        </div>
+
+
+                        <div class="selected-divider"></div>
+
+                        <h4>Schedule an Activity</h4>
+
+                        <label for="eventTitle">Activity Name</label>
+                        <input type="text" id="eventTitle"
+                            placeholder="e.g. Prepare emergency kit">
+
+                        <button id="addEvent" class="add-event-btn">
+                            <i class="bi bi-plus-lg"></i> Add Activity
+                        </button>
+
+
+                        <div class="event-heading">
+                            <h4>Activities for this Date</h4>
+                            <span id="eventCount">0</span>
+                        </div>
+
+                        <ul id="eventList" class="event-list"></ul>
+
+                    </div>
+
+
+                    <!-- upcoming alerts -->
+                    <div class="upcoming-card">
+                        <div class="upcoming-header">
+                            <i class="bi bi-bell-fill"></i>
+                            Upcoming Flood Alerts
+                        </div>
+
+                        <div id="upcomingAlerts" class="upcoming-content"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- notes section -->
+        <section class="notes-section" id="preparation-notes">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">KEEP EVERYTHING ORGANIZED</span>
+                    <h2>Preparation Notes</h2>
+                    <p>Write down important reminders and emergency plans.</p>
+                </div>
+
+                <span class="notes-tag">
+                    <i class="bi bi-journal-bookmark"></i> My Notebook
+                </span>
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- create note -->
+                <div class="col-lg-5">
+
+                    <div class="note-form-card">
+
+                        <div class="note-form-heading">
+                            <div class="note-heading-icon">
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+
+                            <div>
+                                <h3>Create a New Note</h3>
+                                <p>Record something important.</p>
+                            </div>
+                        </div>
+
+
+                        <label for="noteCategory">Category</label>
+
+                        <select id="noteCategory">
+                            <option value="Emergency Plan">Emergency Plan</option>
+                            <option value="Emergency Supplies">Emergency Supplies</option>
+                            <option value="Family Safety">Family Safety</option>
+                            <option value="Important Contacts">Important Contacts</option>
+                            <option value="Reminders">Reminders</option>
+                        </select>
+
+
+                        <label for="noteTitle">Title</label>
+
+                        <input type="text" id="noteTitle"
+                            placeholder="e.g. My family evacuation plan">
+
+
+                        <label for="noteBody">Note</label>
+
+                        <textarea id="noteBody"
+                            placeholder="Write your plan, reminder, or notes..."></textarea>
+
+
+                        <div class="note-date">
+                            <span>
+                                <i class="bi bi-calendar3"></i>
+                                <span id="noteDate"></span>
+                            </span>
+
+                            <span id="noteSelectedDate"></span>
+                        </div>
+
+
+                        <div class="note-form-actions">
+                            <button id="clearNote" class="clear-note-btn">
+                                Clear
+                            </button>
+
+                            <button id="createNote" class="save-note-btn">
+                                <i class="bi bi-plus-lg"></i> Save Note
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- saved notes -->
+                <div class="col-lg-7">
+
+                    <div class="saved-notes-card">
+
+                        <div class="saved-notes-heading">
+                            <div>
+                                <h3>Your Notes</h3>
+                                <p>All your saved preparation information.</p>
+                            </div>
+
+                            <span id="notesCount">0 Notes</span>
+                        </div>
+
+
+                        <div class="note-search">
+                            <i class="bi bi-search"></i>
+
+                            <input type="text" id="searchNotes"
+                                placeholder="Search your notes...">
+
+                            <select id="filterNotes">
+                                <option value="All">All</option>
+                                <option value="Emergency Plan">Emergency Plan</option>
+                                <option value="Emergency Supplies">Supplies</option>
+                                <option value="Family Safety">Family Safety</option>
+                                <option value="Important Contacts">Contacts</option>
+                                <option value="Reminders">Reminders</option>
+                            </select>
+                        </div>
+
+
+                        <div id="noteList" class="note-list">
+
+                            <div class="empty-notes">
+                                <i class="bi bi-journal-text"></i>
+                                <h4>No notes yet</h4>
+                                <p>Create your first preparation note to get started.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- bottom reminder -->
+        <section class="prep-reminder">
+            <div class="reminder-icon">
+                <i class="bi bi-shield-fill-check"></i>
+            </div>
+
+            <div>
+                <h3>Being prepared makes a difference.</h3>
+                <p>
+                    Prepare an emergency kit, know your evacuation route,
+                    and stay informed about local flood warnings.
+                </p>
+            </div>
+
+            <i class="bi bi-water reminder-water"></i>
+        </section>
+
+    </div>
+
+
+    <script src="js/preparations.js"></script>
+
+</body>
+</html>
