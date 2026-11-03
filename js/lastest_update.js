@@ -128,7 +128,7 @@ async function getRainfallData() {
             throw new Error("Not enough hourly rainfall data");
         }
 
-        const recentRainfall = data.hourly.precipitation.slice(nextHourIndex - 24, nextHourIndex );
+        const recentRainfall = data.hourly.precipitation.slice(nextHourIndex - 24, nextHourIndex);
 
         if (recentRainfall.length !== 24) {
             throw new Error("Unable to calculate 24-hour rainfall");
@@ -139,7 +139,7 @@ async function getRainfallData() {
            CALCULATE TOTAL 24-HOUR RAINFALL
         ========================================== */
 
-        const totalRainfall = recentRainfall.reduce((total, value) => total + value, 0 );
+        const totalRainfall = recentRainfall.reduce((total, value) => total + value, 0);
 
         rainfall24H.textContent = totalRainfall.toFixed(1) + " mm";
 
@@ -214,9 +214,9 @@ async function getRainfallData() {
             new Date().toLocaleString();
 
 
-    /* ==========================================
-       HANDLE ERRORS
-    ========================================== */
+        /* ==========================================
+           HANDLE ERRORS
+        ========================================== */
 
     } catch (error) {
         console.error(error);
@@ -226,9 +226,9 @@ async function getRainfallData() {
         rainfallThresholdElement.textContent = "Unavailable";
 
 
-    /* ==========================================
-       RESET LOADING STATE
-    ========================================== */
+        /* ==========================================
+           RESET LOADING STATE
+        ========================================== */
 
     } finally {
         refreshButton.disabled = false;
@@ -255,3 +255,103 @@ regionSelect.addEventListener("change", getRainfallData);
 
 // Automatically refresh data every 10 minutes
 setInterval(getRainfallData, 10 * 60 * 1000);
+
+
+// Flood map
+const myanmarMap = document.getElementById("myanmar_map");
+
+const regionName = document.getElementById("region_name");
+const regionRisk = document.getElementById("region_risk");
+const regionRainfall = document.getElementById("region_rainfall");
+
+
+// Region codes from the SVG map
+const region_codes = {
+    "MM-01": "Sagaing",
+    "MM-02": "Bago",
+    "MM-03": "Magway",
+    "MM-04": "Mandalay",
+    "MM-05": "Tanintharyi",
+    "MM-06": "Yangon",
+    "MM-07": "Ayeyarwady",
+    "MM-11": "Kachin",
+    "MM-12": "Kayah",
+    "MM-13": "Kayin",
+    "MM-14": "Chin",
+    "MM-15": "Mon",
+    "MM-16": "Rakhine",
+    "MM-17": "Shan",
+    "MM-18": "Nay Pyi Taw"
+};
+
+
+
+// not real data, these are data just to demostrate
+const region_data = {
+    "MM-06": {
+        rainfall: 45,
+        risk: "high"
+    },
+
+    "MM-07": {
+        rainfall: 80,
+        risk: "very_high"
+    },
+
+    "MM-04": {
+        rainfall: 12,
+        risk: "low"
+    }
+};
+
+
+// Load the local SVG map
+fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
+
+    myanmarMap.innerHTML = svg_text;
+
+    // Get the SVG regions
+    for (const code in region_codes) {
+
+        const region = myanmarMap.querySelector(`[id="${code}"]`);
+
+        if (region === null) {
+            continue;
+        }
+
+        const data = region_data[code];
+
+        if (data) {
+
+            region.classList.add(data.risk);
+
+        }
+
+        // Click a region
+        region.addEventListener("click", function () {
+
+            const selected_data = region_data[code];
+
+            regionName.textContent = region_codes[code];
+
+            if (selected_data) {
+
+                regionRisk.textContent = "Flood risk: " + selected_data.risk.replace("_", " ");
+
+                regionRainfall.textContent = "24-hour rainfall: " + selected_data.rainfall + " mm";
+
+            } else {
+
+                regionRisk.textContent = "No current rainfall data available.";
+
+                regionRainfall.textContent = "";
+
+            }
+
+        });
+
+    }
+
+}).catch(error => {
+    console.log("Unable to load Myanmar map:", error);
+});
