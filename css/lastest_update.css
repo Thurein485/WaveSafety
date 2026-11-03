@@ -502,16 +502,11 @@ body {
     margin-bottom: 20px;
 }
 
-.flood_map_container {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
+
 
 #myanmar_map {
-    flex: 1;
-    min-width: 280px;
+    min-width: 180px;
+    max-width: 300px;
 
 }
 
@@ -555,8 +550,6 @@ body {
 /* Information panel */
 
 .region_information {
-    flex: 1;
-    min-width: 220px;
     background-color: #fffaf0;
     padding: 20px;
     border-radius: 10px;
