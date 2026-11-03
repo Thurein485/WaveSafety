@@ -226,9 +226,7 @@ async function getRainfallData() {
         rainfallThresholdElement.textContent = "Unavailable";
 
 
-        /* ==========================================
-           RESET LOADING STATE
-        ========================================== */
+        /* ========================== RESET LOADING STATE =========================== */
 
     } finally {
         refreshButton.disabled = false;
@@ -237,9 +235,7 @@ async function getRainfallData() {
 }
 
 
-/* ==========================================
-   INITIAL LOAD AND EVENT LISTENERS
-========================================== */
+/* ========================== INITIAL LOAD AND EVENT LISTENERS ============================= */
 
 // Load rainfall data when the page opens
 getRainfallData();
