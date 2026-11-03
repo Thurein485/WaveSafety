@@ -56,6 +56,46 @@ section {
     border-bottom: 5px solid #f77f00;
 }
 
+.hero_section > .container {
+    z-index: 1;
+}
+
+.hero-drip-layer {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.42;
+}
+
+.hero-drip-layer::before,
+.hero-drip-layer::after {
+    content: "";
+    position: absolute;
+    inset: -300px 0 0;
+    background-repeat: repeat;
+    will-change: background-position;
+}
+
+.hero-drip-layer::before {
+    background-image:
+        radial-gradient(ellipse 3px 5px at 18px 22px, rgba(190, 229, 239, 0.7) 0 70%, transparent 76%),
+        radial-gradient(ellipse 2px 22px at 18px 48px, rgba(190, 229, 239, 0.22) 0 60%, transparent 72%);
+    background-size: 190px 280px;
+    animation: heroDripFall 8s linear infinite;
+}
+
+.hero-drip-layer::after {
+    inset: -360px 0 0;
+    opacity: 0.55;
+    background-image:
+        radial-gradient(ellipse 2px 4px at 74px 18px, rgba(220, 242, 247, 0.8) 0 70%, transparent 76%),
+        radial-gradient(ellipse 1.5px 18px at 74px 42px, rgba(190, 229, 239, 0.18) 0 60%, transparent 72%);
+    background-size: 260px 280px;
+    animation: heroDripFall 11s linear infinite;
+}
+
 .hero_section::before {
     content: "";
     position: absolute;
@@ -839,6 +879,23 @@ section {
 
     to {
         transform: translateX(8px);
+    }
+}
+
+@keyframes heroDripFall {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-drip-layer::before,
+    .hero-drip-layer::after {
+        animation: none;
     }
 }
 

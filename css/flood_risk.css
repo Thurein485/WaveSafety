@@ -26,6 +26,7 @@ body {
     margin: auto;
     position: sticky;
     top: 80px;
+    perspective: 1400px;
 }
 
 .upper_shell {
@@ -36,9 +37,11 @@ body {
     border-radius: 25px 25px 5px 5px;
     transform-origin: bottom;
     transform: rotateX(0deg);
-    transition: transform 0.8s ease;
+    transition: transform 0.75s cubic-bezier(.2, .75, .25, 1);
     position: relative;
     z-index: 3;
+    backface-visibility: hidden;
+    box-shadow: 0 12px 24px rgb(76 26 20 / 14%);
 }
 
 .upper_content,
@@ -46,7 +49,8 @@ body {
     height: 0;
     overflow: hidden;
     background-color: #d94b43;
-    transition: height 0.8s ease;
+    transition: height 0.75s cubic-bezier(.2, .75, .25, 1);
+    will-change: height;
 }
 
 .scroll_container {
@@ -102,6 +106,21 @@ body {
 
 .middle_cross:hover {
     background-color: #a92323;
+    filter: brightness(1.04);
+}
+
+.middle_cross {
+    transition: background-color 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.middle_cross:focus-visible,
+.browser_search button:focus-visible,
+.not_found button:focus-visible,
+.browser_tabs .nav-link:focus-visible {
+    outline: 3px solid #e9b44c;
+    outline-offset: 3px;
+    position: relative;
+    z-index: 4;
 }
 
 .middle_cross:active {
@@ -131,9 +150,11 @@ body {
     border-radius: 5px 5px 25px 25px;
     transform-origin: top;
     transform: rotateX(0deg);
-    transition: transform 0.8s ease;
+    transition: transform 0.75s cubic-bezier(.2, .75, .25, 1);
     position: relative;
     z-index: 3;
+    backface-visibility: hidden;
+    box-shadow: 0 -12px 24px rgb(76 26 20 / 10%);
 }
 
 /* Opening Animation */
@@ -205,6 +226,101 @@ body {
     line-height: 1.7;
 }
 
+/* Separate practical guidance section */
+.preparedness_section {
+    padding: 30px 5% 70px;
+}
+
+.preparedness_inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 34px;
+    background: #fffaf0;
+    border: 1px solid #e5dcc0;
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgb(57 54 31 / 9%);
+}
+
+.preparedness_inner > h2 {
+    margin: 8px 0 10px;
+    color: #293a20;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.warning_signs {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 18px;
+    background: #fff3d9;
+    border: 1px solid #ead39c;
+    border-radius: 14px;
+}
+
+.warning_signs h3 {
+    margin: 2px 0 6px;
+    color: #293a20;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.warning_signs p {
+    margin: 0;
+    color: #5f604e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.preparedness_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.preparedness_card {
+    padding: 22px;
+    background: #eef3e8;
+    border: 1px solid #dce5d2;
+    border-radius: 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.preparedness_card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgb(41 58 32 / 10%);
+}
+
+.preparedness_card > i {
+    color: #607840;
+    font-size: 27px;
+}
+
+.preparedness_card h3 {
+    margin: 12px 0 10px;
+    color: #293a20;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.preparedness_card ul {
+    margin: 0;
+    padding-left: 19px;
+}
+
+.preparedness_card li {
+    margin: 7px 0;
+    color: #5f604e;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.preparedness_inner > .content-reminder {
+    margin-bottom: 0;
+}
+
 /* Computer */
 
 .pc_container {
@@ -229,6 +345,7 @@ body {
     border: 12px solid #343a40;
     border-radius: 20px;
     overflow: hidden;
+    box-shadow: 0 22px 55px rgb(37 42 50 / 22%);
 }
 
 /* Browser Top */
@@ -291,6 +408,11 @@ body {
     border: none;
     outline: none;
     border-radius: 8px;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.browser_search input:focus {
+    box-shadow: 0 0 0 3px rgb(96 120 64 / 35%);
 }
 
 .browser_search button {
@@ -300,10 +422,12 @@ body {
     background-color: #c92f2f;
     color: white;
     cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .browser_search button:hover {
     background-color: #a92323;
+    transform: translateY(-1px);
 }
 
 /* Browser Tabs */
@@ -321,6 +445,7 @@ body {
     border-radius: 10px 10px 0 0;
     padding: 15px 20px;
     font-size: 14px;
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 .browser_tabs .nav-link.active {
@@ -334,6 +459,10 @@ body {
     min-height: 470px;
     padding: 30px;
     background-color: #fffaf0;
+}
+
+.browser_content .tab-pane {
+    transition: opacity 0.3s ease;
 }
 
 .browser_content h2 {
@@ -545,6 +674,23 @@ body {
         padding: 65px 3%;
     }
 
+    .preparedness_section {
+        padding: 20px 4% 50px;
+    }
+
+    .preparedness_inner {
+        padding: 24px;
+    }
+
+    .warning_signs {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .preparedness_grid {
+        grid-template-columns: 1fr;
+    }
+
     .pc_screen {
         border-width: 7px;
         min-height: 500px;
@@ -584,6 +730,17 @@ body {
 
     .risk-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
 

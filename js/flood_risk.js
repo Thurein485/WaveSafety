@@ -4,6 +4,7 @@ const upperScroll = document.getElementById("upper_scroll");
 const lowerScroll = document.getElementById("lower_scroll");
 
 let currentStage = "closed";
+let previousLowerScroll = 0;
 
 
 // Check whether user reaches the bottom
@@ -133,6 +134,32 @@ const communityTab = document.getElementById("community_tab");
 const peopleName = "People MOST at risk during FLOOD";
 const communityName = "Flood Risks in Local Community";
 
+const peopleKeywords = [
+    peopleName.toLowerCase(),
+    "people at risk",
+    "vulnerable people",
+    "children",
+    "older adults",
+    "elderly",
+    "people with disabilities",
+    "health needs",
+    "evacuation help"
+];
+
+const communityKeywords = [
+    communityName.toLowerCase(),
+    "community risks",
+    "local community",
+    "flood impacts",
+    "flood consequences",
+    "flood effects",
+    "homes roads and services",
+    "water and sanitation",
+    "agriculture and livelihoods",
+    "environment",
+    "infrastructure"
+];
+
 
 // Update search bar
 function updateSearchBar(tabName) {
@@ -157,7 +184,7 @@ browserSearch.addEventListener("submit", function (event) {
 
     const searchValue = searchInput.value.trim().toLowerCase();
 
-    if (searchValue === peopleName.toLowerCase()) {
+    if (peopleKeywords.some(function (keyword) { return searchValue.includes(keyword); })) {
 
         notFound.style.display = "none";
 
@@ -165,7 +192,7 @@ browserSearch.addEventListener("submit", function (event) {
 
         updateSearchBar(peopleName);
 
-    } else if (searchValue === communityName.toLowerCase()) {
+    } else if (communityKeywords.some(function (keyword) { return searchValue.includes(keyword); })) {
 
         notFound.style.display = "none";
 
