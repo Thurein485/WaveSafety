@@ -1,264 +1,448 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <!-- Bootstrap CDN CSS Link -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- Bootstrap CDN Icon Link -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <!-- AOS CSS Link -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="css/flood_risk.css">
-</head>
+    <title>Flood Risk | WaveSafety</title>
 
-<body>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/flood_risk.css" />
+  </head>
+
+  <body>
+    <!-- Medkit Section -->
 
     <div class="medkit_container">
+      <div class="medkit">
+        <div class="upper_shell" id="upper_shell"></div>
 
-        <div class="medkit">
+        <div class="upper_content" id="upper_content">
+          <div class="scroll_container p-4" id="upper_scroll">
+            <span class="section-label">FLOOD KNOWLEDGE</span>
 
-            <!-- Upper shell -->
-            <div class="upper_shell" id="upper_shell">
+            <h2>Understanding Flood Risk</h2>
 
+            <p class="section-intro">Understanding how floods happen and who or what they affect is an important first step towards building safer communities.</p>
 
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-water"></i>
+              </div>
 
+              <h3>What is a Flood?</h3>
+
+              <p>
+                A flood occurs when water covers land that is normally dry. It can happen when rivers overflow, heavy rainfall produces more water than drainage systems can handle, or coastal water
+                moves inland.
+              </p>
+
+              <p>Floods can affect homes, roads, farmland, businesses and essential services.</p>
             </div>
 
-            <!-- Upper content -->
-            <div class="upper_content" id="upper_content">
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-cloud-rain-heavy"></i>
+              </div>
 
-                <div class="scroll_container p-5" id="upper_scroll">
+              <h3>Types of Floods</h3>
 
-                    <h2>Understanding Flood Risk</h2>
+              <ul>
+                <li><strong>River flooding:</strong> Happens when a river rises and overflows its banks.</li>
 
-                    <p>
-                        Learn about flood hazards, their causes,
-                        and how they affect communities.
-                    </p>
+                <li><strong>Flash flooding:</strong> Develops rapidly after intense rainfall or sudden water releases.</li>
 
-                    <div class="sample_content">
-                        <h3>What is a flood?</h3>
-                        <p>
-                            A flood occurs when water overflows onto
-                            normally dry land.
-                        </p>
-                    </div>
+                <li><strong>Coastal flooding:</strong> Occurs when seawater moves onto normally dry coastal land.</li>
 
-                    <div class="sample_content">
-                        <h3>Causes of Flooding</h3>
-                        <p>
-                            Flooding can happen because of heavy rainfall,
-                            overflowing rivers and poor drainage.
-                        </p>
-                    </div>
-
-                    <div class="sample_content">
-                        <h3>Flood Risk Factors</h3>
-                        <p>
-                            Several environmental and human factors
-                            can increase flood risks.
-                        </p>
-                    </div>
-
-                </div>
-
+                <li><strong>Urban flooding:</strong> Happens when rainwater cannot drain away effectively in built-up areas.</li>
+              </ul>
             </div>
 
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-cloud-lightning-rain"></i>
+              </div>
 
-            <!-- Middle medical cross -->
-            <button class="middle_cross" id="middle_cross">
+              <h3>Causes of Flooding</h3>
 
-                <div class="cross_vertical"></div>
-                <div class="cross_horizontal"></div>
-
-            </button>
-
-
-            <!-- Lower content -->
-            <div class="lower_content" id="lower_content">
-
-                <div class="scroll_container" id="lower_scroll">
-
-                    <h2>Flood Preparedness</h2>
-
-                    <div class="sample_content">
-                        <h3>Before a Flood</h3>
-                        <p>
-                            Prepare emergency supplies and monitor
-                            weather warnings.
-                        </p>
-                    </div>
-
-                    <div class="sample_content">
-                        <h3>During a Flood</h3>
-                        <p>
-                            Follow official instructions and stay
-                            away from floodwater.
-                        </p>
-                    </div>
-
-                    <div class="sample_content">
-                        <h3>After a Flood</h3>
-                        <p>
-                            Return home only when authorities
-                            confirm it is safe.
-                        </p>
-                    </div>
-
-                </div>
-
+              <ul>
+                <li>Heavy or prolonged rainfall.</li>
+                <li>Rivers overflowing their banks.</li>
+                <li>Blocked or poorly maintained drainage systems.</li>
+                <li>Storm surges and high coastal water levels.</li>
+                <li>Loss of natural vegetation and wetlands.</li>
+              </ul>
             </div>
 
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-exclamation-triangle"></i>
+              </div>
 
-            <!-- Lower shell -->
-            <div class="lower_shell" id="lower_shell">
+              <h3>Warning Signs of Flooding</h3>
 
+              <ul>
+                <li>Continuous heavy rainfall.</li>
+                <li>Rapidly rising river or stream levels.</li>
+                <li>Water entering streets or low-lying areas.</li>
+                <li>Official weather alerts and flood warnings.</li>
+              </ul>
+
+              <p>Do not wait for every warning sign to appear. Follow official alerts and evacuation instructions.</p>
             </div>
 
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-house-exclamation"></i>
+              </div>
+
+              <h3>Effects of Flooding</h3>
+
+              <ul>
+                <li>Damage to houses, roads and public infrastructure.</li>
+                <li>Disruption to schools, businesses and transportation.</li>
+                <li>Contamination of drinking water.</li>
+                <li>Loss of crops and damage to farmland.</li>
+                <li>Increased risk of illness and injury.</li>
+              </ul>
+            </div>
+
+            <p class="content-reminder">
+              <i class="bi bi-info-circle"></i>
+              Remember: Flood risk depends on the location, weather, landscape and preparedness of a community.
+            </p>
+          </div>
         </div>
 
+        <!-- Middle Cross -->
+
+        <button class="middle_cross" id="middle_cross" type="button" aria-label="Close flood information">
+          <div class="cross_vertical"></div>
+          <div class="cross_horizontal"></div>
+        </button>
+
+        <!-- Lower Content -->
+
+        <div class="lower_content" id="lower_content">
+          <div class="scroll_container p-4" id="lower_scroll">
+            <span class="section-label">STAY PREPARED</span>
+
+            <h2>Flood Preparedness</h2>
+
+            <p class="section-intro">Knowing what to do before, during and after a flood can help protect you and your community.</p>
+
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-backpack"></i>
+              </div>
+
+              <h3>Before a Flood</h3>
+
+              <ul>
+                <li>Monitor weather forecasts and official warnings.</li>
+                <li>Prepare drinking water, food and essential supplies.</li>
+                <li>Keep important documents in waterproof storage.</li>
+                <li>Know your evacuation routes and safe places.</li>
+                <li>Prepare a plan for children, older adults and pets.</li>
+                <li>Charge mobile phones and backup power devices.</li>
+              </ul>
+            </div>
+
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+
+              <h3>During a Flood</h3>
+
+              <ul>
+                <li>Follow instructions from local authorities.</li>
+                <li>Move to higher ground when instructed.</li>
+                <li>Stay away from floodwater and flooded roads.</li>
+                <li>Never walk or drive through floodwater.</li>
+                <li>Keep children away from flooded areas.</li>
+                <li>Use official communication channels for updates.</li>
+              </ul>
+            </div>
+
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-house-check"></i>
+              </div>
+
+              <h3>After a Flood</h3>
+
+              <ul>
+                <li>Return home only when authorities say it is safe.</li>
+                <li>Avoid damaged buildings and electrical equipment.</li>
+                <li>Do not drink water unless it is confirmed safe.</li>
+                <li>Wear protective footwear when cleaning up.</li>
+                <li>Document property damage when it is safe to do so.</li>
+                <li>Follow public health and sanitation advice.</li>
+              </ul>
+            </div>
+
+            <div class="sample_content">
+              <div class="content-icon">
+                <i class="bi bi-bag-heart"></i>
+              </div>
+
+              <h3>Emergency Supply Kit</h3>
+
+              <p>Consider preparing these essential items:</p>
+
+              <ul>
+                <li>Drinking water and non-perishable food.</li>
+                <li>First-aid supplies and necessary medicines.</li>
+                <li>Flashlight and extra batteries.</li>
+                <li>Mobile phone and power bank.</li>
+                <li>Important documents in waterproof bags.</li>
+                <li>Basic hygiene and personal care supplies.</li>
+              </ul>
+            </div>
+
+            <p class="content-reminder">
+              <i class="bi bi-exclamation-circle"></i>
+              Always follow local emergency instructions. These general tips do not replace official guidance.
+            </p>
+          </div>
+        </div>
+
+        <div class="lower_shell" id="lower_shell"></div>
+      </div>
     </div>
 
+    <!-- Computer Section -->
+
     <div class="pc_container">
-
-        <div class="pc">
-
-            <!-- PC Screen -->
-            <div class="pc_screen">
-
-                <!-- Browser top bar -->
-                <div class="browser_top">
-
-                    <div class="browser_controls">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-
-                    <p>WaveSafety Browser</p>
-
-                </div>
-
-
-                <!-- Search bar -->
-                <form class="browser_search" id="browser_search">
-
-                    <i class="bi bi-search"></i>
-
-                    <input type="text" id="search_input" placeholder="Search for a page..." autocomplete="off">
-
-                    <button type="submit">
-                        Search
-                    </button>
-
-                </form>
-
-
-                <!-- Browser Tabs -->
-                <ul class="nav nav-tabs browser_tabs" id="browser_tabs">
-
-                    <li class="nav-item">
-                        <button class="nav-link active" id="people_tab" data-bs-toggle="tab"
-                            data-bs-target="#people_risk" type="button">
-
-                            People MOST at risk during FLOOD
-
-                        </button>
-                    </li>
-
-                    <li class="nav-item">
-                        <button class="nav-link" id="community_tab" data-bs-toggle="tab"
-                            data-bs-target="#community_risk" type="button">
-
-                            Flood Risks in Local Community
-
-                        </button>
-                    </li>
-
-                </ul>
-
-
-                <!-- Browser content -->
-                <div class="tab-content browser_content">
-
-                    <!-- First tab -->
-                    <div class="tab-pane fade show active" id="people_risk">
-
-                        <h2>People MOST at risk during FLOOD</h2>
-
-                        <p>
-                            Content about people who are more vulnerable
-                            during floods goes here.
-                        </p>
-
-                    </div>
-
-
-                    <!-- Second tab -->
-                    <div class="tab-pane fade" id="community_risk">
-
-                        <h2>Flood Risks in Local Community</h2>
-
-                        <p>
-                            Content about flood risks in local communities
-                            goes here.
-                        </p>
-
-                    </div>
-
-
-                    <!-- 404 page -->
-                    <div id="not_found" class="not_found">
-
-                        <h1>404</h1>
-
-                        <h2>Page Not Found</h2>
-
-                        <p>
-                            Sorry, we couldn't find the page you were
-                            looking for.
-                        </p>
-
-                        <button id="back_home">
-                            <i class="bi bi-house"></i>
-                            Back to Home
-                        </button>
-
-                    </div>
-
-                </div>
-
+      <div class="pc">
+        <div class="pc_screen">
+          <div class="browser_top">
+            <div class="browser_controls">
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
 
+            <p>WaveSafety Browser</p>
+          </div>
 
-            <!-- PC Stand -->
-            <div class="pc_stand"></div>
+          <!-- Search Bar -->
 
-            <!-- PC Base -->
-            <div class="pc_base"></div>
+          <form class="browser_search" id="browser_search">
+            <i class="bi bi-search"></i>
 
+            <input type="text" id="search_input" placeholder="Search for a page..." autocomplete="off" />
+
+            <button type="submit">Search</button>
+          </form>
+
+          <!-- Browser Tabs -->
+
+          <ul class="nav nav-tabs browser_tabs" id="browser_tabs">
+            <li class="nav-item">
+              <button class="nav-link active" id="people_tab" data-bs-toggle="tab" data-bs-target="#people_risk" type="button">People Most at Risk</button>
+            </li>
+
+            <li class="nav-item">
+              <button class="nav-link" id="community_tab" data-bs-toggle="tab" data-bs-target="#community_risk" type="button">Local Community Risks</button>
+            </li>
+          </ul>
+
+          <!-- Browser Content -->
+
+          <div class="tab-content browser_content">
+            <!-- People at Risk -->
+
+            <div class="tab-pane fade show active" id="people_risk">
+              <span class="section-label">UNDERSTANDING VULNERABILITY</span>
+
+              <h2>People Most at Risk During Floods</h2>
+
+              <p>Floods can affect everyone, but some people may face greater challenges because of their age, health, mobility or living conditions.</p>
+
+              <div class="risk-grid">
+                <div class="risk-card">
+                  <i class="bi bi-emoji-smile"></i>
+                  <h3>Children</h3>
+                  <p>Children may have difficulty recognising flood dangers and may need adult assistance to reach safe locations.</p>
+                </div>
+
+                <div class="risk-card">
+                  <i class="bi bi-person-walking"></i>
+                  <h3>Older Adults</h3>
+                  <p>Older adults may need additional time, transportation or support during evacuation.</p>
+                </div>
+
+                <div class="risk-card">
+                  <i class="bi bi-universal-access"></i>
+                  <h3>People with Disabilities</h3>
+                  <p>People with mobility, hearing, visual or other disabilities may face barriers when receiving warnings or evacuating.</p>
+                </div>
+
+                <div class="risk-card">
+                  <i class="bi bi-heart-pulse"></i>
+                  <h3>People with Health Needs</h3>
+                  <p>People who depend on regular medicines, medical equipment or healthcare services may need additional preparation.</p>
+                </div>
+
+                <div class="risk-card">
+                  <i class="bi bi-house-exclamation"></i>
+                  <h3>People in High-Risk Areas</h3>
+                  <p>People living near rivers, coastlines, floodplains or low-lying areas may face greater exposure to flooding.</p>
+                </div>
+
+                <div class="risk-card">
+                  <i class="bi bi-people"></i>
+                  <h3>Low-Income Households</h3>
+                  <p>Limited access to transportation, safe housing and emergency resources can make flood recovery more difficult.</p>
+                </div>
+              </div>
+
+              <div class="browser-note">
+                <i class="bi bi-lightbulb"></i>
+
+                <div>
+                  <strong>How can communities help?</strong>
+                  <p>Share warnings in accessible formats, identify people who may need assistance and include everyone in evacuation planning.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Community Risks -->
+
+            <div class="tab-pane fade" id="community_risk">
+              <span class="section-label">COMMUNITY IMPACT</span>
+
+              <h2>Flood Risks in Local Communities</h2>
+
+              <p>Flooding can affect more than individual homes. It can disrupt the environment, local economies and essential community services.</p>
+
+              <div class="community-list">
+                <div class="community-card">
+                  <div class="community-icon">
+                    <i class="bi bi-houses"></i>
+                  </div>
+
+                  <div>
+                    <h3>Homes and Buildings</h3>
+                    <p>Floodwater can damage houses, furniture, electrical systems and other property.</p>
+                  </div>
+                </div>
+
+                <div class="community-card">
+                  <div class="community-icon">
+                    <i class="bi bi-signpost-2"></i>
+                  </div>
+
+                  <div>
+                    <h3>Roads and Transportation</h3>
+                    <p>Flooded or damaged roads can prevent people from reaching schools, hospitals and workplaces.</p>
+                  </div>
+                </div>
+
+                <div class="community-card">
+                  <div class="community-icon">
+                    <i class="bi bi-flower1"></i>
+                  </div>
+
+                  <div>
+                    <h3>Agriculture and Livelihoods</h3>
+                    <p>Flooding can damage crops, farmland, livestock and local businesses, affecting household incomes.</p>
+                  </div>
+                </div>
+
+                <div class="community-card">
+                  <div class="community-icon">
+                    <i class="bi bi-droplet-half"></i>
+                  </div>
+
+                  <div>
+                    <h3>Water and Sanitation</h3>
+                    <p>Floodwater can contaminate drinking water sources and damage sanitation facilities.</p>
+                  </div>
+                </div>
+
+                <div class="community-card">
+                  <div class="community-icon">
+                    <i class="bi bi-hospital"></i>
+                  </div>
+
+                  <div>
+                    <h3>Essential Services</h3>
+                    <p>Flooding can interrupt electricity, healthcare, education and communication.</p>
+                  </div>
+                </div>
+
+                <div class="community-card">
+                  <div class="community-icon">
+                    <i class="bi bi-tree"></i>
+                  </div>
+
+                  <div>
+                    <h3>Natural Environment</h3>
+                    <p>Floods can cause soil erosion, spread waste and affect natural habitats.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="browser-note">
+                <i class="bi bi-people"></i>
+
+                <div>
+                  <strong>Community action matters</strong>
+                  <p>Local awareness, well-maintained drainage, early warnings and organised preparedness can help reduce flood impacts.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 404 Page -->
+
+            <div id="not_found" class="not_found">
+              <i class="bi bi-search"></i>
+
+              <h1>404</h1>
+
+              <h2>Page Not Found</h2>
+
+              <p>Sorry, we couldn't find that page. Try searching for one of the available topics.</p>
+
+              <button id="back_home" type="button">
+                <i class="bi bi-house"></i>
+                Back to Home
+              </button>
+            </div>
+          </div>
         </div>
 
+        <div class="pc_stand"></div>
+        <div class="pc_base"></div>
+      </div>
     </div>
 
     <!-- JavaScript -->
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
     <script src="js/flood_risk.js"></script>
-    <!-- Bootstrap CDN js Link -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
 
-    <!-- Aos js link -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Initiate AOS -->
-    <script>AOS.init();</script>
-
-</body>
-
+    <script>
+      AOS.init();
+    </script>
+  </body>
 </html>

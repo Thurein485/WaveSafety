@@ -15,7 +15,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 20px;
 }
 
 body {
@@ -25,50 +25,7 @@ body {
     font-family: Georgia, serif;
 }
 
-/* Navbar */
-
-.flood-navbar {
-    background: var(--dark-green);
-    margin: 6px 14px 0;
-    padding: 10px 18px;
-    border-radius: 36px;
-}
-
-.navbar-brand,
-.navbar-nav .nav-link {
-    color: var(--cream);
-}
-
-.navbar-brand {
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.navbar-nav .nav-link {
-    font-size: 13px;
-}
-
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
-    color: #fff;
-}
-
-.nav-signup {
-    background: var(--primary-green);
-    color: white;
-}
-
-.nav-login {
-    background: var(--cream);
-    color: var(--dark-green);
-}
-
-.nav-signup:hover,
-.nav-login:hover {
-    opacity: .85;
-}
-
-/* Scroll progress */
+/* Scroll Progress */
 
 .scroll-progress {
     position: fixed;
@@ -88,7 +45,6 @@ body {
     position: relative;
     display: flex;
     align-items: center;
-    margin-top: 5px;
 }
 
 .hero-overlay {
@@ -136,7 +92,7 @@ body {
     color: white;
 }
 
-/* Common sections */
+/* Common Sections */
 
 .intro-section,
 .solutions-section,
@@ -172,7 +128,7 @@ body {
     margin: auto;
 }
 
-/* Why and statistics */
+/* Why and Statistics */
 
 .why-card {
     height: 100%;
@@ -258,6 +214,7 @@ body {
     padding: 9px 19px;
     border-radius: 25px;
     font-family: inherit;
+    cursor: pointer;
 }
 
 .filter-btn:hover,
@@ -266,7 +223,7 @@ body {
     color: white;
 }
 
-/* Solution cards */
+/* Solution Cards */
 
 .solution-list {
     display: grid;
@@ -562,7 +519,7 @@ body {
     font-size: 14px;
 }
 
-/* CTA and footer */
+/* CTA and Footer */
 
 .final-cta {
     background: var(--dark-green);
@@ -604,7 +561,7 @@ body {
     font-size: 12px;
 }
 
-/* Back to top */
+/* Back to Top */
 
 .back-to-top {
     position: fixed;
@@ -629,10 +586,6 @@ body {
 /* Responsive */
 
 @media (max-width: 768px) {
-    .flood-navbar {
-        border-radius: 18px;
-        margin: 5px;
-    }
 
     .hero-content {
         padding: 45px 7%;
@@ -698,6 +651,7 @@ body {
 }
 
 @media (max-width: 400px) {
+
     .benefit-panel {
         grid-template-columns: 1fr;
     }

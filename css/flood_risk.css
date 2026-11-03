@@ -2,67 +2,90 @@
     box-sizing: border-box;
 }
 
-body {
-    background-color: #f4ebcd;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Main container */
+body {
+    margin: 0;
+    background-color: #f4ebcd;
+    color: #293a20;
+    font-family: Georgia, serif;
+}
+
+/* Medkit */
+
 .medkit_container {
     min-height: 200vh;
     padding-top: 100px;
 }
 
-/* Medkit */
 .medkit {
     width: 85%;
     max-width: 1100px;
     margin: auto;
-
     position: sticky;
     top: 80px;
 }
 
-/* Upper shell */
 .upper_shell {
     width: 100%;
     height: 120px;
-
     background-color: #c92f2f;
     border: 5px solid #851d1d;
-
     border-radius: 25px 25px 5px 5px;
-
     transform-origin: bottom;
     transform: rotateX(0deg);
-
     transition: transform 0.8s ease;
-
     position: relative;
     z-index: 3;
 }
 
-/* Upper compartment */
-.upper_content {
+.upper_content,
+.lower_content {
     height: 0;
     overflow: hidden;
-
     background-color: #d94b43;
-
     transition: height 0.8s ease;
 }
 
-/* Scrollable area */
 .scroll_container {
     height: 100%;
     overflow-y: auto;
-
     padding: 25px;
-
     background-color: #fffaf0;
     border-radius: 15px;
 }
 
-/* Middle cross */
+.scroll_container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll_container::-webkit-scrollbar-thumb {
+    background: #b7b99a;
+    border-radius: 10px;
+}
+
+.scroll_container h2 {
+    color: #293a20;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 8px 0 12px;
+}
+
+.section-label {
+    color: #9c6d20;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.section-intro {
+    color: #6c6c57;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
 .middle_cross {
     width: 100%;
     height: 90px;
@@ -76,6 +99,7 @@ body {
     position: relative;
     z-index: 2;
 }
+
 .middle_cross:hover {
     background-color: #a92323;
 }
@@ -83,57 +107,37 @@ body {
 .middle_cross:active {
     background-color: #851d1d;
 }
-/* Cross */
+
 .cross_vertical {
     width: 25px;
     height: 75px;
-
     background-color: white;
     border-radius: 5px;
-
     position: absolute;
 }
-
 
 .cross_horizontal {
     width: 75px;
     height: 25px;
-
     background-color: white;
     border-radius: 5px;
-
     position: absolute;
 }
 
-/* Lower compartment */
-.lower_content {
-    height: 0;
-    overflow: hidden;
-
-    background-color: #d94b43;
-
-    transition: height 0.8s ease;
-}
-
-/* Lower shell */
 .lower_shell {
     height: 100px;
-
     background-color: #c92f2f;
     border: 5px solid #851d1d;
-
     border-radius: 5px 5px 25px 25px;
-
     transform-origin: top;
     transform: rotateX(0deg);
-
     transition: transform 0.8s ease;
-
     position: relative;
     z-index: 3;
 }
 
-/* Upper shell opening */
+/* Opening Animation */
+
 .medkit_container.upper_open .upper_shell {
     transform: rotateX(110deg);
 }
@@ -142,7 +146,6 @@ body {
     height: 500px;
 }
 
-/* Lower shell opening */
 .medkit_container.lower_open .lower_shell {
     transform: rotateX(-110deg);
 }
@@ -151,17 +154,59 @@ body {
     height: 500px;
 }
 
-/* Sample content */
+/* Medkit Information Cards */
+
 .sample_content {
-    min-height: 250px;
+    min-height: 200px;
     padding: 25px;
     margin-top: 20px;
-
     background-color: #f4ebcd;
     border-radius: 15px;
 }
 
-/* PC Container */
+.sample_content h3 {
+    color: #293a20;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.sample_content p,
+.sample_content li {
+    color: #5f604e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sample_content ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.content-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background-color: #607840;
+    color: white;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.content-reminder {
+    background-color: #f4ebcd;
+    border-left: 4px solid #c92f2f;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+    color: #5f604e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Computer */
+
 .pc_container {
     width: 100%;
     padding: 100px 5%;
@@ -169,7 +214,6 @@ body {
     justify-content: center;
 }
 
-/* PC */
 .pc {
     width: 100%;
     max-width: 1100px;
@@ -178,7 +222,6 @@ body {
     align-items: center;
 }
 
-/* PC Screen */
 .pc_screen {
     width: 100%;
     min-height: 600px;
@@ -189,15 +232,14 @@ body {
 }
 
 /* Browser Top */
+
 .browser_top {
     height: 45px;
     background-color: #252a32;
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     position: relative;
 }
 
@@ -206,11 +248,9 @@ body {
     font-size: 14px;
 }
 
-/* Browser Controls */
 .browser_controls {
     position: absolute;
     left: 15px;
-
     display: flex;
     gap: 7px;
 }
@@ -230,13 +270,12 @@ body {
     background-color: #65b879;
 }
 
-
 /* Search Bar */
+
 .browser_search {
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 12px 15px;
     background-color: #343a40;
 }
@@ -249,7 +288,6 @@ body {
     flex: 1;
     min-width: 0;
     padding: 10px 15px;
-
     border: none;
     outline: none;
     border-radius: 8px;
@@ -259,13 +297,17 @@ body {
     padding: 10px 20px;
     border: none;
     border-radius: 8px;
-
     background-color: #c92f2f;
     color: white;
+    cursor: pointer;
 }
 
+.browser_search button:hover {
+    background-color: #a92323;
+}
 
-/* Bootstrap Tabs */
+/* Browser Tabs */
+
 .browser_tabs {
     background-color: #343a40;
     padding: 0 10px;
@@ -275,10 +317,8 @@ body {
 .browser_tabs .nav-link {
     color: white;
     background-color: #454c55;
-
     border: none;
     border-radius: 10px 10px 0 0;
-
     padding: 15px 20px;
     font-size: 14px;
 }
@@ -288,37 +328,338 @@ body {
     background-color: #fffaf0;
 }
 
-/* Tab Content */
+/* Browser Content */
+
 .browser_content {
     min-height: 470px;
     padding: 30px;
     background-color: #fffaf0;
 }
 
+.browser_content h2 {
+    color: #293a20;
+    font-size: 29px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.browser_content > .tab-pane > p {
+    color: #6c6c57;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* People at Risk */
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.risk-card {
+    background-color: #eef3e8;
+    border: 1px solid #dce5d2;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.risk-card i {
+    font-size: 27px;
+    color: #607840;
+}
+
+.risk-card h3 {
+    font-size: 17px;
+    font-weight: bold;
+    color: #293a20;
+    margin: 12px 0 8px;
+}
+
+.risk-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #626653;
+    margin: 0;
+}
+
+/* Community Risks */
+
+.community-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.community-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background-color: #eef3e8;
+    border: 1px solid #dce5d2;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.community-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background-color: #607840;
+    color: white;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.community-card h3 {
+    font-size: 17px;
+    font-weight: bold;
+    color: #293a20;
+    margin: 0 0 7px;
+}
+
+.community-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #626653;
+    margin: 0;
+}
+
+/* Information Note */
+
+.browser-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    margin-top: 25px;
+    background-color: #f4ebcd;
+    border-left: 4px solid #c59a35;
+    border-radius: 7px;
+}
+
+.browser-note > i {
+    color: #9c6d20;
+    font-size: 24px;
+}
+
+.browser-note strong {
+    color: #293a20;
+    font-size: 15px;
+}
+
+.browser-note p {
+    color: #626653;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 5px 0 0;
+}
+
 /* 404 */
+
 .not_found {
     display: none;
     text-align: center;
     padding: 60px 10px;
 }
 
+.not_found > i {
+    color: #607840;
+    font-size: 40px;
+}
+
 .not_found h1 {
     font-size: 100px;
     color: #c92f2f;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.not_found h2 {
+    font-size: 25px;
+}
+
+.not_found p {
+    color: #6c6c57;
+    font-size: 14px;
+}
+
+.not_found button {
+    background-color: #607840;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    margin-top: 15px;
+}
+
+.not_found button:hover {
+    background-color: #293a20;
 }
 
 /* PC Stand */
+
 .pc_stand {
     width: 120px;
     height: 80px;
     background-color: #343a40;
 }
 
-/* PC Base */
 .pc_base {
     width: 250px;
     height: 15px;
-
     background-color: #252a32;
     border-radius: 50%;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .medkit_container {
+        padding-top: 60px;
+    }
+
+    .medkit {
+        width: 92%;
+        top: 30px;
+    }
+
+    .scroll_container {
+        padding: 18px !important;
+    }
+
+    .scroll_container h2 {
+        font-size: 24px;
+    }
+
+    .sample_content {
+        padding: 18px;
+    }
+
+    .pc_container {
+        padding: 65px 3%;
+    }
+
+    .pc_screen {
+        border-width: 7px;
+        min-height: 500px;
+    }
+
+    .browser_search {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .browser_search input {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .browser_search button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .browser_tabs {
+        padding: 0 5px;
+    }
+
+    .browser_tabs .nav-link {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
+
+    .browser_content {
+        padding: 18px;
+    }
+
+    .browser_content h2 {
+        font-size: 23px;
+    }
+
+    .risk-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .upper_shell {
+        height: 85px;
+    }
+
+    .middle_cross {
+        height: 65px;
+    }
+
+    .cross_vertical {
+        height: 55px;
+        width: 20px;
+    }
+
+    .cross_horizontal {
+        width: 55px;
+        height: 20px;
+    }
+
+    .lower_shell {
+        height: 75px;
+    }
+
+    .medkit_container.upper_open .upper_content,
+    .medkit_container.lower_open .lower_content {
+        height: 430px;
+    }
+
+    .risk-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .community-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .community-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .browser_top p {
+        font-size: 12px;
+    }
+
+    .browser_controls {
+        left: 8px;
+        gap: 4px;
+    }
+
+    .browser_controls span {
+        width: 8px;
+        height: 8px;
+    }
+
+    .browser_tabs .nav-link {
+        padding: 10px 7px;
+        font-size: 10px;
+    }
+
+    .not_found h1 {
+        font-size: 75px;
+    }
+
+    .pc_stand {
+        height: 55px;
+        width: 85px;
+    }
+
+    .pc_base {
+        width: 190px;
+    }
 }
