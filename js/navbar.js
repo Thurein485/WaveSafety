@@ -4,6 +4,8 @@ const mobileMore = document.getElementById("mobile_more");
 const mobileSolution = document.getElementById("mobile_solution");
 const mobileFloodRisk = document.getElementById("mobile_flood_risk");
 const mobileNavButton = document.querySelectorAll(".mobile-nav-item");
+const activeMobileButton = document.querySelector(".mobile-bottom-nav .mobile-nav-item.active");
+const activeMobileLabel = activeMobileButton?.querySelector(".active-label") || mobileHome;
 
 const mobileLabels = [
     mobileHome,
@@ -13,9 +15,9 @@ const mobileLabels = [
     mobileFloodRisk
 ];
 
-// Show Home by default
+// Show the current page label by default
 mobileLabels.forEach(function (label) {
-    label.style.display = label === mobileHome ? "block" : "none";
+    label.style.display = label === activeMobileLabel ? "block" : "none";
 });
 
 mobileNavButton.forEach(function (button) {
@@ -36,7 +38,7 @@ mobileNavButton.forEach(function (button) {
             label.style.display = "none";
         });
 
-        mobileHome.style.display = "block";
+        activeMobileLabel.style.display = "block";
     });
 });
 

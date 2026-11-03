@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>WaveSafety | Flood Risk</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png" />
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -18,9 +19,593 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
     <link rel="stylesheet" href="css/flood_risk.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/footer.css" />
   </head>
 
   <body>
+    <!-- Desktop navbar -->
+    <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
+        <div class="container-fluid">
+
+            <!-- Website logo -->
+            <a class="navbar-brand flood-brand" href="index.html">
+                <img src="/image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
+                <span class="brand-name">WaveSafety</span>
+            </a>
+
+            <!-- Mobile toggler for tablet/desktop-width navigation -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Desktop navigation links and account buttons -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav mx-auto align-items-xl-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/flood_risk.html">Flood Risks</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/solutions.html">Solutions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/preparedness_guide.html">Preparedness</a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about-us.html">About Us</a>
+                    </li>
+                </ul>
+
+                <!-- Desktop account buttons -->
+
+                <!-- Shown when the user is logged out -->
+                <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
+
+                    <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+                        Log In
+                    </button>
+
+                    <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#signupModal">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Shown when the user is logged in -->
+                <div class="dropdown account_menu" id="loggedInControls">
+
+                    <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="account-avatar" id="navbarAvatar">U</span>
+
+                        <span class="account-trigger-text">
+                            <span class="account-username" id="navbarUsername">User</span>
+                        </span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="accountDropdown">
+
+                        <li class="account-dropdown-heading text-center">
+
+                            <span>
+                                <strong id="dropdownUsername">User</strong>
+                                <small id="dropdownEmail">user@example.com</small>
+                            </span>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <button class="dropdown-item" type="button" id="myProfileButton">
+                                <i class="bi bi-person me-2"></i> My Profile
+                            </button>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/lastest_update.html">
+                                <i class="bi bi-ui-checks"></i> Safety Portal
+                            </a>
+                        </li>
+
+                        <li>
+                            <button class="dropdown-item" type="button" id="switch_account_button"
+                                data-bs-toggle="modal" data-bs-target="#switch_account_modal">
+                                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+                            </button>
+                        </li>
+
+                        <li>
+                            <button class="dropdown-item account-logout" type="button" id="logoutButton">
+                                <i class="bi bi-box-arrow-right me-2"></i> Log Out
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Mobile navbar  -->
+    <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+
+        <!-- Flood risks shortcut -->
+        <a href="flood_risk.html" class="mobile-nav-item active" aria-current="page" aria-label="Flood Risks">
+            <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
+            <i class="bi bi-exclamation-triangle"></i>
+        </a>
+
+        <!-- Solutions shortcut -->
+        <a href="solutions.html" class="mobile-nav-item" aria-label="Solutions">
+            <span class="active-label" id="mobile_solution">Solutions</span>
+            <i class="bi bi-lightbulb"></i>
+        </a>
+
+        <!-- Home shortcut -->
+        <a href="index.html" class="mobile-nav-item" aria-label="Home">
+            <span class="active-label" id="mobile_home">Home</span>
+            <span class="mobile-icon-circle">
+                <i class="bi bi-house-door-fill"></i>
+            </span>
+        </a>
+
+        <!-- Updates shortcut -->
+        <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
+            <span class="active-label" id="mobile_updates">Preparedness</span>
+            <i class="bi bi-shield-check"></i>
+        </a>
+
+        <!-- Three dots open the sidebar -->
+
+        <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+            aria-controls="mobileSidebar" aria-label="Open menu">
+            <span class="active-label" id="mobile_more">More</span>
+            <i class="bi bi-three-dots-vertical"></i>
+        </button>
+
+    </nav>
+
+
+    <!-- mobile sidebar -->
+    <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
+        aria-labelledby="mobileSidebarTitle">
+
+        <!-- Sidebar header -->
+        <div class="offcanvas-header">
+            <a href="index.html" class="sidebar-brand">
+                <img src="/image/favicon.png" alt="WaveSafety Logo">
+                <span id="mobileSidebarTitle">WaveSafety</span>
+            </a>
+
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <!-- Sidebar links and account options -->
+        <div class="offcanvas-body">
+
+            <p class="sidebar-label text-center">YOUR ACCOUNT</p>
+            <!-- Shown when the user is logged in -->
+            <div class="dropdown account_menu d-flex justify-content-center w-100" id="mobileLoggedInControls">
+
+                <button class="btn account-trigger dropdown-toggle ms-5" type="button" id="mobile_account_dropdown"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+
+                    <span class="account-avatar" id="mobileNavbarAvatar">U</span>
+
+                    <span class="account-trigger-text">
+                        <span class="account-username" id="mobileNavbarUsername">User</span>
+                    </span>
+
+                </button>
+
+                <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown " aria-labelledby="mobile_account_dropdown">
+
+                    <li class="account-dropdown-heading">
+
+
+
+                        <span>
+                            <strong id="mobileDropdownUsername">User</strong>
+                            <small id="mobileDropdownEmail">user@example.com</small>
+                        </span>
+
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <button class="dropdown-item" type="button" id="mobileMyProfileButton">
+                            <i class="bi bi-person me-2"></i> My Profile
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="dropdown-item" type="button" id="mobile_switch_account_button"
+                            data-bs-toggle="modal" data-bs-target="#switch_account_modal">
+                            <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
+                            <i class="bi bi-box-arrow-right me-2"></i> Log Out
+                        </button>
+                    </li>
+
+                </ul>
+            </div>
+
+            <hr class="sidebar-divider">
+
+            <p class="sidebar-label">NAVIGATION</p>
+
+            <a href="index.html" class="sidebar-link">
+                <i class="bi bi-house-door"></i> Home
+            </a>
+
+            <a href="flood_risk.html" class="sidebar-link active" aria-current="page">
+                <i class="bi bi-exclamation-triangle"></i> Flood Risks
+            </a>
+
+            <a href="solutions.html" class="sidebar-link">
+                <i class="bi bi-lightbulb"></i> Solutions
+            </a>
+
+            <a href="preparedness_guide.html" class="sidebar-link">
+                <i class="bi bi-shield-check"></i> Preparedness
+            </a>
+
+            <a href="about-us.html" class="sidebar-link">
+                <i class="bi bi-info-circle"></i> About Us
+            </a>
+
+            <hr class="sidebar-divider">
+
+            <p class="sidebar-label">YOUR ACCOUNT</p>
+
+            <button class="sidebar-signup authentication_button" type="button" data-bs-dismiss="offcanvas"
+                data-bs-toggle="modal" data-bs-target="#signupModal">
+                <i class="bi bi-person-plus me-2"></i> Sign Up
+            </button>
+
+            <button class="sidebar-login authentication_button" type="button" data-bs-dismiss="offcanvas"
+                data-bs-toggle="modal" data-bs-target="#loginModal">
+                Log In
+            </button>
+
+
+
+            <!-- Preparedness information card -->
+            <div class="sidebar-tip">
+                <i class="bi bi-shield-check"></i>
+                <h5>Stay flood-ready</h5>
+                <p>Learn how to prepare before a flood happens.</p>
+                <a href="preparedness_guide.html">View safety guide →</a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Sign up modal -->
+    <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Modal header -->
+                <div class="modal-header auth-modal-header">
+                    <div>
+                        <div class="modal-icon">
+                            <i class="bi bi-person-plus"></i>
+                        </div>
+
+                        <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
+                        <p>Create an account to stay informed and prepared.</p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
+                        aria-label="Close"></button>
+                </div>
+
+                <!-- Sign-up form -->
+                <div class="modal-body">
+                    <form id="signupForm">
+
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" name="name"
+                                placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="signupEmail" name="email"
+                                placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" name="password"
+                                placeholder="Create a password" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                placeholder="Enter your password again" required>
+                        </div>
+
+                        <div id="signupMessage" class="mb-3"></div>
+                        <button type="submit" class="auth-submit" id="create_button">
+                            Create Account <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <!-- Switch to the login modal -->
+                        <p class="auth-switch">
+                            Already have an account?
+                            <button type="button" class="text-button" data-bs-target="#loginModal"
+                                data-bs-toggle="modal" data-bs-dismiss="modal">
+                                Log in
+                            </button>
+                        </p>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Log in modal-->
+    <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Modal header -->
+                <div class="modal-header auth-modal-header">
+                    <div>
+                        <div class="modal-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
+                        <p>Log in to continue with WaveSafety.</p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
+                        aria-label="Close"></button>
+                </div>
+
+                <!-- Login form -->
+                <div class="modal-body">
+                    <form id="loginForm">
+
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" name="email"
+                                placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" name="password"
+                                placeholder="Enter your password" required>
+                        </div>
+
+                        <div id="loginMessage" class="mb-3"></div>
+                        <button type="submit" class="auth-submit">
+                            Log In <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <!-- Switch to the sign-up modal -->
+                        <p class="auth-switch">
+                            Don't have an account?
+                            <button type="button" class="text-button" data-bs-target="#signupModal"
+                                data-bs-toggle="modal" data-bs-dismiss="modal">
+                                Sign up
+                            </button>
+                        </p>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign in require MODAL -->
+    <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Modal header -->
+                <div class="modal-header auth-modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
+                        aria-label="Close"></button>
+                </div>
+
+                <!-- Sign-up form -->
+                <div class="modal-body">
+                    <h2>Sign in require to access this page</h2>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
+                        id="logged_out_controls">
+
+                        <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+                            data-bs-target="#loginModal">
+                            Log In
+                        </button>
+
+                        <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+                            data-bs-target="#signupModal">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--Switch Account MODAL-->
+    <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+
+                <div class="modal-header auth-modal-header">
+                    <h3>Switch Account</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
+                        aria-label="Close"></button>
+                </div>
+
+
+                <div class="modal-body">
+                    <ul id="acc_list_container" class="list-group list-unstyled">
+                    </ul>
+                </div>
+
+                <div class="modal-footer">
+
+
+                    <button class="btn add_acc_button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#swLoginModal">
+                        Log In
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Switch Acc LOG-IN MODAL -->
+    <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Modal header -->
+                <div class="modal-header auth-modal-header">
+                    <div>
+                        <div class="modal-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
+                        <p>Log in to add another account.</p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
+                        aria-label="Close"></button>
+                </div>
+
+                <!-- Login form -->
+                <div class="modal-body">
+                    <form id="swLoginForm">
+
+                        <div class="mb-3">
+                            <label for="swLoginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="swLoginEmail" name="email"
+                                placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="swLoginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="swLoginPassword" name="password"
+                                placeholder="Enter your password" required>
+                        </div>
+
+                        <div id="swLoginMessage" class="mb-3"></div>
+
+                        <button type="submit" class="auth-submit">
+                            Log In <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--REPLACE ACCOUNT MODAL -->
+    <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="replaceAccountTitle">
+                        Replace an Account
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <p>
+                        Your switch account list is full.
+                        Choose an account to replace with the new one.
+                    </p>
+
+                    <form id="replaceAccountForm">
+
+                        <div class="mb-3">
+                            <label for="replaceAccountSelect" class="form-label">
+                                Select an account
+                            </label>
+
+                            <select id="replaceAccountSelect" class="form-select" required>
+                                <option value="">Choose an account</option>
+                            </select>
+                        </div>
+
+                        <div id="replaceAccountMessage" class="mb-3"></div>
+
+                        <button type="submit" class="auth-submit">
+                            Replace Account
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- JavaScript -->
+
+
     <!-- Medkit Section -->
 
     <div class="medkit_container">
@@ -410,6 +995,19 @@
       </div>
     </div>
 
+    <footer class="wavesafety-footer pt-5">
+      <div class="container">
+        <div class="row g-4 pb-4">
+          <div class="col-lg-4 col-md-6"><a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3"><img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span></a><p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through reliable information and practical safety guidance.</p><div class="d-flex gap-3 mt-3"><a href="#" class="footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" class="footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" class="footer-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="mailto:info@wavesafety.com" class="footer-social" aria-label="Email"><i class="bi bi-envelope-fill"></i></a></div></div>
+          <div class="col-6 col-lg-2 col-md-3"><h5 class="footer-heading">Explore</h5><ul class="list-unstyled footer-links"><li><a href="index.html">Home</a></li><li><a class="active" href="flood_risk.html" aria-current="page">Flood Risks</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="preparedness_guide.html">Preparedness</a></li><li><a href="lastest_update.html">Updates</a></li></ul></div>
+          <div class="col-6 col-lg-2 col-md-3"><h5 class="footer-heading">About Us</h5><ul class="list-unstyled footer-links"><li><a href="about-us.html">Our Mission</a></li><li><a href="about-us.html#members">Our Team</a></li><li><a href="about-us.html#contact">Contact Us</a></li></ul></div>
+          <div class="col-lg-4 col-md-12"><div class="footer-safety-card p-4 rounded-4 h-100"><i class="bi bi-shield-check safety-icon"></i><h5 class="footer-heading mt-3">Be Ready Before the Flood</h5><p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for emergencies.</p><a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2"></i></a></div></div>
+        </div>
+        <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3"><i class="bi bi-exclamation-triangle-fill reminder-icon"></i><div><h6 class="mb-1">Flood Safety Reminder</h6><p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p></div></div>
+        <div class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p><div class="d-flex flex-wrap gap-3"><a href="about-us.html" class="bottom-link">About Us</a><a href="preparedness_guide.html" class="bottom-link">Safety Guide</a><a href="#" class="bottom-link">Back to Top ↑</a></div></div>
+      </div>
+    </footer>
+
     <!-- JavaScript -->
 
     <script
@@ -417,6 +1015,7 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
+    <script src="js/navbar.js"></script>
 
     <script src="js/flood_risk.js"></script>
 
