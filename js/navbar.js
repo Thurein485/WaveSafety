@@ -40,6 +40,20 @@ mobileNavButton.forEach(function (button) {
     });
 });
 
+//  =========== Centering the profile in the mobile sidebar ===========
+const centeringProfile = document.getElementById("mobile_account_dropdown")
+centeringProfile.addEventListener("click", function () {
+    centeringProfile.classList.remove("ms-5");
+});
+
+document.addEventListener("click", function (event) {
+
+    if (!centeringProfile.contains(event.target)) {
+        centeringProfile.classList.add("ms-5");
+    }
+
+});
+
 // =================== Authentication ==============
 
 const authLogin = document.querySelectorAll(".account_menu")

@@ -203,7 +203,9 @@
     font-size: 15px;
     font-weight: 700;
 }
-
+#dropdownUsername {
+    font-size: 1.5rem;
+}
 .account-username {
     font-size: 14px;
     font-weight: 700;
@@ -219,10 +221,9 @@
 }
 
 .account-dropdown-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
+  
+    padding: 5px 12px;
+    text-align: center;
 }
 
 .account-dropdown-heading strong,
@@ -506,6 +507,23 @@
     border-top: 1px solid var(--border-color);
     background: var(--soft-green);
 }
+.list-group > li {
+    border-radius: 5px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+
+#acc_list_container .list-group-item:not(.active):hover {
+    background-color: #ff930e82;
+    
+}
+
+
+.list-group > li .active{
+    background-color: #ff9d26;
+
+} 
 
 #acc_list_container .list-group-item {
     padding: 13px;
