@@ -1,18 +1,21 @@
+
+/* GENERAL */
+
 body {
-    background-color: #fdfdfd;
-    color: #24352a;
+    background-color: #ffffff;
+    color: #172700;
     font-family: Arial, sans-serif;
     margin: 0;
 }
 
 .dashboard_header {
-    background-color: #18291f;
+    background-color: #172700;
     color: white;
-    border-bottom: 5px solid #ff9638;
+    border-bottom: 5px solid #f77f00;
 }
 
 .eyebrow {
-    color: #ff9638;
+    color: #ffb703;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -27,11 +30,11 @@ body {
 }
 
 .dashboard_header h1 span {
-    color: #ff9638;
+    color: #ffb703;
 }
 
 .header_description {
-    color: #f9f9f9;
+    color: #ffffff;
     max-width: 580px;
     line-height: 1.8;
     margin-bottom: 26px;
@@ -45,7 +48,7 @@ body {
 }
 
 .region_picker label {
-    color: #dce4d9;
+    color: #ffffff;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -54,15 +57,15 @@ body {
 .region_picker select {
     width: 100%;
     padding: 12px 14px;
-    background-color: #fffdf8;
-    color: #18291f;
-    border: 1px solid #637565;
+    background-color: #ffffff;
+    color: #172700;
+    border: 1px solid #385e00;
     border-radius: 10px;
     font-weight: 700;
 }
 
 .region_picker select:focus {
-    outline: 2px solid #ff9638;
+    outline: 2px solid #f77f00;
 }
 
 .dashboard_main {
@@ -77,14 +80,15 @@ body {
     margin-bottom: 22px;
 }
 
-.section_heading h2, .alert_header h2 {
+.section_heading h2,
+.alert_header h2 {
     font-size: clamp(1.4rem, 3vw, 1.8rem);
     font-weight: 850;
     margin: 0;
 }
 
 .section_kicker {
-    color: #476a43;
+    color: #385e00;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -93,8 +97,8 @@ body {
 
 .refresh_button {
     flex-shrink: 0;
-    background-color: #ff9638;
-    color: #2b261e;
+    background-color: #f77f00;
+    color: #ffffff;
     border: none;
     border-radius: 9px;
     padding: 11px 16px;
@@ -103,7 +107,7 @@ body {
 }
 
 .refresh_button:hover {
-    background-color: #ffb05f;
+    background-color: #385e00;
 }
 
 .refresh_button:disabled {
@@ -111,20 +115,21 @@ body {
     cursor: not-allowed;
 }
 
+
+/* METRIC CARDS */
+
 .metric_card {
     height: 100%;
     min-height: 245px;
     padding: 26px;
     border-radius: 18px;
-    box-shadow: 0 8px 22px rgba(24, 41, 31, 0.1);
+    box-shadow: 0 8px 22px rgba(23, 39, 0, 0.1);
 }
 
-
-
 .total_card {
-    background-color: #18291f;
+    background-color: #172700;
     color: white;
-    border-top: 5px solid #8f1d2c;
+    border-top: 5px solid #f77f00;
 }
 
 .metric_top {
@@ -145,35 +150,35 @@ body {
 }
 
 .orange_icon {
-    background-color: #fff0dd;
-    color: #b85b0b;
+    background-color: #ffb703;
+    color: #172700;
 }
 
 .red_icon {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #ff929b;
+    background-color: #385e00;
+    color: #ffffff;
 }
 
 .metric_tag {
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 1.5px;
-    color: #748073;
+    color: #385e00;
 }
 
 .total_card .metric_tag {
-    color: #d0d9d0;
+    color: #ffffff;
 }
 
 .metric_label {
-    color: #748073;
+    color: #385e00;
     font-weight: 700;
     font-size: 14px;
     margin-bottom: 8px;
 }
 
 .total_card .metric_label {
-    color: #d0d9d0;
+    color: #ffffff;
 }
 
 .metric_number {
@@ -187,47 +192,49 @@ body {
 .metric_note {
     font-size: 12px;
     line-height: 1.7;
-    color: #748073;
+    color: #385e00;
     margin: 0;
 }
 
 .total_card .metric_note {
-    color: #d0d9d0;
+    color: #ffffff;
 }
+
+.current_card {
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-top: 5px solid #f77f00;
+}
+
+
+/* ALERT PANEL */
 
 .alert_panel {
     overflow: hidden;
     background-color: #ffffff;
-    border: 1px solid #e4e6dc;
+    border: 1px solid #385e00;
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(24, 41, 31, 0.08);
+    box-shadow: 0 10px 30px rgba(23, 39, 0, 0.08);
 }
+
 .alert_panel.below-threshold {
     background-color: #ffffff;
-    border-color: #e4e6dc;
-    color: #24352a;
+    border-color: #385e00;
+    color: #172700;
 }
 
 .alert_panel.threshold-reached {
     background-color: #ffffff;
-    border-color: #e4e6dc;
-    color: #24352a;
+    border-color: #f77f00;
+    color: #172700;
 }
 
 .alert_panel.below-threshold .risk_status {
-    color: #476a43;
+    color: #385e00;
 }
 
 .alert_panel.threshold-reached .risk_status {
-    color: #a20000;
-}
-
-.alert_panel.below-threshold .risk_status {
-    color: #245b38;
-}
-
-.alert_panel.threshold-reached .risk_status {
-    color: #8f1d2c;
+    color: #f77f00;
 }
 
 .alert_header {
@@ -235,14 +242,14 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 18px;
-    background-color: #18291f;
+    background-color: #172700;
     color: white;
     padding: 24px 28px;
-    border-bottom: 4px solid #ff9638;
+    border-bottom: 4px solid #f77f00;
 }
 
 .alert_header .section_kicker {
-    color: #ff9638;
+    color: #ffb703;
 }
 
 .alert_symbol {
@@ -252,8 +259,8 @@ body {
     width: 52px;
     height: 52px;
     border-radius: 15px;
-    background-color: rgba(255, 150, 56, 0.16);
-    color: #ff9638;
+    background-color: #385e00;
+    color: #ffb703;
     font-size: 25px;
 }
 
@@ -265,45 +272,26 @@ body {
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 1.5px;
-    color: #748073;
+    color: #385e00;
     margin-bottom: 10px;
 }
 
 .risk_status {
     display: inline-block;
     max-width: 100%;
-    color: #a20000;
-    font-size: clamp(1.5rem, 4vw, 2.4rem);
-    font-weight: 900;
+    color: #f77f00;
+    font-size: 30px;
+    font-weight: 800;
     line-height: 1.3;
     overflow-wrap: anywhere;
-    margin-bottom: 12px;
+    margin: 0 0 16px;
 }
 
 .alert_explanation {
     max-width: 760px;
-    color: #5f6c60;
+    color: #385e00;
     font-size: 14px;
     line-height: 1.9;
-}
-
-.threshold_details {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    background-color: #f5f3eb;
-    border: 1px solid #e4e6dc;
-    border-radius: 12px;
-    padding: 16px;
-    margin: 22px 0;
-}
-
-.risk_status {
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1.3;
-    margin: 0 0 16px;
 }
 
 .risk_status_note {
@@ -314,22 +302,41 @@ body {
     color: inherit;
     opacity: 0.9;
 }
+
+
+/* THRESHOLD DETAILS */
+
+.threshold_details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 22px 0;
+}
+
 .detail_label {
     display: block;
-    color: #748073;
+    color: #385e00;
     font-size: 12px;
     margin-bottom: 5px;
 }
 
 .threshold_details strong {
-    color: #18291f;
+    color: #172700;
     font-size: 1.1rem;
 }
 
 .threshold_icon {
-    color: #ff9638;
+    color: #f77f00;
     font-size: 28px;
 }
+
+
+/* RAINFALL METER */
 
 .meter_heading {
     display: flex;
@@ -342,14 +349,14 @@ body {
 }
 
 .meter_heading span:last-child {
-    color: #748073;
+    color: #385e00;
     text-align: right;
 }
 
 .rainfall_meter {
     width: 100%;
     height: 14px;
-    background-color: #e5e1d7;
+    background-color: #385e00;
     border-radius: 20px;
     overflow: hidden;
 }
@@ -357,7 +364,7 @@ body {
 .rainfall_meter_fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #ff9638, #8f1d2c);
+    background: linear-gradient(90deg, #ffb703, #f77f00);
     border-radius: 20px;
     transition: width 0.5s ease;
 }
@@ -366,19 +373,32 @@ body {
     margin: 10px 0 0;
     font-size: 11px;
     line-height: 1.7;
-    color: #748073;
+    color: #385e00;
 }
+
+
+/* PREPAREDNESS */
 
 .preparedness_icon {
     font-size: 30px;
-    color: #476a43;
+    color: #385e00;
 }
 
 
+/* ACTION CARDS */
+
+.action_card {
+    height: 100%;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-radius: 15px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
 
 .action_card:hover {
     transform: translateY(-3px);
-    border-color: #ff9638;
+    border-color: #f77f00;
 }
 
 .action_number {
@@ -387,8 +407,8 @@ body {
     justify-content: center;
     width: 37px;
     height: 37px;
-    background-color: #fff0dd;
-    color: #a44d08;
+    background-color: #ffb703;
+    color: #172700;
     border-radius: 10px;
     font-weight: 900;
     font-size: 12px;
@@ -399,14 +419,18 @@ body {
     font-size: 17px;
     font-weight: 850;
     margin-bottom: 10px;
+    color: #2a4700;
 }
 
 .action_card p {
-    color: #748073;
+    color: #385e00;
     font-size: 13px;
     line-height: 1.8;
     margin-bottom: 0;
 }
+
+
+/* DATA FOOTER */
 
 .data_footer {
     display: flex;
@@ -414,8 +438,8 @@ body {
     gap: 16px;
     padding: 24px;
     margin-bottom: 24px;
-    background-color: #f5f6f4;
-    border: 1px solid #d9e0d3;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
     border-radius: 16px;
 }
 
@@ -427,8 +451,8 @@ body {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background-color: #18291f;
-    color: #ff9638;
+    background-color: #2a4700;
+    color: #ffb703;
     font-size: 20px;
 }
 
@@ -436,38 +460,26 @@ body {
     font-size: 15px;
     font-weight: 850;
     margin-bottom: 10px;
+    color: #2a4700;
 }
 
 .data_footer p {
-    color: #637064;
+    color: #385e00;
     font-size: 12px;
     line-height: 1.8;
     margin-bottom: 8px;
 }
 
 .data_footer a {
-    color: #8f1d2c;
+    color: #f77f00;
     font-weight: 800;
 }
 
-.current_card {
-    background-color: #ffffff;
-    border: 1px solid #e4e6dc;
-    border-top: 5px solid #ff9638;
-}
 
-
-.action_card {
-    height: 100%;
-    padding: 22px;
-    background-color: #ffffff;
-    border: 1px solid #e4e6dc;
-    border-radius: 15px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
+/* MOBILE */
 
 @media (max-width: 576px) {
+
     .dashboard_header h1 {
         letter-spacing: -1px;
     }
@@ -490,11 +502,13 @@ body {
     }
 }
 
-/* Flood map*/
+
+/* FLOOD MAP */
 
 .flood_map_section {
-    background-color: #f4ebcd;
+    background-color: #ffffff;
     padding: 30px;
+    border: 1px solid #385e00;
     border-radius: 12px;
 }
 
@@ -502,12 +516,9 @@ body {
     margin-bottom: 20px;
 }
 
-
-
 #myanmar_map {
     min-width: 180px;
     max-width: 300px;
-
 }
 
 #myanmar_map svg {
@@ -515,7 +526,8 @@ body {
     height: auto;
 }
 
-/* Map regions */
+
+/* MAP REGIONS */
 
 #myanmar_map path {
     stroke: #ffffff;
@@ -525,37 +537,41 @@ body {
 }
 
 #myanmar_map path:hover {
-    stroke: #292929;
+    stroke: #172700;
     stroke-width: 2.5;
 }
 
-/* Risk colours */
+
+/* RISK COLOURS */
 
 #myanmar_map .low {
-    fill: #7dbb83;
+    fill: #385e00;
 }
 
 #myanmar_map .moderate {
-    fill: #f5d76e;
+    fill: #ffb703;
 }
 
 #myanmar_map .high {
-    fill: #f39a4a;
+    fill: #f77f00;
 }
 
 #myanmar_map .very_high {
-    fill: #cf5151;
+    fill: #172700;
 }
 
-/* Information panel */
+
+/* INFORMATION PANEL */
 
 .region_information {
-    background-color: #fffaf0;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
     padding: 20px;
     border-radius: 10px;
 }
 
-/* Legend */
+
+/* LEGEND */
 
 .map_legend {
     display: flex;
@@ -578,17 +594,17 @@ body {
 }
 
 .risk_colour.low {
-    background-color: #7dbb83;
+    background-color: #385e00;
 }
 
 .risk_colour.moderate {
-    background-color: #f5d76e;
+    background-color: #ffb703;
 }
 
 .risk_colour.high {
-    background-color: #f39a4a;
+    background-color: #f77f00;
 }
 
 .risk_colour.very_high {
-    background-color: #cf5151;
+    background-color: #172700;
 }
