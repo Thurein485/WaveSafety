@@ -11,8 +11,8 @@ html {
 
 body {
     margin: 0;
-    background: #f8faf5;
-    color: #263421;
+    background: #ffffff;
+    color: #172700;
 }
 
 .section-padding {
@@ -20,7 +20,7 @@ body {
 }
 
 .soft-section {
-    background: #eef3e8;
+    background: #ffffff;
 }
 
 .section-heading {
@@ -31,7 +31,7 @@ body {
 
 .section-heading span,
 .section-label {
-    color: #607840;
+    color: #385e00;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -39,20 +39,20 @@ body {
 
 .section-heading h2 {
     margin: 12px 0;
-    color: #193e29;
+    color: #2a4700;
     font-size: clamp(28px, 4vw, 40px);
     font-weight: 800;
 }
 
 .section-heading p,
 .section-description {
-    color: #737d72;
+    color: #385e00;
     line-height: 1.8;
 }
 
 .content-heading {
     margin-bottom: 20px;
-    color: #193e29;
+    color: #2a4700;
     font-size: 30px;
     font-weight: 700;
 }
@@ -63,11 +63,11 @@ body {
 .about-hero {
     padding: 100px 0;
     overflow: hidden;
-    background: #f4edcf;
+    background: #ffffff;
 }
 
 .hero-label {
-    color: #607840;
+    color: #385e00;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -75,19 +75,19 @@ body {
 
 .about-hero h1 {
     margin: 25px 0;
-    color: #293a20;
+    color: #172700;
     font-size: clamp(40px, 6vw, 68px);
     font-weight: 800;
     line-height: 1.12;
 }
 
 .about-hero h1 span {
-    color: #607840;
+    color: #f77f00;
 }
 
 .about-hero p {
     max-width: 550px;
-    color: #596451;
+    color: #385e00;
     line-height: 1.9;
 }
 
@@ -105,24 +105,24 @@ body {
     gap: 12px;
     padding: 14px 22px;
     border-radius: 6px;
-    background: #293a20;
+    background: #2a4700;
     color: white;
     text-decoration: none;
 }
 
 .hero-button:hover {
-    background: #607840;
+    background: #385e00;
     color: white;
 }
 
 .hero-secondary {
-    color: #293a20;
+    color: #2a4700;
     font-weight: 700;
     text-decoration: none;
 }
 
 .hero-secondary:hover {
-    color: #607840;
+    color: #f77f00;
 }
 
 .hero-visual {
@@ -133,15 +133,15 @@ body {
     justify-content: center;
     overflow: hidden;
     border-radius: 48% 48% 12px 12px;
-    background: #293a20;
-    color: #f4edcf;
+    background: #2a4700;
+    color: #ffffff;
 }
 
 .water-circle {
     position: absolute;
     width: 320px;
     height: 320px;
-    border: 1px solid #c5d99c55;
+    border: 1px solid #ffb70355;
     border-radius: 50%;
 }
 
@@ -167,7 +167,7 @@ body {
 }
 
 .hero-visual-text i {
-    color: #c5d99c;
+    color: #ffb703;
     font-size: 45px;
 }
 
@@ -178,7 +178,7 @@ body {
 }
 
 .hero-visual-text span {
-    color: #c5d99c;
+    color: #ffb703;
     font-size: 10px;
     letter-spacing: 2px;
 }
@@ -190,7 +190,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #dcebc8;
+    color: #ffffff;
     font-size: 12px;
 }
 
@@ -209,24 +209,24 @@ body {
     gap: 15px;
     margin-top: 25px;
     padding: 20px;
-    border-left: 4px solid #607840;
+    border-left: 4px solid #f77f00;
     border-radius: 0 10px 10px 0;
-    background: #eef3e8;
+    background: #ffffff;
 }
 
 .why-highlight i {
-    color: #607840;
+    color: #f77f00;
     font-size: 25px;
 }
 
 .why-highlight h5 {
-    color: #193e29;
+    color: #2a4700;
     font-weight: 700;
 }
 
 .why-highlight p {
     margin: 0;
-    color: #687367;
+    color: #385e00;
     font-size: 14px;
 }
 
@@ -236,15 +236,15 @@ body {
 .what-card {
     height: 100%;
     padding: 30px;
-    border: 1px solid #e1e9dc;
+    border: 1px solid #385e00;
     border-radius: 15px;
-    background: white;
+    background: #ffffff;
     transition: 0.3s;
 }
 
 .what-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px #193e2910;
+    box-shadow: 0 12px 30px #2a470010;
 }
 
 .what-card i {
@@ -255,20 +255,20 @@ body {
     justify-content: center;
     margin-bottom: 22px;
     border-radius: 14px;
-    background: #e8f0df;
-    color: #45652f;
+    background: #ffffff;
+    color: #385e00;
     font-size: 28px;
 }
 
 .what-card h4 {
-    color: #193e29;
+    color: #2a4700;
     font-size: 20px;
     font-weight: 700;
 }
 
 .what-card p {
     margin: 0;
-    color: #737d72;
+    color: #385e00;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -290,8 +290,8 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 16px;
-    background: #193e29;
-    color: #dcebc8;
+    background: #2a4700;
+    color: #ffb703;
     font-size: 70px;
 }
 
@@ -299,11 +299,11 @@ body {
     flex: 1;
     padding: 30px;
     border-radius: 16px;
-    background: #eef3e8;
+    background: #ffffff;
 }
 
 .purpose-content span {
-    color: #607840;
+    color: #f77f00;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -311,14 +311,14 @@ body {
 
 .purpose-content h3 {
     margin: 12px 0;
-    color: #193e29;
+    color: #2a4700;
     font-size: 24px;
     font-weight: 700;
 }
 
 .purpose-content p {
     margin: 0;
-    color: #687367;
+    color: #385e00;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -330,13 +330,13 @@ body {
     display: inline-flex;
     gap: 10px;
     margin-top: 10px;
-    color: #45652f;
+    color: #385e00;
     font-weight: 700;
     text-decoration: none;
 }
 
 .text-link:hover {
-    color: #193e29;
+    color: #f77f00;
 }
 
 
@@ -365,7 +365,7 @@ body {
     width: 34%;
     padding: 10px 10px 20px;
     border-radius: 12px;
-    background: #607840;
+    background: #385e00;
     color: white;
     text-align: center;
     cursor: pointer;
@@ -384,7 +384,7 @@ body {
     margin: 12px 0;
     padding: 7px 20px;
     border-radius: 30px;
-    background: #293a20;
+    background: #172700;
     font-size: 12px;
     font-weight: 600;
 }
@@ -398,7 +398,7 @@ body {
 .member-card.center {
     z-index: 3;
     transform: translateX(0) scale(1.08);
-    background: #193e29;
+    background: #2a4700;
 }
 
 .member-card.left {
@@ -428,13 +428,13 @@ body {
     transform: translateY(-50%);
     border: 0;
     border-radius: 50%;
-    background: #193e29;
+    background: #2a4700;
     color: white;
     cursor: pointer;
 }
 
 .member-arrow:hover {
-    background: #607840;
+    background: #f77f00;
 }
 
 .prev-btn {
@@ -447,7 +447,7 @@ body {
 
 .member-hint {
     margin-top: 20px;
-    color: #899286;
+    color: #385e00;
     font-size: 13px;
     text-align: center;
 }
@@ -463,26 +463,26 @@ body {
 .accordion-item {
     margin-bottom: 12px;
     overflow: hidden;
-    border: 1px solid #e0e8da !important;
+    border: 1px solid #385e00 !important;
     border-radius: 10px !important;
-    background: white;
+    background: #ffffff;
 }
 
 .accordion-button {
     padding: 20px;
-    color: #193e29;
+    color: #2a4700;
     font-weight: 600;
-    background: white;
+    background: #ffffff;
     box-shadow: none !important;
 }
 
 .accordion-button:not(.collapsed) {
-    color: #193e29;
-    background: #f1f6ee;
+    color: #2a4700;
+    background: #ffffff;
 }
 
 .accordion-body {
-    color: #737d72;
+    color: #385e00;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -494,23 +494,23 @@ body {
 .contact-form-card {
     height: 100%;
     padding: 28px;
-    border: 1px solid #e3e9df;
+    border: 1px solid #385e00;
     border-radius: 16px;
-    background: white;
-    box-shadow: 0 10px 30px #193e2908;
+    background: #ffffff;
+    box-shadow: 0 10px 30px #2a470008;
 }
 
 .review-form-card h3,
 .contact-form-card h3,
 .reviews-list-header h3 {
     margin-bottom: 22px;
-    color: #193e29;
+    color: #2a4700;
     font-size: 22px;
     font-weight: 700;
 }
 
 .form-label {
-    color: #263421;
+    color: #172700;
     font-size: 14px;
     font-weight: 600;
 }
@@ -518,7 +518,7 @@ body {
 .form-control,
 .form-select {
     min-height: 45px;
-    border-color: #dce4d9;
+    border-color: #385e00;
     border-radius: 8px;
     font-size: 14px;
 }
@@ -529,8 +529,8 @@ textarea.form-control {
 
 .form-control:focus,
 .form-select:focus {
-    border-color: #607840;
-    box-shadow: 0 0 0 3px #60784020;
+    border-color: #f77f00;
+    box-shadow: 0 0 0 3px #f77f0020;
 }
 
 .submit-button {
@@ -540,14 +540,14 @@ textarea.form-control {
     padding: 13px 24px;
     border: 0;
     border-radius: 30px;
-    background: #2eaa60;
+    background: #f77f00;
     color: white;
     font-weight: 700;
     cursor: pointer;
 }
 
 .submit-button:hover {
-    background: #21864a;
+    background: #385e00;
 }
 
 .form-status {
@@ -569,7 +569,7 @@ textarea.form-control {
 
 .reviews-list-header p {
     margin: 0;
-    color: #899286;
+    color: #385e00;
     font-size: 13px;
 }
 
@@ -580,7 +580,7 @@ textarea.form-control {
 }
 
 .sort-wrapper label {
-    color: #687367;
+    color: #385e00;
     font-size: 13px;
 }
 
@@ -596,35 +596,35 @@ textarea.form-control {
 
 .empty-reviews {
     padding: 40px 20px;
-    border: 1px dashed #cbd9c4;
+    border: 1px dashed #385e00;
     border-radius: 14px;
-    background: #f1f6ee;
+    background: #ffffff;
     text-align: center;
 }
 
 .empty-reviews i {
-    color: #607840;
+    color: #f77f00;
     font-size: 35px;
 }
 
 .empty-reviews h4 {
     margin: 12px 0 5px;
-    color: #193e29;
+    color: #2a4700;
     font-size: 18px;
     font-weight: 700;
 }
 
 .empty-reviews p {
     margin: 0;
-    color: #7b8678;
+    color: #385e00;
     font-size: 13px;
 }
 
 .review-card {
     padding: 20px;
-    border: 1px solid #e3e9df;
+    border: 1px solid #385e00;
     border-radius: 12px;
-    background: white;
+    background: #ffffff;
 }
 
 .review-top,
@@ -649,31 +649,32 @@ textarea.form-control {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #e8f0df;
-    color: #45652f;
+    background: #ffffff;
+    color: #385e00;
+    border: 1px solid #385e00;
     font-weight: 700;
 }
 
 .review-person h5 {
     margin: 0 0 3px;
-    color: #193e29;
+    color: #2a4700;
     font-size: 14px;
     font-weight: 700;
 }
 
 .review-person span {
-    color: #899286;
+    color: #385e00;
     font-size: 11px;
 }
 
 .review-stars {
-    color: #e5a928;
+    color: #ffb703;
     white-space: nowrap;
 }
 
 .review-text {
     margin: 15px 0 0;
-    color: #687367;
+    color: #385e00;
     font-size: 14px;
     line-height: 1.8;
     overflow-wrap: anywhere;
@@ -689,12 +690,12 @@ textarea.form-control {
     overflow: hidden;
     padding: 32px;
     border-radius: 16px;
-    background: #193e29;
+    background: #2a4700;
     color: white;
 }
 
 .contact-info-card > span {
-    color: #c5d99c;
+    color: #ffb703;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -707,7 +708,7 @@ textarea.form-control {
 }
 
 .contact-info-card > p {
-    color: #d4dfd0;
+    color: #ffffff;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -722,7 +723,7 @@ textarea.form-control {
 }
 
 .contact-detail > i {
-    color: #c5d99c;
+    color: #ffb703;
     font-size: 23px;
 }
 
@@ -735,7 +736,7 @@ textarea.form-control {
 .contact-detail p,
 .contact-detail a {
     margin: 0;
-    color: #d4dfd0;
+    color: #ffffff;
     font-size: 13px;
     text-decoration: none;
 }
@@ -753,13 +754,13 @@ textarea.form-control {
 
 .final-cta {
     padding: 75px 0;
-    background: #193e29;
+    background: #2a4700;
     color: white;
     text-align: center;
 }
 
 .final-cta > .container > i {
-    color: #c5d99c;
+    color: #ffb703;
     font-size: 45px;
 }
 
@@ -772,7 +773,7 @@ textarea.form-control {
 .final-cta p {
     max-width: 570px;
     margin: 0 auto 25px;
-    color: #d4dfd0;
+    color: #ffffff;
     font-size: 14px;
     line-height: 1.8;
 }
