@@ -31,6 +31,38 @@ const regions = {
     sagaing: {
         latitude: 21.8787,
         longitude: 95.9797
+    },
+    magway: {
+        latitude: 20.1496,
+        longitude: 94.9325
+    },
+    kachin: {
+        latitude: 25.3833,
+        longitude: 97.4000
+    },
+    kayah: {
+        latitude: 19.6742,
+        longitude: 97.2094
+    },
+    kayin: {
+        latitude: 16.8906,
+        longitude: 97.6333
+    },
+    chin: {
+        latitude: 22.6445,
+        longitude: 93.6167
+    },
+    mon: {
+        latitude: 16.4905,
+        longitude: 97.6283
+    },
+    shan: {
+        latitude: 20.7806,
+        longitude: 97.0372
+    },
+    naypyitaw: {
+        latitude: 19.7450,
+        longitude: 96.1297
     }
 };
 
@@ -214,9 +246,9 @@ async function getRainfallData() {
             new Date().toLocaleString();
 
 
-        /* ==========================================
-           HANDLE ERRORS
-        ========================================== */
+    /* ==========================================
+        HANDLE ERRORS
+    ========================================== */
 
     } catch (error) {
         console.error(error);
@@ -226,9 +258,9 @@ async function getRainfallData() {
         rainfallThresholdElement.textContent = "Unavailable";
 
 
-        /* ==========================================
-           RESET LOADING STATE
-        ========================================== */
+    /* ==========================================
+        RESET LOADING STATE
+    ========================================== */
 
     } finally {
         refreshButton.disabled = false;
@@ -237,9 +269,7 @@ async function getRainfallData() {
 }
 
 
-/* ==========================================
-   INITIAL LOAD AND EVENT LISTENERS
-========================================== */
+
 
 // Load rainfall data when the page opens
 getRainfallData();
@@ -263,6 +293,7 @@ const myanmarMap = document.getElementById("myanmar_map");
 const regionName = document.getElementById("region_name");
 const regionRisk = document.getElementById("region_risk");
 const regionRainfall = document.getElementById("region_rainfall");
+const regionRainfallCurrent = document.getElementById("region_rainfall_current");
 
 
 // Region codes from the SVG map
@@ -284,26 +315,109 @@ const region_codes = {
     "MM-18": "Nay Pyi Taw"
 };
 
+const region_code_by_name = {
+    sagaing: "MM-01",
+    bago: "MM-02",
+    mandalay: "MM-04",
+    tanintharyi: "MM-05",
+    yangon: "MM-06",
+    ayeyarwady: "MM-07",
+    kachin: "MM-11",
+    kayah: "MM-12",
+    kayin: "MM-13",
+    chin: "MM-14",
+    mon: "MM-15",
+    rakhine: "MM-16",
+    shan: "MM-17",
+    naypyitaw: "MM-18",
+    magway: "MM-03"
+};
+
+async function getRainfallDataForMap(regionName) {
 
 
-// not real data, these are data just to demostrate
-const region_data = {
-    "MM-06": {
-        rainfall: 45,
-        risk: "high"
-    },
 
-    "MM-07": {
-        rainfall: 80,
-        risk: "very_high"
-    },
+    // Get the selected region's coordinates
+    const selectedRegion = regions[regionName.toLowerCase().replaceAll(" ", "")];
 
-    "MM-04": {
-        rainfall: 12,
-        risk: "low"
+    if (!selectedRegion) {
+        return;
+    }
+
+    /* ==========================================
+       FETCH WEATHER DATA FROM THE API
+    ========================================== */
+
+    try {
+        const apiUrl = "https://api.open-meteo.com/v1/forecast" +
+            `?latitude=${selectedRegion.latitude}` +
+            `&longitude=${selectedRegion.longitude}` +
+            `&current=precipitation` +
+            `&hourly=precipitation` +
+            `&past_days=1` +
+            `&forecast_days=1` +
+            `&timezone=Asia%2FYangon`;
+
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch rainfall data.");
+        }
+
+        const data = await response.json();
+
+        const hourlyTime = data.hourly.time;
+        const hourlyRainfall = data.hourly.precipitation;
+
+        let currentIndex = -1;
+        for (let i = 0; i < hourlyTime.length; i++) {
+
+            if (hourlyTime[i] <= data.current.time) {
+                currentIndex = i;
+            }
+
+
+        }
+
+        if (currentIndex === -1) {
+            return console.log("index error");
+        }
+
+        let startIndex = Math.max(0, currentIndex - 23);
+
+        let totalRainfall = 0;
+
+        for (let i = startIndex; i <= currentIndex; i++) {
+            totalRainfall += hourlyRainfall[i];
+        }
+
+        console.log(totalRainfall)
+
+        return {
+            region: regionName,
+            rainfall_24h: totalRainfall,
+            current_rainfall: data.current.precipitation
+        };
+
+
+    } catch(error ) {
+        console.log(error)
     }
 };
 
+function getRainfallStage(rainfall) {
+
+    if (rainfall < 10) {
+        return "low";
+    } else if (rainfall < 38) {
+        return "moderate";
+    } else if (rainfall < 76) {
+        return "high";
+    } else {
+        return "very_high";
+    }
+
+}
 
 // Load the local SVG map
 fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
@@ -319,34 +433,62 @@ fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
             continue;
         }
 
-        const data = region_data[code];
-
-        if (data) {
-
-            region.classList.add(data.risk);
-
-        }
-
         // Click a region
-        region.addEventListener("click", function () {
-
-            const selected_data = region_data[code];
+        region.addEventListener("click", async function () {
 
             regionName.textContent = region_codes[code];
 
-            if (selected_data) {
+            regionRisk.textContent = "Loading rainfall data...";
+            regionRainfall.textContent = "";
 
-                regionRisk.textContent = "Flood risk: " + selected_data.risk.replace("_", " ");
+            const rainfallData = await getRainfallDataForMap(region_codes[code]);
 
-                regionRainfall.textContent = "24-hour rainfall: " + selected_data.rainfall + " mm";
+            if (rainfallData) {
+
+                let rainfallStage = "";
+
+                regionRainfall.textContent = "24-hour rainfall: " + rainfallData.rainfall_24h.toFixed(2) + " mm";
+
+                regionRainfallCurrent.textContent = "Current rainfall: " + rainfallData.current_rainfall + " mm";
+
+                if (rainfallData.rainfall_24h < 10) {
+                    rainfallStage = "Low";
+
+                } else if (rainfallData.rainfall_24h < 38) {
+                    rainfallStage = "Moderate";
+
+                } else if (rainfallData.rainfall_24h < 76) {
+                    rainfallStage = "High";
+
+                } else {
+                    rainfallStage = "Very High";
+                }
+
+                regionRisk.textContent = "Rainfall stage: " + rainfallStage;
+
+                region.classList.add(rainfallStage.toLowerCase().replace(" ", "_"));
 
             } else {
 
-                regionRisk.textContent = "No current rainfall data available.";
-
+                regionRisk.textContent = "Unable to load rainfall data.";
                 regionRainfall.textContent = "";
 
             }
+
+        });
+
+        // Automatically load rainfall and colour the region
+        getRainfallDataForMap(region_codes[code]).then(rainfallData => {
+
+            if (!rainfallData) {
+                return;
+            }
+
+            const rainfallStage = getRainfallStage(rainfallData.rainfall_24h);
+
+            region.classList.remove("low", "moderate", "high", "very_high");
+
+            region.classList.add(rainfallStage);
 
         });
 

@@ -1,43 +1,81 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WaveSafety| About-Us</title>
-    <link rel="icon" type="image/x-icon" href="image/favicon.png" />
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaveSafety| About-Us</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.png" />
 
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
 
+<<<<<<< HEAD
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
+=======
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/about-us.css" />
     <link rel="stylesheet" href="css/navbar.css" />
     <link rel="stylesheet" href="css/footer.css" />
   </head>
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
 
-  <body>
-    <!-- Desktop navbar -->
-    <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
-        <div class="container-fluid">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/about-us.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/footer.css" />
+</head>
 
+<<<<<<< HEAD
+<body>
+  <!-- Desktop navbar -->
+  <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
+    <div class="container-fluid">
+=======
             <!-- Website logo -->
             <a class="navbar-brand flood-brand" href="index.html">
                 <img src="image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
                 <span class="brand-name">WaveSafety</span>
             </a>
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
 
-            <!-- Mobile toggler for tablet/desktop-width navigation -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
-                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+      <!-- Website logo -->
+      <a class="navbar-brand flood-brand" href="index.html">
+        <img src="/image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
+        <span class="brand-name">WaveSafety</span>
+      </a>
 
-            <!-- Desktop navigation links and account buttons -->
-            <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Mobile toggler for tablet/desktop-width navigation -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
+<<<<<<< HEAD
+      <!-- Desktop navigation links and account buttons -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+
+        <ul class="navbar-nav mx-auto align-items-xl-center">
+          <li class="nav-item">
+            <a class="nav-link" href="/index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/flood_risk.html">Flood Risks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/solutions.html">Solutions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/preparedness_guide.html">Preparedness</a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/about-us.html">About Us</a>
+          </li>
+        </ul>
+=======
                 <ul class="navbar-nav mx-auto align-items-xl-center">
                     <li class="nav-item">
                         <a class="nav-link" href="index.html">Home</a>
@@ -57,17 +95,24 @@
                         <a class="nav-link active" aria-current="page" href="about-us.html">About Us</a>
                     </li>
                 </ul>
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
 
-                <!-- Desktop account buttons -->
+        <!-- Desktop account buttons -->
 
-                <!-- Shown when the user is logged out -->
-                <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
+        <!-- Shown when the user is logged out -->
+        <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
 
-                    <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
-                        data-bs-target="#loginModal">
-                        Log In
-                    </button>
+          <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#loginModal">
+            Log In
+          </button>
 
+<<<<<<< HEAD
+          <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#signupModal">
+            Sign Up
+          </button>
+=======
                     <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
                         data-bs-target="#signupModal">
                         Sign Up
@@ -129,49 +174,146 @@
 
 
             </div>
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
         </div>
-    </nav>
 
+        <!-- Shown when the user is logged in -->
+        <div class="dropdown account_menu" id="loggedInControls">
 
-    <!-- Mobile navbar  -->
-    <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+          <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="account-avatar" id="navbarAvatar">U</span>
 
-        <!-- Flood risks shortcut -->
-        <a href="flood_risk.html" class="mobile-nav-item" aria-label="Flood Risks">
-            <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
-            <i class="bi bi-exclamation-triangle"></i>
-        </a>
-
-        <!-- Solutions shortcut -->
-        <a href="solutions.html" class="mobile-nav-item" aria-label="Solutions">
-            <span class="active-label" id="mobile_solution">Solutions</span>
-            <i class="bi bi-lightbulb"></i>
-        </a>
-
-        <!-- Home shortcut -->
-        <a href="index.html" class="mobile-nav-item" aria-label="Home">
-            <span class="active-label" id="mobile_home">Home</span>
-            <span class="mobile-icon-circle">
-                <i class="bi bi-house-door-fill"></i>
+            <span class="account-trigger-text">
+              <span class="account-username" id="navbarUsername">User</span>
             </span>
-        </a>
+          </button>
 
-        <!-- Updates shortcut -->
-        <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
-            <span class="active-label" id="mobile_updates">Preparedness</span>
-            <i class="bi bi-shield-check"></i>
-        </a>
+          <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="accountDropdown">
 
-        <!-- Three dots open the sidebar -->
+            <li class="account-dropdown-heading text-center">
 
-        <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
-            aria-controls="mobileSidebar" aria-label="Open menu">
-            <span class="active-label" id="mobile_more">More</span>
-            <i class="bi bi-three-dots-vertical"></i>
+              <span>
+                <strong id="dropdownUsername">User</strong>
+                <small id="dropdownEmail">user@example.com</small>
+              </span>
+            </li>
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <button class="dropdown-item" type="button" id="myProfileButton">
+                <i class="bi bi-person me-2"></i> My Profile
+              </button>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="/lastest_update.html">
+                <i class="bi bi-ui-checks"></i> Safety Portal
+              </a>
+            </li>
+
+            <li>
+              <button class="dropdown-item" type="button" id="switch_account_button" data-bs-toggle="modal"
+                data-bs-target="#switch_account_modal">
+                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+              </button>
+            </li>
+
+            <li>
+              <button class="dropdown-item account-logout" type="button" id="logoutButton">
+                <i class="bi bi-box-arrow-right me-2"></i> Log Out
+              </button>
+            </li>
+          </ul>
+        </div>
+
+
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Mobile navbar  -->
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+
+    <!-- Flood risks shortcut -->
+    <a href="flood_risk.html" class="mobile-nav-item" aria-label="Flood Risks">
+      <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
+      <i class="bi bi-exclamation-triangle"></i>
+    </a>
+
+    <!-- Solutions shortcut -->
+    <a href="solutions.html" class="mobile-nav-item" aria-label="Solutions">
+      <span class="active-label" id="mobile_solution">Solutions</span>
+      <i class="bi bi-lightbulb"></i>
+    </a>
+
+    <!-- Home shortcut -->
+    <a href="index.html" class="mobile-nav-item" aria-label="Home">
+      <span class="active-label" id="mobile_home">Home</span>
+      <span class="mobile-icon-circle">
+        <i class="bi bi-house-door-fill"></i>
+      </span>
+    </a>
+
+    <!-- Updates shortcut -->
+    <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
+      <span class="active-label" id="mobile_updates">Preparedness</span>
+      <i class="bi bi-shield-check"></i>
+    </a>
+
+    <!-- Three dots open the sidebar -->
+
+    <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+      aria-controls="mobileSidebar" aria-label="Open menu">
+      <span class="active-label" id="mobile_more">More</span>
+      <i class="bi bi-three-dots-vertical"></i>
+    </button>
+
+  </nav>
+
+
+  <!-- mobile sidebar -->
+  <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
+    aria-labelledby="mobileSidebarTitle">
+
+    <!-- Sidebar header -->
+    <div class="offcanvas-header">
+      <a href="index.html" class="sidebar-brand">
+        <img src="/image/favicon.png" alt="WaveSafety Logo">
+        <span id="mobileSidebarTitle">WaveSafety</span>
+      </a>
+
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <!-- Sidebar links and account options -->
+    <div class="offcanvas-body">
+
+      <p class="sidebar-label text-center">YOUR ACCOUNT</p>
+      <!-- Shown when the user is logged in -->
+      <div class="dropdown account_menu d-flex justify-content-center w-100" id="mobileLoggedInControls">
+
+        <button class="btn account-trigger dropdown-toggle ms-5" type="button" id="mobile_account_dropdown"
+          data-bs-toggle="dropdown" aria-expanded="false">
+
+          <span class="account-avatar" id="mobileNavbarAvatar">U</span>
+
+          <span class="account-trigger-text">
+            <span class="account-username" id="mobileNavbarUsername">User</span>
+          </span>
+
         </button>
 
-    </nav>
+        <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown "
+          aria-labelledby="mobile_account_dropdown">
 
+<<<<<<< HEAD
+          <li class="account-dropdown-heading">
+=======
 
     <!-- mobile sidebar -->
     <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
@@ -208,540 +350,94 @@
                 <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown " aria-labelledby="mobile_account_dropdown">
 
                     <li class="account-dropdown-heading">
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
 
 
 
-                        <span>
-                            <strong id="mobileDropdownUsername">User</strong>
-                            <small id="mobileDropdownEmail">user@example.com</small>
-                        </span>
+            <span>
+              <strong id="mobileDropdownUsername">User</strong>
+              <small id="mobileDropdownEmail">user@example.com</small>
+            </span>
 
-                    </li>
+          </li>
 
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
 
-                    <li>
-                        <button class="dropdown-item" type="button" id="mobileMyProfileButton">
-                            <i class="bi bi-person me-2"></i> My Profile
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="dropdown-item" type="button" id="mobile_switch_account_button"
-                            data-bs-toggle="modal" data-bs-target="#switch_account_modal">
-                            <i class="bi bi-arrow-left-right me-2"></i> Switch Account
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
-                            <i class="bi bi-box-arrow-right me-2"></i> Log Out
-                        </button>
-                    </li>
-
-                </ul>
-            </div>
-
-            <hr class="sidebar-divider">
-
-            <p class="sidebar-label">NAVIGATION</p>
-
-            <a href="index.html" class="sidebar-link">
-                <i class="bi bi-house-door"></i> Home
-            </a>
-
-            <a href="flood_risk.html" class="sidebar-link">
-                <i class="bi bi-exclamation-triangle"></i> Flood Risks
-            </a>
-
-            <a href="solutions.html" class="sidebar-link">
-                <i class="bi bi-lightbulb"></i> Solutions
-            </a>
-
-            <a href="preparedness_guide.html" class="sidebar-link">
-                <i class="bi bi-shield-check"></i> Preparedness
-            </a>
-
-            <a href="about-us.html" class="sidebar-link active" aria-current="page">
-                <i class="bi bi-info-circle"></i> About Us
-            </a>
-
-            <hr class="sidebar-divider">
-
-            <p class="sidebar-label">YOUR ACCOUNT</p>
-
-            <button class="sidebar-signup authentication_button" type="button" data-bs-dismiss="offcanvas"
-                data-bs-toggle="modal" data-bs-target="#signupModal">
-                <i class="bi bi-person-plus me-2"></i> Sign Up
+          <li>
+            <button class="dropdown-item" type="button" id="mobileMyProfileButton">
+              <i class="bi bi-person me-2"></i> My Profile
             </button>
+          </li>
 
-            <button class="sidebar-login authentication_button" type="button" data-bs-dismiss="offcanvas"
-                data-bs-toggle="modal" data-bs-target="#loginModal">
-                Log In
+          <li>
+            <button class="dropdown-item" type="button" id="mobile_switch_account_button" data-bs-toggle="modal"
+              data-bs-target="#switch_account_modal">
+              <i class="bi bi-arrow-left-right me-2"></i> Switch Account
             </button>
-
-
-
-            <!-- Preparedness information card -->
-            <div class="sidebar-tip">
-                <i class="bi bi-shield-check"></i>
-                <h5>Stay flood-ready</h5>
-                <p>Learn how to prepare before a flood happens.</p>
-                <a href="preparedness_guide.html">View safety guide →</a>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- Sign up modal -->
-    <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <div>
-                        <div class="modal-icon">
-                            <i class="bi bi-person-plus"></i>
-                        </div>
-
-                        <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
-                        <p>Create an account to stay informed and prepared.</p>
-                    </div>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Sign-up form -->
-                <div class="modal-body">
-                    <form id="signupForm">
-
-                        <div class="mb-3">
-                            <label for="signupName" class="form-label">Full Name</label>
-                            <input type="text" class="form-control" id="signupName" name="name"
-                                placeholder="Enter your full name" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="signupEmail" class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="signupEmail" name="email"
-                                placeholder="name@example.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="signupPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="signupPassword" name="password"
-                                placeholder="Create a password" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="confirmPassword" class="form-label">Confirm Password</label>
-                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
-                                placeholder="Enter your password again" required>
-                        </div>
-
-                        <div id="signupMessage" class="mb-3"></div>
-                        <button type="submit" class="auth-submit" id="create_button">
-                            Create Account <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                        <!-- Switch to the login modal -->
-                        <p class="auth-switch">
-                            Already have an account?
-                            <button type="button" class="text-button" data-bs-target="#loginModal"
-                                data-bs-toggle="modal" data-bs-dismiss="modal">
-                                Log in
-                            </button>
-                        </p>
-
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Log in modal-->
-    <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <div>
-                        <div class="modal-icon">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-
-                        <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
-                        <p>Log in to continue with WaveSafety.</p>
-                    </div>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Login form -->
-                <div class="modal-body">
-                    <form id="loginForm">
-
-                        <div class="mb-3">
-                            <label for="loginEmail" class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="loginEmail" name="email"
-                                placeholder="name@example.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="loginPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="loginPassword" name="password"
-                                placeholder="Enter your password" required>
-                        </div>
-
-                        <div id="loginMessage" class="mb-3"></div>
-                        <button type="submit" class="auth-submit">
-                            Log In <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                        <!-- Switch to the sign-up modal -->
-                        <p class="auth-switch">
-                            Don't have an account?
-                            <button type="button" class="text-button" data-bs-target="#signupModal"
-                                data-bs-toggle="modal" data-bs-dismiss="modal">
-                                Sign up
-                            </button>
-                        </p>
-
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- Sign in require MODAL -->
-    <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Sign-up form -->
-                <div class="modal-body">
-                    <h2>Sign in require to access this page</h2>
-                </div>
-
-                <div class="modal-footer">
-                    <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
-                        id="logged_out_controls">
-
-                        <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
-                            data-bs-target="#loginModal">
-                            Log In
-                        </button>
-
-                        <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
-                            data-bs-target="#signupModal">
-                            Sign Up
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!--Switch Account MODAL-->
-    <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-
-                <div class="modal-header auth-modal-header">
-                    <h3>Switch Account</h3>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-
-                <div class="modal-body">
-                    <ul id="acc_list_container" class="list-group list-unstyled">
-                    </ul>
-                </div>
-
-                <div class="modal-footer">
-
-
-                    <button class="btn add_acc_button" type="button" data-bs-toggle="modal"
-                        data-bs-target="#swLoginModal">
-                        Log In
-                    </button>
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- Switch Acc LOG-IN MODAL -->
-    <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <div>
-                        <div class="modal-icon">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-
-                        <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
-                        <p>Log in to add another account.</p>
-                    </div>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Login form -->
-                <div class="modal-body">
-                    <form id="swLoginForm">
-
-                        <div class="mb-3">
-                            <label for="swLoginEmail" class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="swLoginEmail" name="email"
-                                placeholder="name@example.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="swLoginPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="swLoginPassword" name="password"
-                                placeholder="Enter your password" required>
-                        </div>
-
-                        <div id="swLoginMessage" class="mb-3"></div>
-
-                        <button type="submit" class="auth-submit">
-                            Log In <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!--REPLACE ACCOUNT MODAL -->
-    <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title" id="replaceAccountTitle">
-                        Replace an Account
-                    </h5>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <p>
-                        Your switch account list is full.
-                        Choose an account to replace with the new one.
-                    </p>
-
-                    <form id="replaceAccountForm">
-
-                        <div class="mb-3">
-                            <label for="replaceAccountSelect" class="form-label">
-                                Select an account
-                            </label>
-
-                            <select id="replaceAccountSelect" class="form-select" required>
-                                <option value="">Choose an account</option>
-                            </select>
-                        </div>
-
-                        <div id="replaceAccountMessage" class="mb-3"></div>
-
-                        <button type="submit" class="auth-submit">
-                            Replace Account
-                            <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                    </form>
-
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-    <!-- JavaScript -->
-
-    <!-- Hero -->
-    <section class="about-hero">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7">
-            <span class="hero-label">A FLOOD AWARENESS PROJECT</span>
-
-            <h1>
-              When water rises,<br />
-              <span>knowledge matters.</span>
-            </h1>
-
-            <p>Floods can change lives in moments. Understanding the risks and knowing how to prepare can make a difference. We are here to make that knowledge accessible to everyone.</p>
-
-            <div class="hero-links">
-              <a href="#why-us" class="hero-button">
-                Discover our purpose
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
-
-              <a href="#members" class="hero-secondary"> Meet our team </a>
-            </div>
-          </div>
-
-          <div class="col-lg-5">
-            <div class="hero-visual">
-              <div class="water-circle circle-one"></div>
-              <div class="water-circle circle-two"></div>
-              <div class="water-circle circle-three"></div>
-
-              <div class="hero-visual-text">
-                <i class="bi bi-water"></i>
-                <h2>Knowledge<br />is protection.</h2>
-                <span>UNDERSTAND · PREPARE · PROTECT</span>
-              </div>
-
-              <div class="hero-note">
-                <i class="bi bi-arrow-down-right"></i>
-                <span>Start with awareness</span>
-              </div>
-            </div>
-          </div>
-        </div>
+          </li>
+
+          <li>
+            <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
+              <i class="bi bi-box-arrow-right me-2"></i> Log Out
+            </button>
+          </li>
+
+        </ul>
       </div>
-    </section>
 
-    <!-- Why We Exist -->
-    <section class="section-padding" id="why-us">
-      <div class="container">
-        <div class="section-heading">
-          <span>OUR PURPOSE</span>
-          <h2>Why Does WaveSafety Exist?</h2>
-          <p>Because being prepared can make a difference.</p>
-        </div>
+      <hr class="sidebar-divider">
 
+<<<<<<< HEAD
+      <p class="sidebar-label">NAVIGATION</p>
+=======
         <div class="row align-items-center g-5">
           <div class="col-lg-6">
             <img src="image/flood awareness.jpeg" alt="Flood awareness" class="img-fluid section-image" />
           </div>
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
 
-          <div class="col-lg-6">
-            <h3 class="content-heading">Turning information into preparation.</h3>
+      <a href="index.html" class="sidebar-link">
+        <i class="bi bi-house-door"></i> Home
+      </a>
 
-            <p class="section-description">
-              Flooding can affect homes, schools, roads, and entire communities. However, people may not always know how to recognise warning signs or what to do before and during a flood.
-            </p>
+      <a href="flood_risk.html" class="sidebar-link">
+        <i class="bi bi-exclamation-triangle"></i> Flood Risks
+      </a>
 
-            <p class="section-description">
-              That is why we created WaveSafety. We want to make flood-related information easier to understand and accessible to everyone. By sharing useful knowledge and practical safety guidance,
-              we hope to encourage people to become more prepared.
-            </p>
+      <a href="solutions.html" class="sidebar-link">
+        <i class="bi bi-lightbulb"></i> Solutions
+      </a>
 
-            <div class="why-highlight">
-              <i class="bi bi-lightbulb-fill"></i>
-              <div>
-                <h5>Our Belief</h5>
-                <p>Everyone deserves access to information that can help them stay safe.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <a href="preparedness_guide.html" class="sidebar-link">
+        <i class="bi bi-shield-check"></i> Preparedness
+      </a>
 
-    <!-- What We Do -->
-    <section class="section-padding soft-section">
-      <div class="container">
-        <div class="section-heading">
-          <span>HOW WE HELP</span>
-          <h2>What We Do</h2>
-          <p>We make important flood safety information easier to learn and understand.</p>
-        </div>
+      <a href="about-us.html" class="sidebar-link active" aria-current="page">
+        <i class="bi bi-info-circle"></i> About Us
+      </a>
 
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="what-card">
-              <i class="bi bi-cloud-rain-heavy-fill"></i>
-              <h4>Flood Awareness</h4>
-              <p>Learn about flooding, its causes, possible impacts, and the risks it can bring to communities.</p>
-            </div>
-          </div>
+      <hr class="sidebar-divider">
 
-          <div class="col-md-4">
-            <div class="what-card">
-              <i class="bi bi-exclamation-triangle-fill"></i>
-              <h4>Warning Signs</h4>
-              <p>Understand important warning signs and learn why recognising them early matters.</p>
-            </div>
-          </div>
+      <p class="sidebar-label">YOUR ACCOUNT</p>
 
-          <div class="col-md-4">
-            <div class="what-card">
-              <i class="bi bi-shield-fill-check"></i>
-              <h4>Safety Guidance</h4>
-              <p>Explore practical information about preparing for floods and staying safe during emergencies.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <button class="sidebar-signup authentication_button" type="button" data-bs-dismiss="offcanvas"
+        data-bs-toggle="modal" data-bs-target="#signupModal">
+        <i class="bi bi-person-plus me-2"></i> Sign Up
+      </button>
 
-    <!-- Mission and Vision -->
-    <section class="section-padding">
-      <div class="container">
-        <div class="section-heading">
-          <span>WHAT DRIVES US</span>
-          <h2>Our Mission & Vision</h2>
-          <p>The values and goals behind WaveSafety.</p>
-        </div>
+      <button class="sidebar-login authentication_button" type="button" data-bs-dismiss="offcanvas"
+        data-bs-toggle="modal" data-bs-target="#loginModal">
+        Log In
+      </button>
 
-        <div class="purpose-row">
-          <div class="purpose-icon">
-            <i class="bi bi-bullseye"></i>
-          </div>
 
-          <div class="purpose-content">
-            <span>01 / OUR MISSION</span>
-            <h3>Making Knowledge Accessible.</h3>
-            <p>Our mission is to raise awareness about flood risks and provide people with useful information to help them prepare for floods and stay safe during emergencies.</p>
-          </div>
-        </div>
 
+<<<<<<< HEAD
+      <!-- Preparedness information card -->
+      <div class="sidebar-tip">
+=======
         <div class="purpose-row">
           <div class="purpose-icon">
             <i class="bi bi-eye-fill"></i>
@@ -1056,35 +752,874 @@
     <!-- Final Call to Action -->
     <section class="final-cta">
       <div class="container">
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
         <i class="bi bi-shield-check"></i>
-        <h2>Awareness Starts With You.</h2>
-        <p>Learn, prepare, and share knowledge. Together, we can build safer communities.</p>
-        <a href="#why-us" class="hero-button"> Explore WaveSafety <i class="bi bi-arrow-up-right"></i> </a>
+        <h5>Stay flood-ready</h5>
+        <p>Learn how to prepare before a flood happens.</p>
+        <a href="preparedness_guide.html">View safety guide →</a>
       </div>
-    </section>
 
-    <footer class="wavesafety-footer pt-5">
-      <div class="container">
-        <div class="row g-4 pb-4">
-          <div class="col-lg-4 col-md-6">
-            <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3"><img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span></a>
-            <p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through reliable information and practical safety guidance.</p>
-            <div class="d-flex gap-3 mt-3"><a href="#" class="footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" class="footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" class="footer-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="mailto:info@wavesafety.com" class="footer-social" aria-label="Email"><i class="bi bi-envelope-fill"></i></a></div>
+    </div>
+  </div>
+
+
+  <!-- Sign up modal -->
+  <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-plus"></i>
+            </div>
+
+            <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
+            <p>Create an account to stay informed and prepared.</p>
           </div>
-          <div class="col-6 col-lg-2 col-md-3"><h5 class="footer-heading">Explore</h5><ul class="list-unstyled footer-links"><li><a href="index.html">Home</a></li><li><a href="flood_risk.html">Flood Risks</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="preparedness_guide.html">Preparedness</a></li><li><a href="lastest_update.html">Updates</a></li></ul></div>
-          <div class="col-6 col-lg-2 col-md-3"><h5 class="footer-heading">About Us</h5><ul class="list-unstyled footer-links"><li><a class="active" href="about-us.html" aria-current="page">Our Mission</a></li><li><a href="about-us.html#members">Our Team</a></li><li><a href="about-us.html#contact">Contact Us</a></li></ul></div>
-          <div class="col-lg-4 col-md-12"><div class="footer-safety-card p-4 rounded-4 h-100"><i class="bi bi-shield-check safety-icon"></i><h5 class="footer-heading mt-3">Be Ready Before the Flood</h5><p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for emergencies.</p><a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2"></i></a></div></div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
+            aria-label="Close"></button>
         </div>
-        <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3"><i class="bi bi-exclamation-triangle-fill reminder-icon"></i><div><h6 class="mb-1">Flood Safety Reminder</h6><p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p></div></div>
-        <div class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p><div class="d-flex flex-wrap gap-3"><a href="about-us.html" class="bottom-link active" aria-current="page">About Us</a><a href="preparedness_guide.html" class="bottom-link">Safety Guide</a><a href="#" class="bottom-link">Back to Top ↑</a></div></div>
+
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <form id="signupForm">
+
+            <div class="mb-3">
+              <label for="signupName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="signupName" name="name" placeholder="Enter your full name"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="signupEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="signupPassword" name="password"
+                placeholder="Create a password" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                placeholder="Enter your password again" required>
+            </div>
+
+            <div id="signupMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit" id="create_button">
+              Create Account <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the login modal -->
+            <p class="auth-switch">
+              Already have an account?
+              <button type="button" class="text-button" data-bs-target="#loginModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Log in
+              </button>
+            </p>
+
+          </form>
+        </div>
+
       </div>
-    </footer>
+    </div>
+  </div>
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/navbar.js"></script>
 
+<<<<<<< HEAD
+  <!-- Log in modal-->
+  <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
+            <p>Log in to continue with WaveSafety.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="loginForm">
+
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="loginMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the sign-up modal -->
+            <p class="auth-switch">
+              Don't have an account?
+              <button type="button" class="text-button" data-bs-target="#signupModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Sign up
+              </button>
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign in require MODAL -->
+  <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <h2>Sign in require to access this page</h2>
+        </div>
+
+        <div class="modal-footer">
+          <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
+            id="logged_out_controls">
+
+            <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#loginModal">
+              Log In
+            </button>
+
+            <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#signupModal">
+              Sign Up
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Switch Account MODAL-->
+  <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+
+        <div class="modal-header auth-modal-header">
+          <h3>Switch Account</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+
+        <div class="modal-body">
+          <ul id="acc_list_container" class="list-group list-unstyled">
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+
+
+          <button class="btn add_acc_button" type="button" data-bs-toggle="modal" data-bs-target="#swLoginModal">
+            Log In
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Switch Acc LOG-IN MODAL -->
+  <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
+            <p>Log in to add another account.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="swLoginForm">
+
+            <div class="mb-3">
+              <label for="swLoginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="swLoginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="swLoginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="swLoginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="swLoginMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--REPLACE ACCOUNT MODAL -->
+  <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="replaceAccountTitle">
+            Replace an Account
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <p>
+            Your switch account list is full.
+            Choose an account to replace with the new one.
+          </p>
+
+          <form id="replaceAccountForm">
+
+            <div class="mb-3">
+              <label for="replaceAccountSelect" class="form-label">
+                Select an account
+              </label>
+
+              <select id="replaceAccountSelect" class="form-select" required>
+                <option value="">Choose an account</option>
+              </select>
+            </div>
+
+            <div id="replaceAccountMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Replace Account
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- JavaScript -->
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="hero-label">A FLOOD AWARENESS PROJECT</span>
+
+          <h1>
+            When water rises,<br />
+            <span>knowledge matters.</span>
+          </h1>
+
+          <p>Floods can change lives in moments. Understanding the risks and knowing how to prepare can make a
+            difference. We are here to make that knowledge accessible to everyone.</p>
+
+          <div class="hero-links">
+            <a href="#why-us" class="hero-button">
+              Discover our purpose
+              <i class="bi bi-arrow-up-right"></i>
+            </a>
+
+            <a href="#members" class="hero-secondary"> Meet our team </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-visual">
+            <div class="water-circle circle-one"></div>
+            <div class="water-circle circle-two"></div>
+            <div class="water-circle circle-three"></div>
+
+            <div class="hero-visual-text">
+              <i class="bi bi-water"></i>
+              <h2>Knowledge<br />is protection.</h2>
+              <span>UNDERSTAND · PREPARE · PROTECT</span>
+            </div>
+
+            <div class="hero-note">
+              <i class="bi bi-arrow-down-right"></i>
+              <span>Start with awareness</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why We Exist -->
+  <section class="section-padding" id="why-us">
+    <div class="container">
+      <div class="section-heading">
+        <span>OUR PURPOSE</span>
+        <h2>Why Does WaveSafety Exist?</h2>
+        <p>Because being prepared can make a difference.</p>
+      </div>
+
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <img src="/image/flood awareness.jpeg" alt="Flood awareness" class="img-fluid section-image" />
+        </div>
+
+        <div class="col-lg-6">
+          <h3 class="content-heading">Turning information into preparation.</h3>
+
+          <p class="section-description">
+            Flooding can affect homes, schools, roads, and entire communities. However, people may not always know how
+            to recognise warning signs or what to do before and during a flood.
+          </p>
+
+          <p class="section-description">
+            That is why we created WaveSafety. We want to make flood-related information easier to understand and
+            accessible to everyone. By sharing useful knowledge and practical safety guidance,
+            we hope to encourage people to become more prepared.
+          </p>
+
+          <div class="why-highlight">
+            <i class="bi bi-lightbulb-fill"></i>
+            <div>
+              <h5>Our Belief</h5>
+              <p>Everyone deserves access to information that can help them stay safe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Do -->
+  <section class="section-padding soft-section">
+    <div class="container">
+      <div class="section-heading">
+        <span>HOW WE HELP</span>
+        <h2>What We Do</h2>
+        <p>We make important flood safety information easier to learn and understand.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="what-card">
+            <i class="bi bi-cloud-rain-heavy-fill"></i>
+            <h4>Flood Awareness</h4>
+            <p>Learn about flooding, its causes, possible impacts, and the risks it can bring to communities.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="what-card">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <h4>Warning Signs</h4>
+            <p>Understand important warning signs and learn why recognising them early matters.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="what-card">
+            <i class="bi bi-shield-fill-check"></i>
+            <h4>Safety Guidance</h4>
+            <p>Explore practical information about preparing for floods and staying safe during emergencies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission and Vision -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-heading">
+        <span>WHAT DRIVES US</span>
+        <h2>Our Mission & Vision</h2>
+        <p>The values and goals behind WaveSafety.</p>
+      </div>
+
+      <div class="purpose-row">
+        <div class="purpose-icon">
+          <i class="bi bi-bullseye"></i>
+        </div>
+
+        <div class="purpose-content">
+          <span>01 / OUR MISSION</span>
+          <h3>Making Knowledge Accessible.</h3>
+          <p>Our mission is to raise awareness about flood risks and provide people with useful information to help them
+            prepare for floods and stay safe during emergencies.</p>
+        </div>
+      </div>
+
+      <div class="purpose-row">
+        <div class="purpose-icon">
+          <i class="bi bi-eye-fill"></i>
+        </div>
+
+        <div class="purpose-content">
+          <span>02 / OUR VISION</span>
+          <h3>A Future with Safer Communities.</h3>
+          <p>We envision communities that are better informed, prepared, and resilient against flooding through
+            accessible knowledge and awareness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section class="section-padding soft-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="section-label">THE PEOPLE BEHIND THE PROJECT</span>
+          <h2 class="content-heading">Who Are We?</h2>
+
+          <p class="section-description">We are a team of students who share an interest in using technology and
+            information to make a positive difference.</p>
+
+          <p class="section-description">
+            Through WaveSafety, we aim to make flood safety information easier to access and understand. Each member
+            contributes ideas, creativity, and skills to help bring this project to life.
+          </p>
+
+          <a href="#members" class="text-link"> Meet the team <i class="bi bi-arrow-right"></i> </a>
+        </div>
+
+        <div class="col-lg-6">
+          <img src="/images/team.jpg" alt="WaveSafety team" class="img-fluid section-image" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Members -->
+  <section class="members-section section-padding" id="members">
+    <div class="container">
+      <div class="section-heading">
+        <span>THE TEAM</span>
+        <h2>Meet Our Members</h2>
+        <p>The people working together to bring WaveSafety to life.</p>
+      </div>
+
+      <div class="members-carousel">
+        <button class="member-arrow prev-btn" aria-label="Previous member">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="members-track">
+          <div class="member-card">
+            <img src="/image/indi pic.jpg" alt="Shin Phone Thant" />
+            <span class="member-role">Developer</span>
+            <h3>Shin Phone Thant</h3>
+          </div>
+
+          <div class="member-card">
+            <img src="/image/lukey pic.jpg" alt="Saw Lukey Lay Thar Wah" />
+            <span class="member-role">Developer</span>
+            <h3>Saw Lukey Lay Thar Wah</h3>
+          </div>
+
+          <div class="member-card">
+            <img src="/image/thurein.jpg" alt="Thurein Lin Thant" />
+            <span class="member-role">Developer</span>
+            <h3>Thurein Lin Thant</h3>
+          </div>
+        </div>
+
+        <button class="member-arrow next-btn" aria-label="Next member">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <p class="member-hint">
+        <i class="bi bi-hand-index-thumb"></i>
+        Click on a member to bring them to the centre.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding soft-section" id="faq">
+    <div class="container">
+      <div class="section-heading">
+        <span>GOT QUESTIONS?</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to some common questions about WaveSafety.</p>
+      </div>
+
+      <div class="accordion faq-container" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne"
+              aria-expanded="true">What is WaveSafety?</button>
+          </h2>
+
+          <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">WaveSafety is a flood-awareness website designed to help people understand flood
+              risks, recognise warning signs, and learn about safety measures.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqTwo">Why was WaveSafety created?</button>
+          </h2>
+
+          <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              We created WaveSafety to make flood-related information easier to access and understand. We believe
+              awareness and preparation are important parts of community safety.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqThree">Who can use this website?</button>
+          </h2>
+
+          <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Anyone interested in learning about floods and flood safety can explore
+              WaveSafety.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqFour">Does WaveSafety provide real-time flood alerts?</button>
+          </h2>
+
+          <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              WaveSafety is primarily an educational and awareness platform. Visitors should also follow official
+              weather warnings and emergency announcements for real-time updates.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqFive">How can I contact the WaveSafety team?</button>
+          </h2>
+
+          <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">You can reach us through the contact form at the bottom of this page.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section-padding" id="reviews">
+    <div class="container">
+      <div class="section-heading">
+        <span>YOUR VOICE MATTERS</span>
+        <h2>What People Say</h2>
+        <p>Share your experience and help us improve WaveSafety.</p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="review-form-card">
+            <h3>Leave a Review</h3>
+
+            <form id="reviewForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="reviewName" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="reviewName" placeholder="Your name" maxlength="40"
+                    required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="reviewRole" class="form-label"> Role (optional) </label>
+                  <input type="text" class="form-control" id="reviewRole" placeholder="Student / Volunteer"
+                    maxlength="40" />
+                </div>
+
+                <div class="col-12">
+                  <label for="reviewRating" class="form-label"> Your Rating </label>
+                  <select class="form-select" id="reviewRating">
+                    <option value="5">★★★★★ (5)</option>
+                    <option value="4">★★★★☆ (4)</option>
+                    <option value="3">★★★☆☆ (3)</option>
+                    <option value="2">★★☆☆☆ (2)</option>
+                    <option value="1">★☆☆☆☆ (1)</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="reviewMessage" class="form-label"> Your Review </label>
+                  <textarea class="form-control" id="reviewMessage" rows="5" placeholder="Share your experience..."
+                    maxlength="500" required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="submit-button">
+                    Submit Review
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+                  <p id="reviewMessageStatus" class="form-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="reviews-list-header">
+            <div>
+              <h3>Latest Reviews</h3>
+              <p id="reviewCount">0 reviews</p>
+            </div>
+
+            <div class="sort-wrapper">
+              <label for="reviewSort">Sort</label>
+              <select id="reviewSort" class="form-select">
+                <option value="newest">Newest</option>
+                <option value="highest">Highest rating</option>
+                <option value="lowest">Lowest rating</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="reviewsList" class="reviews-list">
+            <div class="empty-reviews">
+              <i class="bi bi-chat-square-heart"></i>
+              <h4>No reviews yet</h4>
+              <p>Be the first to share your experience!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section-padding soft-section" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <span>LET'S CONNECT</span>
+        <h2>Get in Touch</h2>
+        <p>Have a question, suggestion, or feedback? We would love to hear from you.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="contact-info-card">
+            <span>CONTACT WAVESAFETY</span>
+            <h3>Let's make communities safer together.</h3>
+            <p>Your thoughts and suggestions can help us make this project better.</p>
+
+            <div class="contact-detail">
+              <i class="bi bi-envelope-fill"></i>
+              <div>
+                <h5>Email</h5>
+                <a href="mailto:your-email@example.com"> your-email@example.com </a>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <i class="bi bi-chat-dots-fill"></i>
+              <div>
+                <h5>Feedback</h5>
+                <p>Share your ideas and suggestions with us.</p>
+              </div>
+            </div>
+
+            <i class="bi bi-water contact-decoration"></i>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="contact-form-card">
+            <h3>Send Us a Message</h3>
+
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label"> Your Name </label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contactEmail" class="form-label"> Email Address </label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="Enter your email" required />
+                </div>
+
+                <div class="col-12">
+                  <label for="contactSubject" class="form-label"> Subject </label>
+                  <input type="text" id="contactSubject" class="form-control" placeholder="What is your message about?"
+                    required />
+                </div>
+
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label"> Message </label>
+                  <textarea id="contactMessage" class="form-control" rows="5" placeholder="Write your message here..."
+                    required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="submit-button">
+                    Send Message
+                    <i class="bi bi-send-fill"></i>
+                  </button>
+                  <p id="contactStatus" class="form-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Call to Action -->
+  <section class="final-cta">
+    <div class="container">
+      <i class="bi bi-shield-check"></i>
+      <h2>Awareness Starts With You.</h2>
+      <p>Learn, prepare, and share knowledge. Together, we can build safer communities.</p>
+      <a href="#why-us" class="hero-button"> Explore WaveSafety <i class="bi bi-arrow-up-right"></i> </a>
+    </div>
+  </section>
+
+  <footer class="wavesafety-footer pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3"><img
+              src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span></a>
+          <p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through
+            reliable information and practical safety guidance.</p>
+          <div class="d-flex gap-3 mt-3"><a href="#" class="footer-social" aria-label="Facebook"><i
+                class="bi bi-facebook"></i></a><a href="#" class="footer-social" aria-label="Instagram"><i
+                class="bi bi-instagram"></i></a><a href="#" class="footer-social" aria-label="YouTube"><i
+                class="bi bi-youtube"></i></a><a href="mailto:info@wavesafety.com" class="footer-social"
+              aria-label="Email"><i class="bi bi-envelope-fill"></i></a></div>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">Explore</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="flood_risk.html">Flood Risks</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="preparedness_guide.html">Preparedness</a></li>
+            <li><a href="lastest_update.html">Updates</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">About Us</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a class="active" href="about-us.html" aria-current="page">Our Mission</a></li>
+            <li><a href="about-us.html#members">Our Team</a></li>
+            <li><a href="about-us.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <div class="footer-safety-card p-4 rounded-4 h-100"><i class="bi bi-shield-check safety-icon"></i>
+            <h5 class="footer-heading mt-3">Be Ready Before the Flood</h5>
+            <p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for
+              emergencies.</p><a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i
+                class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3"><i
+          class="bi bi-exclamation-triangle-fill reminder-icon"></i>
+        <div>
+          <h6 class="mb-1">Flood Safety Reminder</h6>
+          <p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p>
+        </div>
+      </div>
+      <div
+        class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p>
+        <div class="d-flex flex-wrap gap-3"><a href="about-us.html" class="bottom-link active" aria-current="page">About
+            Us</a><a href="preparedness_guide.html" class="bottom-link">Safety Guide</a><a href="#"
+            class="bottom-link">Back to Top ↑</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/navbar.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="/js/about-us.js"></script>
+</body>
+
+</html>
+=======
     <!-- Custom JavaScript -->
     <script src="js/about-us.js"></script>
   </body>
 </html>
+>>>>>>> d791670403ce3e550f3f27232f282d3fd5d89026
