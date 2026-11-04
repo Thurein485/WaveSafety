@@ -41,7 +41,7 @@ body {
 
 .solutions-hero {
     min-height: 390px;
-    background: url("/image/solutions.jpeg") center 45% / cover no-repeat;
+    background: url("../image/solutions.jpeg") center 45% / cover no-repeat;
     position: relative;
     display: flex;
     align-items: center;
