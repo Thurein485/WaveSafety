@@ -1,0 +1,240 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Medkit */
+
+.medkit_container {
+    min-height: 200vh;
+    padding-top: 100px;
+}
+
+.medkit {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+    position: sticky;
+    top: 80px;
+    perspective: 1400px;
+    
+}
+
+.upper_shell {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, #708b4d, #526d35);
+    border: 5px solid #40552c;
+    border-radius: 25px 25px 5px 5px;
+    transform-origin: bottom;
+    transform: rotateX(0deg);
+    transition: transform 0.75s cubic-bezier(.2, .75, .25, 1);
+    position: relative;
+    z-index: 3;
+
+    box-shadow: 0 12px 24px rgb(76 26 20 / 14%);
+}
+
+.upper_content,
+.lower_content {
+    height: 0;
+    overflow: hidden;
+    background-color: #eef3e8;
+    transition: height 0.75s cubic-bezier(.2, .75, .25, 1);
+    will-change: height;
+}
+
+.scroll_container {
+    padding-top: 85px !important;
+    padding-bottom: 65px !important;
+    height: 100%;
+    overflow-y: auto;
+    padding: 25px;
+    background-color: #fffaf0;
+    border-radius: 15px;
+}
+
+.scroll_container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll_container::-webkit-scrollbar-thumb {
+    background: #a5b58b;
+    border-radius: 10px;
+}
+
+.scroll_container h2 {
+    color: #293a20;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 8px 0 12px;
+}
+
+.section-label {
+    color: #9c6d20;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.section-intro {
+    color: #6c6c57;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.middle_cross {
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(135deg, #708b4d, #526d35);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.middle_cross:hover {
+    background-color: #e99937;
+    filter: brightness(1.04);
+}
+
+.middle_cross {
+    transition: background-color 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.middle_cross:focus-visible,
+.browser_search button:focus-visible,
+.not_found button:focus-visible,
+.browser_tabs .nav-link:focus-visible {
+    outline: 3px solid #e9b44c;
+    outline-offset: 3px;
+    position: relative;
+    z-index: 4;
+}
+
+.middle_cross:active {
+    background-color: #d78420;
+}
+
+.cross_vertical {
+    width: 25px;
+    height: 75px;
+    background-color: white;
+    border-radius: 5px;
+    position: absolute;
+}
+
+.cross_horizontal {
+    width: 75px;
+    height: 25px;
+    background-color: white;
+    border-radius: 5px;
+    position: absolute;
+}
+
+.lower_shell {
+    height: 100px;
+    background: linear-gradient(135deg, #708b4d, #526d35);
+    border: 5px solid #40552c;
+    border-radius: 5px 5px 25px 25px;
+    transform-origin: top;
+    transform: rotateX(0deg);
+    transition: transform 0.75s cubic-bezier(.2, .75, .25, 1);
+    position: relative;
+    z-index: 3;
+ 
+    box-shadow: 0 -12px 24px rgb(76 26 20 / 10%);
+}
+
+/* Opening Animation */
+
+.medkit_container.upper_open .upper_shell {
+    transform: rotateX(110deg);
+}
+
+.medkit_container.upper_open .upper_content {
+    height: 550px;
+}
+
+.medkit_container.lower_open .lower_shell {
+    transform: rotateX(-110deg);
+}
+
+.medkit_container.lower_open .lower_content {
+    height: 550px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .medkit_container {
+        padding-top: 60px;
+    }
+
+    .medkit {
+        width: 92%;
+        top: 30px;
+    }
+
+    .scroll_container {
+        padding: 18px !important;
+    }
+
+    .scroll_container h2 {
+        font-size: 24px;
+    }
+
+    
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .upper_shell {
+        height: 85px;
+    }
+
+    .middle_cross {
+        height: 65px;
+    }
+
+    .cross_vertical {
+        height: 55px;
+        width: 20px;
+    }
+
+    .cross_horizontal {
+        width: 55px;
+        height: 20px;
+    }
+
+    .lower_shell {
+        height: 75px;
+    }
+
+    .medkit_container.upper_open .upper_content,
+    .medkit_container.lower_open .lower_content {
+        height: 430px;
+    }
+
+}

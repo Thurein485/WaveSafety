@@ -470,15 +470,18 @@ body {
 
 .accordion-button {
     padding: 20px;
-    color: #2a4700;
+    color: #fefffd;
     font-weight: 600;
-    background: #ffffff;
+    background: #2a4700;
     box-shadow: none !important;
+}
+.accordion-button::after {
+    filter: brightness(0) invert(1);
 }
 
 .accordion-button:not(.collapsed) {
-    color: #2a4700;
-    background: #ffffff;
+    color: #ededed;
+    background: #294700e7;
 }
 
 .accordion-body {
