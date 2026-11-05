@@ -46,16 +46,45 @@ const pointParticipants = [
 ];
 
 
-// saved challenge progress
-let completedTasks = JSON.parse(
-    localStorage.getItem(getUserStorageKey("floodCompletedChallenges")) || "[]"
-);
+// Use the same per-user storage namespace as the quiz page.
+function getChallengeStorageKey(key) {
+    let currentUser = null;
+
+    try {
+        currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    } catch (error) {
+        currentUser = null;
+    }
+
+    const userId = currentUser && currentUser.email
+        ? currentUser.email.toLowerCase()
+        : "guest";
+
+    return userId + "_" + key;
+}
+
+
+// Load the current user's progress, with a fallback for progress saved by the
+// older unscoped version of this page.
+const challengeProgressKey = getChallengeStorageKey("floodCompletedChallenges");
+const savedChallengeProgress = localStorage.getItem(challengeProgressKey)
+    ?? localStorage.getItem("floodCompletedChallenges");
+let completedTasks = [];
+
+try {
+    const parsedChallengeProgress = JSON.parse(savedChallengeProgress || "[]");
+    completedTasks = Array.isArray(parsedChallengeProgress)
+        ? parsedChallengeProgress
+        : [];
+} catch (error) {
+    completedTasks = [];
+}
 
 
 // get the points collected from the quizzes page
 function getQuizPoints() {
 
-    return Number(localStorage.getItem(getUserStorageKey("floodQuizPoints"))) || 0;
+    return Number(localStorage.getItem(getChallengeStorageKey("floodQuizPoints"))) || 0;
 
 }
 
@@ -74,7 +103,7 @@ function getTotalPoints() {
 // save completed challenges
 function saveChallenges() {
     localStorage.setItem(
-        "floodCompletedChallenges",
+        challengeProgressKey,
         JSON.stringify(completedTasks)
     );
 }
@@ -221,7 +250,7 @@ function completeChallenge(taskId) {
 function updateLeaderboard() {
     const leaderboard = document.getElementById("leaderboard-list");
 
-    const participants = [...sampleParticipants];
+    const participants = [...pointParticipants];
 
     // add the current user using their saved points
     participants.push({
@@ -337,6 +366,8 @@ confirmReset.addEventListener("click", function() {
 
     // clear completed challenges
 
+    localStorage.removeItem(challengeProgressKey);
+    // Remove the legacy key too so older saved progress does not reappear.
     localStorage.removeItem("floodCompletedChallenges");
 
     // reset the saved challenge list
