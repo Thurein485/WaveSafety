@@ -306,22 +306,36 @@ const quizzes = {
         ]
     }
 };
+// Get a storage key for the currently logged-in user
+function getUserStorageKey(key) {
 
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
+    // Use the user's email as their unique ID
+    const userId = currentUser
+        ? currentUser.email.toLowerCase()
+        : "guest";
+
+    return userId + "_" + key;
+}
 
 // saved points and progress
-let totalPoints = Number(localStorage.getItem("floodQuizPoints")) || 0;
+let totalPoints = Number(localStorage.getItem(getUserStorageKey("floodQuizPoints"))) || 0;
 
 let completedQuizzes = JSON.parse(
-    localStorage.getItem("floodCompletedQuizzes") || "[]"
+    localStorage.getItem(getUserStorageKey("floodCompletedQuizzes")) || "[]"
 );
 
 let answeredQuestions = JSON.parse(
-    localStorage.getItem("floodAnsweredQuestions") || "[]"
+    localStorage.getItem(getUserStorageKey("floodAnsweredQuestions")) || "[]"
 );
 
 let perfectQuizzes = JSON.parse(
-    localStorage.getItem("floodPerfectQuizzes") || "[]"
+    localStorage.getItem(getUserStorageKey("floodPerfectQuizzes")) || "[]"
 );
+
 
 
 // current quiz information
@@ -355,20 +369,24 @@ const nextButton = document.getElementById("next-btn");
 
 // save progress
 function saveProgress() {
-    localStorage.setItem("floodQuizPoints", totalPoints);
 
     localStorage.setItem(
-        "floodCompletedQuizzes",
+        getUserStorageKey("floodQuizPoints"),
+        totalPoints
+    );
+
+    localStorage.setItem(
+        getUserStorageKey("floodCompletedQuizzes"),
         JSON.stringify(completedQuizzes)
     );
 
     localStorage.setItem(
-        "floodAnsweredQuestions",
+        getUserStorageKey("floodAnsweredQuestions"),
         JSON.stringify(answeredQuestions)
     );
 
     localStorage.setItem(
-        "floodPerfectQuizzes",
+        getUserStorageKey("floodPerfectQuizzes"),
         JSON.stringify(perfectQuizzes)
     );
 }
@@ -467,7 +485,7 @@ function selectAnswer(index) {
     buttons.forEach(function(button, buttonIndex) {
         button.classList.remove("selected");
 
-        if (buttonIndex === index) {
+        if (buttonIndex === index) { 
             button.classList.add("selected");
         }
     });

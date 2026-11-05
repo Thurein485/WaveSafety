@@ -222,7 +222,7 @@ const loginPassword = document.getElementById("loginPassword");
 const loginMessage = document.getElementById("loginMessage");
 
 
-// Listen for form submission
+// Listen for form submission 
 
 loginForm.addEventListener("submit", function (event) {
 
