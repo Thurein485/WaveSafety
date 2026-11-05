@@ -35,7 +35,7 @@
 
 <body>
     <!-- Desktop navbar -->
-    <nav class="navbar navbar-expand-xl flood-navbar mb-3" aria-label="Main navigation">
+    <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
         <div class="container-fluid">
 
             <!-- Website logo -->
@@ -1187,7 +1187,6 @@
                 </section>
 
 
-
                 <!-- additional safety information -->
                 <section class="extra-safety-section">
                     <div class="container">
@@ -1536,1018 +1535,1015 @@
                         </div>
                     </div>
                 </section>
+        
 
 
+
+
+                <!-- emergency checklist -->
+                <section class="checklist-section" id="during-checklist">
+                    <div class="container">
+
+                        <div class="checklist-heading" data-aos="fade-up">
+                            <p class="section-label">YOUR EMERGENCY SUPPLIES</p>
+                            <h2>Is your emergency kit ready?</h2>
+                            <p>
+                                Prepare these five essential supplies before a flood.
+                                Check each item when you have it ready.
+                            </p>
+                        </div>
+
+                        <!-- supply board -->
+                        <div class="supply-board" data-aos="fade-up">
+
+                            <div class="supply-board-header">
+                                <div>
+                                    <span class="supply-board-label">EMERGENCY KIT</span>
+                                    <h3>Essential supplies</h3>
+                                </div>
+
+                                <i class="bi bi-bag-fill"></i>
+                            </div>
+
+                            <div class="supply-scroll">
+                                <div class="row row-cols-5 g-0 supply-row">
+
+                                    <div class="col supply-column">
+                                        <label class="supply-item">
+                                            <div class="supply-icon water-supply">
+                                                <i class="bi bi-droplet-fill"></i>
+                                            </div>
+
+                                            <h4>Drinking Water</h4>
+                                            <p>Safe drinking water for your family.</p>
+
+                                            <span class="supply-checkbox">
+                                                <input type="checkbox" class="during-check" value="water">
+                                                <span>Ready</span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="col supply-column">
+                                        <label class="supply-item">
+                                            <div class="supply-icon food-supply">
+                                                <i class="bi bi-basket-fill"></i>
+                                            </div>
+
+                                            <h4>Emergency Food</h4>
+                                            <p>Ready-to-eat and non-perishable food.</p>
+
+                                            <span class="supply-checkbox">
+                                                <input type="checkbox" class="during-check" value="food">
+                                                <span>Ready</span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="col supply-column">
+                                        <label class="supply-item">
+                                            <div class="supply-icon medical-supply">
+                                                <i class="bi bi-briefcase-medical"></i>
+                                            </div>
+
+                                            <h4>First Aid</h4>
+                                            <p>First-aid kit and necessary medicines.</p>
+
+                                            <span class="supply-checkbox">
+                                                <input type="checkbox" class="during-check" value="firstaid">
+                                                <span>Ready</span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="col supply-column">
+                                        <label class="supply-item">
+                                            <div class="supply-icon light-supply">
+                                                <i class="bi bi-lightbulb-fill"></i>
+                                            </div>
+
+                                            <h4>Lighting</h4>
+                                            <p>Torch and extra batteries.</p>
+
+                                            <span class="supply-checkbox">
+                                                <input type="checkbox" class="during-check" value="torch">
+                                                <span>Ready</span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="col supply-column">
+                                        <label class="supply-item">
+                                            <div class="supply-icon phone-supply">
+                                                <i class="bi bi-phone-fill"></i>
+                                            </div>
+
+                                            <h4>Communication</h4>
+                                            <p>Charged phone and power bank.</p>
+
+                                            <span class="supply-checkbox">
+                                                <input type="checkbox" class="during-check" value="phone">
+                                                <span>Ready</span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- progress -->
+                            <div class="supply-progress">
+
+                                <div class="progress-heading">
+                                    <span>Preparation progress</span>
+                                    <strong id="checklist-percentage">0%</strong>
+                                </div>
+
+                                <div class="progress supply-progress-bar" role="progressbar"
+                                    aria-label="Emergency supply preparation progress" aria-valuemin="0"
+                                    aria-valuemax="100" aria-valuenow="0">
+
+                                    <div class="progress-bar" id="checklist-progress" style="width: 0%"></div>
+                                </div>
+
+                                <div class="progress-bottom">
+                                    <span id="checklist-status">
+                                        <i class="bi bi-info-circle-fill"></i>
+                                        Start checking your supplies.
+                                    </span>
+
+                                    <button type="button" id="reset-during-checklist">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                        Reset
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- flood safety challenge -->
+                        <section class="quiz-section" data-aos="fade-up">
+
+                            <div class="quiz-top">
+                                <div>
+                                    <p class="section-label">TEST YOUR KNOWLEDGE</p>
+                                    <h2>Flood Safety Challenge</h2>
+                                    <p>
+                                        Put your flood safety knowledge to the test.
+                                        Choose the safest action for each situation.
+                                    </p>
+                                </div>
+
+                                <div class="quiz-top-icon">
+                                    <i class="bi bi-shield-fill-check"></i>
+                                </div>
+                            </div>
+
+                            <div class="quiz-layout">
+
+                                <!-- question area -->
+                                <div class="quiz-main">
+
+                                    <div class="quiz-progress-heading">
+                                        <span id="question-number">QUESTION 1 OF 5</span>
+                                        <span id="quiz-score">SCORE: 0</span>
+                                    </div>
+
+                                    <div class="quiz-progress-track">
+                                        <div id="quiz-progress"></div>
+                                    </div>
+
+                                    <div class="quiz-question">
+                                        <h3 id="question-text">
+                                            What should you do when floodwater starts entering your home?
+                                        </h3>
+                                    </div>
+
+                                    <div class="challenge-options" id="challenge-options">
+
+                                        <button class="challenge-option" type="button">
+                                            A. Move to higher ground
+                                        </button>
+
+                                        <button class="challenge-option" type="button">
+                                            B. Stay and protect your belongings
+                                        </button>
+
+                                        <button class="challenge-option" type="button">
+                                            C. Walk through the floodwater
+                                        </button>
+
+                                    </div>
+
+                                    <div class="quiz-bottom">
+                                        <div class="challenge-feedback" id="challenge-feedback">
+                                            <i class="bi bi-info-circle-fill"></i>
+                                            Choose an answer to see your result.
+                                        </div>
+
+                                        <button type="button" id="next-question" disabled>
+                                            Next question
+                                            <i class="bi bi-arrow-right"></i>
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                                <!-- quiz information panel -->
+                                <div class="quiz-info">
+
+                                    <div class="quiz-info-icon">
+                                        <i class="bi bi-lightbulb-fill"></i>
+                                    </div>
+
+                                    <p class="quiz-info-label">WHY TAKE THE CHALLENGE?</p>
+
+                                    <h3>Knowledge can save lives.</h3>
+
+                                    <p>
+                                        Knowing how to respond during a flood can help
+                                        you make safer decisions and protect the people
+                                        around you.
+                                    </p>
+
+                                    <div class="quiz-info-stat">
+                                        <div>
+                                            <strong>05</strong>
+                                            <span>Questions</span>
+                                        </div>
+
+                                        <div>
+                                            <strong>01</strong>
+                                            <span>Goal: stay safe</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="quiz-info-tip">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Read each question carefully before choosing.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- trapped emergency timeline -->
+                        <section class="trapped-section" data-aos="fade-up">
+
+                            <div class="trapped-heading">
+                                <div>
+                                    <p class="section-label">EMERGENCY SITUATION</p>
+                                    <h2>What if you become trapped?</h2>
+                                    <p>
+                                        If rising floodwater prevents you from leaving,
+                                        remember these four important actions.
+                                    </p>
+                                </div>
+
+                                <div class="trapped-heading-icon">
+                                    <i class="bi bi-life-preserver"></i>
+                                </div>
+                            </div>
+
+                            <div class="trapped-timeline">
+
+                                <div class="trapped-step">
+                                    <span class="trapped-number">01</span>
+
+                                    <div class="trapped-step-icon">
+                                        <i class="bi bi-building"></i>
+                                    </div>
+
+                                    <h3>Move higher</h3>
+
+                                    <p>
+                                        Go upstairs or to a higher, stable area
+                                        away from rising water.
+                                    </p>
+                                </div>
+
+                                <div class="timeline-arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                                <div class="trapped-step">
+                                    <span class="trapped-number">02</span>
+
+                                    <div class="trapped-step-icon">
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </div>
+
+                                    <h3>Call for help</h3>
+
+                                    <p>
+                                        Contact emergency services and share
+                                        your exact location if possible.
+                                    </p>
+                                </div>
+
+                                <div class="timeline-arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                                <div class="trapped-step">
+                                    <span class="trapped-number">03</span>
+
+                                    <div class="trapped-step-icon">
+                                        <i class="bi bi-hand-index-fill"></i>
+                                    </div>
+
+                                    <h3>Signal rescuers</h3>
+
+                                    <p>
+                                        Make yourself visible from a safe
+                                        window or elevated location.
+                                    </p>
+                                </div>
+
+                                <div class="timeline-arrow">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                                <div class="trapped-step">
+                                    <span class="trapped-number">04</span>
+
+                                    <div class="trapped-step-icon">
+                                        <i class="bi bi-hourglass-split"></i>
+                                    </div>
+
+                                    <h3>Wait for rescue</h3>
+
+                                    <p>
+                                        Stay away from floodwater and wait
+                                        for trained rescuers to reach you.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="trapped-bottom">
+                                <i class="bi bi-lightbulb-fill"></i>
+                                Stay calm. Make yourself visible. Wait for help.
+                            </div>
+
+                        </section>
+
+                    </div>
+                </section>
 
             </div>
 
+            <!-- TAB 3: AFTER FLOOD -->
+            <div class="tab-pane fade" id="after-flood" role="tabpanel" aria-labelledby="after-tab">
 
+                <!-- first steps -->
+                <section class="section first-steps-section" id="first-steps">
+                    <div class="container">
 
+                        <div class="section-heading" data-aos="fade-up">
+                            <span class="section-label">YOUR FIRST PRIORITIES</span>
+                            <h2>What should you do <span>first?</span></h2>
+                            <p>
+                                Even after floodwaters recede, hidden dangers may remain.
+                                Take these important steps before returning to normal activities.
+                            </p>
+                        </div>
 
-            <!-- emergency checklist -->
-            <section class="checklist-section" id="during-checklist">
-                <div class="container">
+                        <div class="row g-4">
 
-                    <div class="checklist-heading" data-aos="fade-up">
-                        <p class="section-label">YOUR EMERGENCY SUPPLIES</p>
-                        <h2>Is your emergency kit ready?</h2>
-                        <p>
-                            Prepare these five essential supplies before a flood.
-                            Check each item when you have it ready.
-                        </p>
+                            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                                <div class="step-card">
+                                    <div class="step-icon orange-icon">
+                                        <i class="bi bi-shield-fill-check"></i>
+                                    </div>
+                                    <span class="step-number">01</span>
+                                    <h3>Make sure it is safe</h3>
+                                    <p>
+                                        Wait for local authorities to confirm that it is safe to return.
+                                        Avoid damaged buildings, fallen power lines, and moving floodwater.
+                                    </p>
+                                    <div class="step-detail">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Follow official safety instructions.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                                <div class="step-card">
+                                    <div class="step-icon yellow-icon">
+                                        <i class="bi bi-house-check-fill"></i>
+                                    </div>
+                                    <span class="step-number">02</span>
+                                    <h3>Check your home</h3>
+                                    <p>
+                                        Look for cracks, damaged walls, unstable roofs, and other signs
+                                        of structural damage before entering a building.
+                                    </p>
+                                    <div class="step-detail">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Do not enter unsafe buildings.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                                <div class="step-card">
+                                    <div class="step-icon green-icon">
+                                        <i class="bi bi-heart-pulse-fill"></i>
+                                    </div>
+                                    <span class="step-number">03</span>
+                                    <h3>Protect your health</h3>
+                                    <p>
+                                        Avoid contact with contaminated floodwater. Wear protective
+                                        equipment when cleaning and wash your hands regularly.
+                                    </p>
+                                    <div class="step-detail">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Prevent injuries and infections.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                                <div class="step-card">
+                                    <div class="step-icon blue-icon">
+                                        <i class="bi bi-camera-fill"></i>
+                                    </div>
+                                    <span class="step-number">04</span>
+                                    <h3>Record the damage</h3>
+                                    <p>
+                                        Take photographs and videos of damaged property before
+                                        cleaning or throwing anything away, if it is safe to do so.
+                                    </p>
+                                    <div class="step-detail">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Keep records for assistance or claims.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
+                </section>
 
-                    <!-- supply board -->
-                    <div class="supply-board" data-aos="fade-up">
+                <!-- home safety -->
+                <section class="section home-safety-section" id="home-safety">
+                    <div class="container">
 
-                        <div class="supply-board-header">
+                        <div class="section-heading" data-aos="fade-up">
+                            <span class="section-label">BEFORE ENTERING YOUR HOME</span>
+                            <h2>Check for hidden <span>dangers.</span></h2>
+                            <p>
+                                Floodwater can weaken buildings and damage electrical systems.
+                                Inspect your surroundings carefully and get professional help when needed.
+                            </p>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-6" data-aos="fade-up">
+                                <div class="home-safety-card">
+                                    <div class="safety-card-icon">
+                                        <i class="bi bi-house-exclamation-fill"></i>
+                                    </div>
+                                    <div class="safety-card-content">
+                                        <h3>Structural damage</h3>
+                                        <p>
+                                            Floodwater can weaken foundations, walls, floors, and support structures.
+                                            A building may look normal from the outside but still be unsafe.
+                                        </p>
+                                        <ul>
+                                            <li>Look for large cracks in walls and foundations.</li>
+                                            <li>Watch for leaning walls or sagging floors.</li>
+                                            <li>Stay away from damaged roofs and ceilings.</li>
+                                            <li>Ask a qualified professional to inspect serious damage.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                                <div class="home-safety-card">
+                                    <div class="safety-card-icon">
+                                        <i class="bi bi-lightning-charge-fill"></i>
+                                    </div>
+                                    <div class="safety-card-content">
+                                        <h3>Electrical hazards</h3>
+                                        <p>
+                                            Water and electricity are extremely dangerous together.
+                                            Flooded electrical systems can cause electric shocks and fires.
+                                        </p>
+                                        <ul>
+                                            <li>Never touch wet electrical equipment or wires.</li>
+                                            <li>Do not switch electricity on while standing in water.</li>
+                                            <li>Keep away from fallen power lines.</li>
+                                            <li>Ask a qualified electrician to check the system.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" data-aos="fade-up">
+                                <div class="home-safety-card">
+                                    <div class="safety-card-icon">
+                                        <i class="bi bi-fire"></i>
+                                    </div>
+                                    <div class="safety-card-content">
+                                        <h3>Gas and fire risks</h3>
+                                        <p>
+                                            Damaged gas pipes and fuel containers can create fire or explosion risks.
+                                            Be careful when entering areas where gas may have leaked.
+                                        </p>
+                                        <ul>
+                                            <li>Leave immediately if you smell gas.</li>
+                                            <li>Do not light matches or operate electrical switches.</li>
+                                            <li>Do not touch damaged fuel containers.</li>
+                                            <li>Contact the appropriate emergency service or gas provider.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                                <div class="home-safety-card">
+                                    <div class="safety-card-icon">
+                                        <i class="bi bi-droplet-half"></i>
+                                    </div>
+                                    <div class="safety-card-content">
+                                        <h3>Water contamination</h3>
+                                        <p>
+                                            Floodwater may contain sewage, chemicals, and harmful microorganisms.
+                                            Water that looks clean may still be unsafe to drink.
+                                        </p>
+                                        <ul>
+                                            <li>Use bottled or officially approved safe drinking water.</li>
+                                            <li>Follow local boil-water or water-safety advisories.</li>
+                                            <li>Do not use contaminated wells or water supplies.</li>
+                                            <li>Keep children away from standing floodwater.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="danger-banner" data-aos="fade-up">
+                            <div class="danger-banner-icon">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
                             <div>
-                                <span class="supply-board-label">EMERGENCY KIT</span>
-                                <h3>Essential supplies</h3>
-                            </div>
-
-                            <i class="bi bi-bag-fill"></i>
-                        </div>
-
-                        <div class="supply-scroll">
-                            <div class="row row-cols-5 g-0 supply-row">
-
-                                <div class="col supply-column">
-                                    <label class="supply-item">
-                                        <div class="supply-icon water-supply">
-                                            <i class="bi bi-droplet-fill"></i>
-                                        </div>
-
-                                        <h4>Drinking Water</h4>
-                                        <p>Safe drinking water for your family.</p>
-
-                                        <span class="supply-checkbox">
-                                            <input type="checkbox" class="during-check" value="water">
-                                            <span>Ready</span>
-                                        </span>
-                                    </label>
-                                </div>
-
-                                <div class="col supply-column">
-                                    <label class="supply-item">
-                                        <div class="supply-icon food-supply">
-                                            <i class="bi bi-basket-fill"></i>
-                                        </div>
-
-                                        <h4>Emergency Food</h4>
-                                        <p>Ready-to-eat and non-perishable food.</p>
-
-                                        <span class="supply-checkbox">
-                                            <input type="checkbox" class="during-check" value="food">
-                                            <span>Ready</span>
-                                        </span>
-                                    </label>
-                                </div>
-
-                                <div class="col supply-column">
-                                    <label class="supply-item">
-                                        <div class="supply-icon medical-supply">
-                                            <i class="bi bi-briefcase-medical"></i>
-                                        </div>
-
-                                        <h4>First Aid</h4>
-                                        <p>First-aid kit and necessary medicines.</p>
-
-                                        <span class="supply-checkbox">
-                                            <input type="checkbox" class="during-check" value="firstaid">
-                                            <span>Ready</span>
-                                        </span>
-                                    </label>
-                                </div>
-
-                                <div class="col supply-column">
-                                    <label class="supply-item">
-                                        <div class="supply-icon light-supply">
-                                            <i class="bi bi-lightbulb-fill"></i>
-                                        </div>
-
-                                        <h4>Lighting</h4>
-                                        <p>Torch and extra batteries.</p>
-
-                                        <span class="supply-checkbox">
-                                            <input type="checkbox" class="during-check" value="torch">
-                                            <span>Ready</span>
-                                        </span>
-                                    </label>
-                                </div>
-
-                                <div class="col supply-column">
-                                    <label class="supply-item">
-                                        <div class="supply-icon phone-supply">
-                                            <i class="bi bi-phone-fill"></i>
-                                        </div>
-
-                                        <h4>Communication</h4>
-                                        <p>Charged phone and power bank.</p>
-
-                                        <span class="supply-checkbox">
-                                            <input type="checkbox" class="during-check" value="phone">
-                                            <span>Ready</span>
-                                        </span>
-                                    </label>
-                                </div>
-
+                                <h3>Do not enter a damaged building.</h3>
+                                <p>
+                                    If you notice major cracks, leaning walls, unusual sounds, or a strong gas smell,
+                                    move away and contact local authorities or qualified professionals.
+                                </p>
                             </div>
                         </div>
 
-                        <!-- progress -->
-                        <div class="supply-progress">
+                    </div>
+                </section>
 
-                            <div class="progress-heading">
-                                <span>Preparation progress</span>
-                                <strong id="checklist-percentage">0%</strong>
+                <!-- cleaning section -->
+                <section class="section cleaning-section" id="cleaning">
+                    <div class="container">
+
+                        <div class="section-heading" data-aos="fade-up">
+                            <span class="section-label">CLEANING & RECOVERY</span>
+                            <h2>Clean your home <span>safely.</span></h2>
+                            <p>
+                                Floodwater can leave behind mud, sewage, chemicals, and germs.
+                                Proper cleaning and drying help protect your family and prevent mold growth.
+                            </p>
+                        </div>
+
+                        <div class="cleaning-layout">
+
+                            <div class="cleaning-main" data-aos="fade-right">
+                                <div class="cleaning-intro">
+                                    <div class="cleaning-intro-icon">
+                                        <i class="bi bi-brush-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h3>Start with protective equipment</h3>
+                                        <p>
+                                            Before cleaning, wear waterproof gloves, rubber boots, and suitable
+                                            protective clothing. Use eye protection and a well-fitting mask when
+                                            the cleaning conditions require it.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="cleaning-list">
+
+                                    <div class="cleaning-item">
+                                        <span class="cleaning-number">01</span>
+                                        <div>
+                                            <h4>Remove mud and debris</h4>
+                                            <p>
+                                                When it is safe, remove mud and debris using suitable tools.
+                                                Be careful of sharp objects hidden beneath the dirt.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="cleaning-item">
+                                        <span class="cleaning-number">02</span>
+                                        <div>
+                                            <h4>Wash and disinfect surfaces</h4>
+                                            <p>
+                                                Clean hard surfaces with soap and clean water, then use an
+                                                appropriate disinfectant according to its label instructions.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="cleaning-item">
+                                        <span class="cleaning-number">03</span>
+                                        <div>
+                                            <h4>Dry the building completely</h4>
+                                            <p>
+                                                Open windows and doors when conditions are safe. Use fans or
+                                                other suitable drying methods to reduce moisture.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="cleaning-item">
+                                        <span class="cleaning-number">04</span>
+                                        <div>
+                                            <h4>Prevent mold growth</h4>
+                                            <p>
+                                                Wet materials can develop mold. Remove materials that cannot
+                                                be cleaned and dried properly, and seek professional help for
+                                                extensive mold contamination.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
 
-                            <div class="progress supply-progress-bar" role="progressbar"
-                                aria-label="Emergency supply preparation progress" aria-valuemin="0" aria-valuemax="100"
-                                aria-valuenow="0">
+                            <div class="cleaning-side" data-aos="fade-left">
+                                <div class="equipment-card">
+                                    <div class="equipment-heading">
+                                        <i class="bi bi-shield-heart-fill"></i>
+                                        <h3>Cleaning essentials</h3>
+                                    </div>
 
-                                <div class="progress-bar" id="checklist-progress" style="width: 0%"></div>
+                                    <div class="equipment-item">
+                                        <i class="bi bi-hand-thumbs-up-fill"></i>
+                                        <span>Waterproof gloves</span>
+                                    </div>
+
+                                    <div class="equipment-item">
+                                        <i class="bi bi-boot-fill"></i>
+                                        <span>Rubber boots</span>
+                                    </div>
+
+                                    <div class="equipment-item">
+                                        <i class="bi bi-shield-fill"></i>
+                                        <span>Protective clothing</span>
+                                    </div>
+
+                                    <div class="equipment-item">
+                                        <i class="bi bi-headset"></i>
+                                        <span>Suitable face mask</span>
+                                    </div>
+
+                                    <div class="equipment-item">
+                                        <i class="bi bi-droplet-half"></i>
+                                        <span>Cleaning and disinfecting supplies</span>
+                                    </div>
+
+                                    <div class="equipment-note">
+                                        <i class="bi bi-info-circle-fill"></i>
+                                        <p>
+                                            Never mix bleach with ammonia or other cleaning products.
+                                            Dangerous gases can form.
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="progress-bottom">
-                                <span id="checklist-status">
-                                    <i class="bi bi-info-circle-fill"></i>
-                                    Start checking your supplies.
-                                </span>
+                        </div>
+                    </div>
+                </section>
 
-                                <button type="button" id="reset-during-checklist">
+                <!-- health section -->
+                <section class="section health-section" id="health">
+                    <div class="container">
+
+                        <div class="section-heading" data-aos="fade-up">
+                            <span class="section-label">PROTECT YOUR FAMILY</span>
+                            <h2>Look after your <span>health.</span></h2>
+                            <p>
+                                Flood recovery is not only about repairing homes.
+                                Protecting your physical health is just as important.
+                            </p>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                                <div class="health-card">
+                                    <div class="health-icon">
+                                        <i class="bi bi-droplet-fill"></i>
+                                    </div>
+                                    <h3>Safe drinking water</h3>
+                                    <p>
+                                        Flooding can contaminate drinking water supplies with sewage and harmful
+                                        microorganisms. Drink bottled or officially approved safe water.
+                                    </p>
+                                    <span class="health-tip">
+                                        <i class="bi bi-check"></i>
+                                        Follow local water advisories.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                                <div class="health-card">
+                                    <div class="health-icon">
+                                        <i class="bi bi-basket-fill"></i>
+                                    </div>
+                                    <h3>Food safety</h3>
+                                    <p>
+                                        Throw away food that has touched floodwater, including food in damaged
+                                        packaging. Do not eat food that may have been contaminated.
+                                    </p>
+                                    <span class="health-tip">
+                                        <i class="bi bi-check"></i>
+                                        Keep food clean and covered.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                                <div class="health-card">
+                                    <div class="health-icon">
+                                        <i class="bi bi-bug-fill"></i>
+                                    </div>
+                                    <h3>Prevent mosquito bites</h3>
+                                    <p>
+                                        Standing water can become a breeding place for mosquitoes.
+                                        Remove water where safe and possible, and use mosquito protection.
+                                    </p>
+                                    <span class="health-tip">
+                                        <i class="bi bi-check"></i>
+                                        Remove standing water.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                                <div class="health-card">
+                                    <div class="health-icon">
+                                        <i class="bi bi-bandaid-fill"></i>
+                                    </div>
+                                    <h3>Prevent infections</h3>
+                                    <p>
+                                        Clean cuts and wounds with safe water and seek medical attention
+                                        for serious injuries or signs of infection.
+                                    </p>
+                                    <span class="health-tip">
+                                        <i class="bi bi-check"></i>
+                                        Avoid contact with floodwater.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                                <div class="health-card">
+                                    <div class="health-icon">
+                                        <i class="bi bi-water"></i>
+                                    </div>
+                                    <h3>Wash your hands</h3>
+                                    <p>
+                                        Wash your hands with soap and safe water after cleaning,
+                                        handling contaminated objects, and using the toilet.
+                                    </p>
+                                    <span class="health-tip">
+                                        <i class="bi bi-check"></i>
+                                        Keep basic hygiene supplies nearby.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                                <div class="health-card">
+                                    <div class="health-icon">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </div>
+                                    <h3>Care for mental health</h3>
+                                    <p>
+                                        Floods can cause stress, fear, and emotional exhaustion.
+                                        Talk to trusted people and seek support when you need it.
+                                    </p>
+                                    <span class="health-tip">
+                                        <i class="bi bi-check"></i>
+                                        Rest and support one another.
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="health-warning" data-aos="fade-up">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <h3>When should you seek medical help?</h3>
+                                <p>
+                                    Get medical attention for serious wounds, fever, diarrhea, vomiting,
+                                    breathing difficulties, or other unusual symptoms after flood exposure.
+                                    Seek urgent help for severe symptoms.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- recovery checklist -->
+                <section class="section checklist-section" id="recovery-checklist">
+                    <div class="container">
+
+                        <div class="section-heading" data-aos="fade-up">
+                            <span class="section-label">YOUR RECOVERY PLAN</span>
+                            <h2>Track your recovery <span>progress.</span></h2>
+                            <p>
+                                Use this checklist to keep track of important recovery tasks.
+                                Complete each step when it has been safely taken care of.
+                            </p>
+                        </div>
+
+                        <div class="checklist-wrapper" data-aos="fade-up">
+
+                            <div class="checklist-header">
+                                <div>
+                                    <span class="checklist-small-label">RECOVERY CHECKLIST</span>
+                                    <h3>Small steps make a difference.</h3>
+                                    <p>Remember to put your safety first.</p>
+                                </div>
+
+                                <div class="progress-count">
+                                    <strong id="after-progress-count">0/10</strong>
+                                    <span>Completed</span>
+                                </div>
+                            </div>
+
+                            <div class="progress-area">
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="after-progress-fill"></div>
+                                </div>
+                                <div class="progress-labels">
+                                    <span>Recovery progress</span>
+                                    <strong id="after-progress-percent">0%</strong>
+                                </div>
+                            </div>
+
+                            <div class="checklist-items">
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Confirm the area is safe</strong>
+                                        <small>Follow official instructions before returning.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Inspect the building</strong>
+                                        <small>Look for structural damage and other hazards.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Check electrical and gas safety</strong>
+                                        <small>Get qualified professionals to inspect damaged systems.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Photograph property damage</strong>
+                                        <small>Keep records before cleaning, if safe.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Find a safe water supply</strong>
+                                        <small>Use bottled or officially approved drinking water.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Remove contaminated food</strong>
+                                        <small>Discard food exposed to floodwater.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Wear protective equipment</strong>
+                                        <small>Use gloves, boots, and suitable protection while cleaning.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Clean and disinfect safely</strong>
+                                        <small>Remove mud and clean affected surfaces properly.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Dry wet areas and belongings</strong>
+                                        <small>Reduce moisture to prevent mold growth.</small>
+                                    </span>
+                                </label>
+
+                                <label class="checklist-item">
+                                    <input type="checkbox" class="recovery-check">
+                                    <span class="custom-checkbox"><i class="bi bi-check"></i></span>
+                                    <span class="checklist-text">
+                                        <strong>Check on family and neighbors</strong>
+                                        <small>Offer support and seek help for anyone in need.</small>
+                                    </span>
+                                </label>
+
+                            </div>
+
+                            <div class="checklist-footer">
+                                <p id="checklist-message">
+                                    <i class="bi bi-flower1"></i>
+                                    Every safe step brings you closer to recovery.
+                                </p>
+
+                                <button class="reset-checklist" id="reset-after-checklist">
                                     <i class="bi bi-arrow-counterclockwise"></i>
-                                    Reset
+                                    Reset checklist
                                 </button>
                             </div>
 
                         </div>
                     </div>
+                </section>
 
+                <!-- final reminder -->
+                <section class="recovery-reminder">
+                    <div class="container">
+                        <div class="reminder-content" data-aos="fade-up">
 
-                    <!-- flood safety challenge -->
-                    <section class="quiz-section" data-aos="fade-up">
+                            <div class="reminder-icon">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
 
-                        <div class="quiz-top">
                             <div>
-                                <p class="section-label">TEST YOUR KNOWLEDGE</p>
-                                <h2>Flood Safety Challenge</h2>
+                                <span>REMEMBER</span>
+                                <h2>Recovery takes time. Safety comes first.</h2>
                                 <p>
-                                    Put your flood safety knowledge to the test.
-                                    Choose the safest action for each situation.
+                                    Help your family and community recover by sharing reliable information,
+                                    supporting people in need, and taking each step carefully.
                                 </p>
                             </div>
 
-                            <div class="quiz-top-icon">
-                                <i class="bi bi-shield-fill-check"></i>
-                            </div>
-                        </div>
+                            <a href="#first-steps" class="reminder-button">
+                                Review safety steps
+                                <i class="bi bi-arrow-up"></i>
+                            </a>
 
-                        <div class="quiz-layout">
-
-                            <!-- question area -->
-                            <div class="quiz-main">
-
-                                <div class="quiz-progress-heading">
-                                    <span id="question-number">QUESTION 1 OF 5</span>
-                                    <span id="quiz-score">SCORE: 0</span>
-                                </div>
-
-                                <div class="quiz-progress-track">
-                                    <div id="quiz-progress"></div>
-                                </div>
-
-                                <div class="quiz-question">
-                                    <h3 id="question-text">
-                                        What should you do when floodwater starts entering your home?
-                                    </h3>
-                                </div>
-
-                                <div class="challenge-options" id="challenge-options">
-
-                                    <button class="challenge-option" type="button">
-                                        A. Move to higher ground
-                                    </button>
-
-                                    <button class="challenge-option" type="button">
-                                        B. Stay and protect your belongings
-                                    </button>
-
-                                    <button class="challenge-option" type="button">
-                                        C. Walk through the floodwater
-                                    </button>
-
-                                </div>
-
-                                <div class="quiz-bottom">
-                                    <div class="challenge-feedback" id="challenge-feedback">
-                                        <i class="bi bi-info-circle-fill"></i>
-                                        Choose an answer to see your result.
-                                    </div>
-
-                                    <button type="button" id="next-question" disabled>
-                                        Next question
-                                        <i class="bi bi-arrow-right"></i>
-                                    </button>
-                                </div>
-
-                            </div>
-
-                            <!-- quiz information panel -->
-                            <div class="quiz-info">
-
-                                <div class="quiz-info-icon">
-                                    <i class="bi bi-lightbulb-fill"></i>
-                                </div>
-
-                                <p class="quiz-info-label">WHY TAKE THE CHALLENGE?</p>
-
-                                <h3>Knowledge can save lives.</h3>
-
-                                <p>
-                                    Knowing how to respond during a flood can help
-                                    you make safer decisions and protect the people
-                                    around you.
-                                </p>
-
-                                <div class="quiz-info-stat">
-                                    <div>
-                                        <strong>05</strong>
-                                        <span>Questions</span>
-                                    </div>
-
-                                    <div>
-                                        <strong>01</strong>
-                                        <span>Goal: stay safe</span>
-                                    </div>
-                                </div>
-
-                                <div class="quiz-info-tip">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    Read each question carefully before choosing.
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-                    <!-- trapped emergency timeline -->
-                    <section class="trapped-section" data-aos="fade-up">
-
-                        <div class="trapped-heading">
-                            <div>
-                                <p class="section-label">EMERGENCY SITUATION</p>
-                                <h2>What if you become trapped?</h2>
-                                <p>
-                                    If rising floodwater prevents you from leaving,
-                                    remember these four important actions.
-                                </p>
-                            </div>
-
-                            <div class="trapped-heading-icon">
-                                <i class="bi bi-life-preserver"></i>
-                            </div>
-                        </div>
-
-                        <div class="trapped-timeline">
-
-                            <div class="trapped-step">
-                                <span class="trapped-number">01</span>
-
-                                <div class="trapped-step-icon">
-                                    <i class="bi bi-building"></i>
-                                </div>
-
-                                <h3>Move higher</h3>
-
-                                <p>
-                                    Go upstairs or to a higher, stable area
-                                    away from rising water.
-                                </p>
-                            </div>
-
-                            <div class="timeline-arrow">
-                                <i class="bi bi-arrow-right"></i>
-                            </div>
-
-                            <div class="trapped-step">
-                                <span class="trapped-number">02</span>
-
-                                <div class="trapped-step-icon">
-                                    <i class="bi bi-telephone-fill"></i>
-                                </div>
-
-                                <h3>Call for help</h3>
-
-                                <p>
-                                    Contact emergency services and share
-                                    your exact location if possible.
-                                </p>
-                            </div>
-
-                            <div class="timeline-arrow">
-                                <i class="bi bi-arrow-right"></i>
-                            </div>
-
-                            <div class="trapped-step">
-                                <span class="trapped-number">03</span>
-
-                                <div class="trapped-step-icon">
-                                    <i class="bi bi-hand-index-fill"></i>
-                                </div>
-
-                                <h3>Signal rescuers</h3>
-
-                                <p>
-                                    Make yourself visible from a safe
-                                    window or elevated location.
-                                </p>
-                            </div>
-
-                            <div class="timeline-arrow">
-                                <i class="bi bi-arrow-right"></i>
-                            </div>
-
-                            <div class="trapped-step">
-                                <span class="trapped-number">04</span>
-
-                                <div class="trapped-step-icon">
-                                    <i class="bi bi-hourglass-split"></i>
-                                </div>
-
-                                <h3>Wait for rescue</h3>
-
-                                <p>
-                                    Stay away from floodwater and wait
-                                    for trained rescuers to reach you.
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <div class="trapped-bottom">
-                            <i class="bi bi-lightbulb-fill"></i>
-                            Stay calm. Make yourself visible. Wait for help.
-                        </div>
-
-                    </section>
-
-                </div>
-            </section>
-
-        </div>
-
-        <!-- TAB 3: AFTER FLOOD -->
-        <div class="tab-pane fade" id="after-flood" role="tabpanel" aria-labelledby="after-tab">
-
-            <!-- first steps -->
-            <section class="section first-steps-section" id="first-steps">
-                <div class="container">
-
-                    <div class="section-heading" data-aos="fade-up">
-                        <span class="section-label">YOUR FIRST PRIORITIES</span>
-                        <h2>What should you do <span>first?</span></h2>
-                        <p>
-                            Even after floodwaters recede, hidden dangers may remain.
-                            Take these important steps before returning to normal activities.
-                        </p>
-                    </div>
-
-                    <div class="row g-4">
-
-                        <div class="col-md-6 col-lg-3" data-aos="fade-up">
-                            <div class="step-card">
-                                <div class="step-icon orange-icon">
-                                    <i class="bi bi-shield-fill-check"></i>
-                                </div>
-                                <span class="step-number">01</span>
-                                <h3>Make sure it is safe</h3>
-                                <p>
-                                    Wait for local authorities to confirm that it is safe to return.
-                                    Avoid damaged buildings, fallen power lines, and moving floodwater.
-                                </p>
-                                <div class="step-detail">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    <span>Follow official safety instructions.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-                            <div class="step-card">
-                                <div class="step-icon yellow-icon">
-                                    <i class="bi bi-house-check-fill"></i>
-                                </div>
-                                <span class="step-number">02</span>
-                                <h3>Check your home</h3>
-                                <p>
-                                    Look for cracks, damaged walls, unstable roofs, and other signs
-                                    of structural damage before entering a building.
-                                </p>
-                                <div class="step-detail">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    <span>Do not enter unsafe buildings.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                            <div class="step-card">
-                                <div class="step-icon green-icon">
-                                    <i class="bi bi-heart-pulse-fill"></i>
-                                </div>
-                                <span class="step-number">03</span>
-                                <h3>Protect your health</h3>
-                                <p>
-                                    Avoid contact with contaminated floodwater. Wear protective
-                                    equipment when cleaning and wash your hands regularly.
-                                </p>
-                                <div class="step-detail">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    <span>Prevent injuries and infections.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                            <div class="step-card">
-                                <div class="step-icon blue-icon">
-                                    <i class="bi bi-camera-fill"></i>
-                                </div>
-                                <span class="step-number">04</span>
-                                <h3>Record the damage</h3>
-                                <p>
-                                    Take photographs and videos of damaged property before
-                                    cleaning or throwing anything away, if it is safe to do so.
-                                </p>
-                                <div class="step-detail">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    <span>Keep records for assistance or claims.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- home safety -->
-            <section class="section home-safety-section" id="home-safety">
-                <div class="container">
-
-                    <div class="section-heading" data-aos="fade-up">
-                        <span class="section-label">BEFORE ENTERING YOUR HOME</span>
-                        <h2>Check for hidden <span>dangers.</span></h2>
-                        <p>
-                            Floodwater can weaken buildings and damage electrical systems.
-                            Inspect your surroundings carefully and get professional help when needed.
-                        </p>
-                    </div>
-
-                    <div class="row g-4">
-
-                        <div class="col-lg-6" data-aos="fade-up">
-                            <div class="home-safety-card">
-                                <div class="safety-card-icon">
-                                    <i class="bi bi-house-exclamation-fill"></i>
-                                </div>
-                                <div class="safety-card-content">
-                                    <h3>Structural damage</h3>
-                                    <p>
-                                        Floodwater can weaken foundations, walls, floors, and support structures.
-                                        A building may look normal from the outside but still be unsafe.
-                                    </p>
-                                    <ul>
-                                        <li>Look for large cracks in walls and foundations.</li>
-                                        <li>Watch for leaning walls or sagging floors.</li>
-                                        <li>Stay away from damaged roofs and ceilings.</li>
-                                        <li>Ask a qualified professional to inspect serious damage.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-                            <div class="home-safety-card">
-                                <div class="safety-card-icon">
-                                    <i class="bi bi-lightning-charge-fill"></i>
-                                </div>
-                                <div class="safety-card-content">
-                                    <h3>Electrical hazards</h3>
-                                    <p>
-                                        Water and electricity are extremely dangerous together.
-                                        Flooded electrical systems can cause electric shocks and fires.
-                                    </p>
-                                    <ul>
-                                        <li>Never touch wet electrical equipment or wires.</li>
-                                        <li>Do not switch electricity on while standing in water.</li>
-                                        <li>Keep away from fallen power lines.</li>
-                                        <li>Ask a qualified electrician to check the system.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6" data-aos="fade-up">
-                            <div class="home-safety-card">
-                                <div class="safety-card-icon">
-                                    <i class="bi bi-fire"></i>
-                                </div>
-                                <div class="safety-card-content">
-                                    <h3>Gas and fire risks</h3>
-                                    <p>
-                                        Damaged gas pipes and fuel containers can create fire or explosion risks.
-                                        Be careful when entering areas where gas may have leaked.
-                                    </p>
-                                    <ul>
-                                        <li>Leave immediately if you smell gas.</li>
-                                        <li>Do not light matches or operate electrical switches.</li>
-                                        <li>Do not touch damaged fuel containers.</li>
-                                        <li>Contact the appropriate emergency service or gas provider.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-                            <div class="home-safety-card">
-                                <div class="safety-card-icon">
-                                    <i class="bi bi-droplet-half"></i>
-                                </div>
-                                <div class="safety-card-content">
-                                    <h3>Water contamination</h3>
-                                    <p>
-                                        Floodwater may contain sewage, chemicals, and harmful microorganisms.
-                                        Water that looks clean may still be unsafe to drink.
-                                    </p>
-                                    <ul>
-                                        <li>Use bottled or officially approved safe drinking water.</li>
-                                        <li>Follow local boil-water or water-safety advisories.</li>
-                                        <li>Do not use contaminated wells or water supplies.</li>
-                                        <li>Keep children away from standing floodwater.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="danger-banner" data-aos="fade-up">
-                        <div class="danger-banner-icon">
-                            <i class="bi bi-exclamation-triangle-fill"></i>
-                        </div>
-                        <div>
-                            <h3>Do not enter a damaged building.</h3>
-                            <p>
-                                If you notice major cracks, leaning walls, unusual sounds, or a strong gas smell,
-                                move away and contact local authorities or qualified professionals.
-                            </p>
                         </div>
                     </div>
+                </section>
 
-                </div>
-            </section>
-
-            <!-- cleaning section -->
-            <section class="section cleaning-section" id="cleaning">
-                <div class="container">
-
-                    <div class="section-heading" data-aos="fade-up">
-                        <span class="section-label">CLEANING & RECOVERY</span>
-                        <h2>Clean your home <span>safely.</span></h2>
-                        <p>
-                            Floodwater can leave behind mud, sewage, chemicals, and germs.
-                            Proper cleaning and drying help protect your family and prevent mold growth.
-                        </p>
-                    </div>
-
-                    <div class="cleaning-layout">
-
-                        <div class="cleaning-main" data-aos="fade-right">
-                            <div class="cleaning-intro">
-                                <div class="cleaning-intro-icon">
-                                    <i class="bi bi-brush-fill"></i>
-                                </div>
-                                <div>
-                                    <h3>Start with protective equipment</h3>
-                                    <p>
-                                        Before cleaning, wear waterproof gloves, rubber boots, and suitable
-                                        protective clothing. Use eye protection and a well-fitting mask when
-                                        the cleaning conditions require it.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="cleaning-list">
-
-                                <div class="cleaning-item">
-                                    <span class="cleaning-number">01</span>
-                                    <div>
-                                        <h4>Remove mud and debris</h4>
-                                        <p>
-                                            When it is safe, remove mud and debris using suitable tools.
-                                            Be careful of sharp objects hidden beneath the dirt.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="cleaning-item">
-                                    <span class="cleaning-number">02</span>
-                                    <div>
-                                        <h4>Wash and disinfect surfaces</h4>
-                                        <p>
-                                            Clean hard surfaces with soap and clean water, then use an
-                                            appropriate disinfectant according to its label instructions.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="cleaning-item">
-                                    <span class="cleaning-number">03</span>
-                                    <div>
-                                        <h4>Dry the building completely</h4>
-                                        <p>
-                                            Open windows and doors when conditions are safe. Use fans or
-                                            other suitable drying methods to reduce moisture.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="cleaning-item">
-                                    <span class="cleaning-number">04</span>
-                                    <div>
-                                        <h4>Prevent mold growth</h4>
-                                        <p>
-                                            Wet materials can develop mold. Remove materials that cannot
-                                            be cleaned and dried properly, and seek professional help for
-                                            extensive mold contamination.
-                                        </p>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <div class="cleaning-side" data-aos="fade-left">
-                            <div class="equipment-card">
-                                <div class="equipment-heading">
-                                    <i class="bi bi-shield-heart-fill"></i>
-                                    <h3>Cleaning essentials</h3>
-                                </div>
-
-                                <div class="equipment-item">
-                                    <i class="bi bi-hand-thumbs-up-fill"></i>
-                                    <span>Waterproof gloves</span>
-                                </div>
-
-                                <div class="equipment-item">
-                                    <i class="bi bi-boot-fill"></i>
-                                    <span>Rubber boots</span>
-                                </div>
-
-                                <div class="equipment-item">
-                                    <i class="bi bi-shield-fill"></i>
-                                    <span>Protective clothing</span>
-                                </div>
-
-                                <div class="equipment-item">
-                                    <i class="bi bi-headset"></i>
-                                    <span>Suitable face mask</span>
-                                </div>
-
-                                <div class="equipment-item">
-                                    <i class="bi bi-droplet-half"></i>
-                                    <span>Cleaning and disinfecting supplies</span>
-                                </div>
-
-                                <div class="equipment-note">
-                                    <i class="bi bi-info-circle-fill"></i>
-                                    <p>
-                                        Never mix bleach with ammonia or other cleaning products.
-                                        Dangerous gases can form.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- health section -->
-            <section class="section health-section" id="health">
-                <div class="container">
-
-                    <div class="section-heading" data-aos="fade-up">
-                        <span class="section-label">PROTECT YOUR FAMILY</span>
-                        <h2>Look after your <span>health.</span></h2>
-                        <p>
-                            Flood recovery is not only about repairing homes.
-                            Protecting your physical health is just as important.
-                        </p>
-                    </div>
-
-                    <div class="row g-4">
-
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                            <div class="health-card">
-                                <div class="health-icon">
-                                    <i class="bi bi-droplet-fill"></i>
-                                </div>
-                                <h3>Safe drinking water</h3>
-                                <p>
-                                    Flooding can contaminate drinking water supplies with sewage and harmful
-                                    microorganisms. Drink bottled or officially approved safe water.
-                                </p>
-                                <span class="health-tip">
-                                    <i class="bi bi-check"></i>
-                                    Follow local water advisories.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                            <div class="health-card">
-                                <div class="health-icon">
-                                    <i class="bi bi-basket-fill"></i>
-                                </div>
-                                <h3>Food safety</h3>
-                                <p>
-                                    Throw away food that has touched floodwater, including food in damaged
-                                    packaging. Do not eat food that may have been contaminated.
-                                </p>
-                                <span class="health-tip">
-                                    <i class="bi bi-check"></i>
-                                    Keep food clean and covered.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="health-card">
-                                <div class="health-icon">
-                                    <i class="bi bi-bug-fill"></i>
-                                </div>
-                                <h3>Prevent mosquito bites</h3>
-                                <p>
-                                    Standing water can become a breeding place for mosquitoes.
-                                    Remove water where safe and possible, and use mosquito protection.
-                                </p>
-                                <span class="health-tip">
-                                    <i class="bi bi-check"></i>
-                                    Remove standing water.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                            <div class="health-card">
-                                <div class="health-icon">
-                                    <i class="bi bi-bandaid-fill"></i>
-                                </div>
-                                <h3>Prevent infections</h3>
-                                <p>
-                                    Clean cuts and wounds with safe water and seek medical attention
-                                    for serious injuries or signs of infection.
-                                </p>
-                                <span class="health-tip">
-                                    <i class="bi bi-check"></i>
-                                    Avoid contact with floodwater.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                            <div class="health-card">
-                                <div class="health-icon">
-                                    <i class="bi bi-water"></i>
-                                </div>
-                                <h3>Wash your hands</h3>
-                                <p>
-                                    Wash your hands with soap and safe water after cleaning,
-                                    handling contaminated objects, and using the toilet.
-                                </p>
-                                <span class="health-tip">
-                                    <i class="bi bi-check"></i>
-                                    Keep basic hygiene supplies nearby.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="health-card">
-                                <div class="health-icon">
-                                    <i class="bi bi-heart-fill"></i>
-                                </div>
-                                <h3>Care for mental health</h3>
-                                <p>
-                                    Floods can cause stress, fear, and emotional exhaustion.
-                                    Talk to trusted people and seek support when you need it.
-                                </p>
-                                <span class="health-tip">
-                                    <i class="bi bi-check"></i>
-                                    Rest and support one another.
-                                </span>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="health-warning" data-aos="fade-up">
-                        <i class="bi bi-exclamation-triangle-fill"></i>
-                        <div>
-                            <h3>When should you seek medical help?</h3>
-                            <p>
-                                Get medical attention for serious wounds, fever, diarrhea, vomiting,
-                                breathing difficulties, or other unusual symptoms after flood exposure.
-                                Seek urgent help for severe symptoms.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- recovery checklist -->
-            <section class="section checklist-section" id="recovery-checklist">
-                <div class="container">
-
-                    <div class="section-heading" data-aos="fade-up">
-                        <span class="section-label">YOUR RECOVERY PLAN</span>
-                        <h2>Track your recovery <span>progress.</span></h2>
-                        <p>
-                            Use this checklist to keep track of important recovery tasks.
-                            Complete each step when it has been safely taken care of.
-                        </p>
-                    </div>
-
-                    <div class="checklist-wrapper" data-aos="fade-up">
-
-                        <div class="checklist-header">
-                            <div>
-                                <span class="checklist-small-label">RECOVERY CHECKLIST</span>
-                                <h3>Small steps make a difference.</h3>
-                                <p>Remember to put your safety first.</p>
-                            </div>
-
-                            <div class="progress-count">
-                                <strong id="after-progress-count">0/10</strong>
-                                <span>Completed</span>
-                            </div>
-                        </div>
-
-                        <div class="progress-area">
-                            <div class="progress-track">
-                                <div class="progress-fill" id="after-progress-fill"></div>
-                            </div>
-                            <div class="progress-labels">
-                                <span>Recovery progress</span>
-                                <strong id="after-progress-percent">0%</strong>
-                            </div>
-                        </div>
-
-                        <div class="checklist-items">
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Confirm the area is safe</strong>
-                                    <small>Follow official instructions before returning.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Inspect the building</strong>
-                                    <small>Look for structural damage and other hazards.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Check electrical and gas safety</strong>
-                                    <small>Get qualified professionals to inspect damaged systems.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Photograph property damage</strong>
-                                    <small>Keep records before cleaning, if safe.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Find a safe water supply</strong>
-                                    <small>Use bottled or officially approved drinking water.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Remove contaminated food</strong>
-                                    <small>Discard food exposed to floodwater.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Wear protective equipment</strong>
-                                    <small>Use gloves, boots, and suitable protection while cleaning.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Clean and disinfect safely</strong>
-                                    <small>Remove mud and clean affected surfaces properly.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Dry wet areas and belongings</strong>
-                                    <small>Reduce moisture to prevent mold growth.</small>
-                                </span>
-                            </label>
-
-                            <label class="checklist-item">
-                                <input type="checkbox" class="recovery-check">
-                                <span class="custom-checkbox"><i class="bi bi-check"></i></span>
-                                <span class="checklist-text">
-                                    <strong>Check on family and neighbors</strong>
-                                    <small>Offer support and seek help for anyone in need.</small>
-                                </span>
-                            </label>
-
-                        </div>
-
-                        <div class="checklist-footer">
-                            <p id="checklist-message">
-                                <i class="bi bi-flower1"></i>
-                                Every safe step brings you closer to recovery.
-                            </p>
-
-                            <button class="reset-checklist" id="reset-after-checklist">
-                                <i class="bi bi-arrow-counterclockwise"></i>
-                                Reset checklist
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- final reminder -->
-            <section class="recovery-reminder">
-                <div class="container">
-                    <div class="reminder-content" data-aos="fade-up">
-
-                        <div class="reminder-icon">
-                            <i class="bi bi-people-fill"></i>
-                        </div>
-
-                        <div>
-                            <span>REMEMBER</span>
-                            <h2>Recovery takes time. Safety comes first.</h2>
-                            <p>
-                                Help your family and community recover by sharing reliable information,
-                                supporting people in need, and taking each step carefully.
-                            </p>
-                        </div>
-
-                        <a href="#first-steps" class="reminder-button">
-                            Review safety steps
-                            <i class="bi bi-arrow-up"></i>
-                        </a>
-
-                    </div>
-                </div>
-            </section>
-
-        </div>
+            </div>
 
         </div>
     </main>
@@ -2625,6 +2621,7 @@
     <script src="js/before_flood.js"></script>
     <script src="js/during_flood.js"></script>
     <script src="js/after_flood.js"></script>
+
 </body>
 
 </html>

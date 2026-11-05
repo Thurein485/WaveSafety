@@ -19,14 +19,10 @@
     <link rel="stylesheet" href="css/lastest_update.css">
 
     <style>
-        
         body {
             display: flex;
             min-height: 100vh;
             margin: 0;
-            background-color: #fdfdfd;
-            color: #24352a;
-            font-family: Arial, sans-serif;
         }
 
         .sidebar {
@@ -45,6 +41,22 @@
             margin-left: 260px;
             width: calc(100% - 260px);
             min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .page-content {
+                margin-left: 0;
+                width: 100%;
+            }
         }
     </style>
 </head>
