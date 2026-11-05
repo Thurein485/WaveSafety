@@ -332,7 +332,7 @@ confirmReset.addEventListener("click", function() {
 
     // reset the saved challenge list
 
-    completedChallenges = [];
+    completedTasks = [];
 
     // close modal
 
@@ -340,7 +340,7 @@ confirmReset.addEventListener("click", function() {
 
     // update the page
 
-    updateOverview();
+    updatePage();
 
     // show confirmation message
 
