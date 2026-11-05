@@ -10,7 +10,7 @@ body {
 
 .dashboard_header {
     background-color: #172700;
-    color: white;
+    color: #ffffff;
     border-bottom: 5px solid #f77f00;
 }
 
@@ -107,7 +107,7 @@ body {
 }
 
 .refresh_button:hover {
-    background-color: #385e00;
+    background-color: #d66800;
 }
 
 .refresh_button:disabled {
@@ -128,7 +128,7 @@ body {
 
 .total_card {
     background-color: #172700;
-    color: white;
+    color: #ffffff;
     border-top: 5px solid #f77f00;
 }
 
@@ -234,7 +234,7 @@ body {
 }
 
 .alert_panel.threshold-reached .risk_status {
-    color: #f77f00;
+    color: #d66800;
 }
 
 .alert_header {
@@ -243,7 +243,7 @@ body {
     align-items: center;
     gap: 18px;
     background-color: #172700;
-    color: white;
+    color: #ffffff;
     padding: 24px 28px;
     border-bottom: 4px solid #f77f00;
 }
@@ -279,7 +279,7 @@ body {
 .risk_status {
     display: inline-block;
     max-width: 100%;
-    color: #f77f00;
+    color: #d66800;
     font-size: 30px;
     font-weight: 800;
     line-height: 1.3;
@@ -364,7 +364,7 @@ body {
 .rainfall_meter_fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #ffb703, #f77f00);
+    background: linear-gradient(90deg, #ffb703, #f77f00, #d66800);
     border-radius: 20px;
     transition: width 0.5s ease;
 }
@@ -471,7 +471,7 @@ body {
 }
 
 .data_footer a {
-    color: #f77f00;
+    color: #d66800;
     font-weight: 800;
 }
 
@@ -527,7 +527,7 @@ body {
 }
 
 
-/* MAP REGIONS */
+/* MAP REGIONS - KEEP ORIGINAL MAP COLOURS */
 
 #myanmar_map path {
     stroke: #ffffff;
@@ -537,27 +537,27 @@ body {
 }
 
 #myanmar_map path:hover {
-    stroke: #172700;
+    stroke: #18291f;
     stroke-width: 2.5;
 }
 
 
-/* RISK COLOURS */
+/* ORIGINAL RISK COLOURS */
 
 #myanmar_map .low {
-    fill: #385e00;
+    fill: #476a43;
 }
 
 #myanmar_map .moderate {
-    fill: #ffb703;
+    fill: #ff9638;
 }
 
 #myanmar_map .high {
-    fill: #f77f00;
+    fill: #8f1d2c;
 }
 
 #myanmar_map .very_high {
-    fill: #172700;
+    fill: #18291f;
 }
 
 
@@ -571,7 +571,7 @@ body {
 }
 
 
-/* LEGEND */
+/* LEGEND - KEEP ORIGINAL MAP COLOURS */
 
 .map_legend {
     display: flex;
@@ -594,17 +594,17 @@ body {
 }
 
 .risk_colour.low {
-    background-color: #385e00;
+    background-color: #476a43;
 }
 
 .risk_colour.moderate {
-    background-color: #ffb703;
+    background-color: #ff9638;
 }
 
 .risk_colour.high {
-    background-color: #f77f00;
+    background-color: #8f1d2c;
 }
 
 .risk_colour.very_high {
-    background-color: #172700;
+    background-color: #18291f;
 }
