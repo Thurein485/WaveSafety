@@ -28,27 +28,36 @@ const challengeTasks = [
 ];
 
 
-// sample leaderboard participants
-// These are demonstration scores, not real users.
-const sampleParticipants = [
-    { name: "Aye Chan", points: 420 },
-    { name: "Min Thant", points: 350 },
-    { name: "Thiri Win", points: 280 },
-    { name: "Htet Htet", points: 190 }
+// leaderboard participants
+const pointParticipants = [
+    { 
+        name: "Aye Chan", 
+        points: 420 },
+    { 
+        name: "Min Thant", 
+        points: 350 },
+    { 
+        name: "Thiri Win", 
+        points: 280 },
+    { 
+        name: "Htet Htet", 
+        points: 190 
+    } 
 ];
 
 
 // saved challenge progress
 let completedTasks = JSON.parse(
-    localStorage.getItem("floodCompletedChallenges") || "[]"
+    localStorage.getItem(getUserStorageKey("floodCompletedChallenges")) || "[]"
 );
 
 
 // get the points collected from the quizzes page
 function getQuizPoints() {
-    return Number(localStorage.getItem("floodQuizPoints")) || 0;
-}
 
+    return Number(localStorage.getItem(getUserStorageKey("floodQuizPoints"))) || 0;
+
+}
 
 // get the points earned from challenges
 function getChallengePoints() {
