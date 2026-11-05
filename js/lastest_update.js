@@ -391,7 +391,7 @@ async function getRainfallDataForMap(regionName) {
             totalRainfall += hourlyRainfall[i];
         }
 
-        console.log(totalRainfall)
+    
 
         return {
             region: regionName,
