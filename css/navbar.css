@@ -18,7 +18,8 @@
     position: sticky;
     top: 0;
     z-index: 1030;
-    margin: 16px 24px 0;
+    margin: 8px 24px 0;
+    margin-bottom: 8px;
     border: 1px solid #ffffff20;
     border-radius: 20px;
     background: linear-gradient(115deg, #1d3300 0%, #2a4700 65%, #365a08 100%);
@@ -40,8 +41,8 @@
 }
 
 .brand-logo {
-    width: 65px;
-    height: 65px;
+    width: 58px;
+    height: 58px;
     border-radius: 13px;
     object-fit: contain;
     transition: transform 0.3s;
