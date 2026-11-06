@@ -307,20 +307,30 @@ const quizzes = {
     }
 };
 // Get a storage key for the currently logged-in user
+// Get a storage key for the currently logged-in user
 function getUserStorageKey(key) {
 
-    const currentUser = JSON.parse(
-        localStorage.getItem("currentUser")
-    );
+    let currentUser = null;
 
-    // Use the user's email as their unique ID
-    const userId = currentUser
+    try {
+        currentUser = JSON.parse(
+            localStorage.getItem("currentUser") || "null"
+        );
+    } catch (error) {
+        currentUser = null;
+    }
+
+    const userId = currentUser && currentUser.email
         ? currentUser.email.toLowerCase()
         : "guest";
 
     return userId + "_" + key;
 }
+function getChallengePoints() {
+    let completedChallenges = JSON.parse(localStorage.getItem(getUserStorageKey("floodCompletedChallenges")) || "[]");
 
+    return completedChallenges.length * 50;
+}
 // saved points and progress
 let totalPoints = Number(localStorage.getItem(getUserStorageKey("floodQuizPoints"))) || 0;
 
@@ -371,8 +381,7 @@ const nextButton = document.getElementById("next-btn");
 function saveProgress() {
 
     localStorage.setItem(
-        getUserStorageKey("floodQuizPoints"),
-        totalPoints
+        getUserStorageKey("floodQuizPoints"),totalPoints
     );
 
     localStorage.setItem(
@@ -394,7 +403,7 @@ function saveProgress() {
 
 // update points dashboard
 function updateDashboard() {
-    totalPointsDisplay.textContent = totalPoints;
+    totalPointsDisplay.textContent = totalPoints + getChallengePoints();
 
     completedCountDisplay.textContent =
         completedQuizzes.length + " / 5";

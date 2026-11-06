@@ -47,52 +47,72 @@ const pointParticipants = [
 
 
 // Use the same per-user storage namespace as the quiz page.
-function getChallengeStorageKey(key) {
-    let currentUser = null;
+function getChallengeStorageKey(key, email) {
 
-    try {
-        currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-    } catch (error) {
-        currentUser = null;
+    let userId = email;
+
+    if (!userId) {
+        let currentUser = null;
+
+        try {
+            currentUser = JSON.parse(
+                localStorage.getItem("currentUser") || "null"
+            );
+        } catch (error) {
+            currentUser = null;
+        }
+
+        userId = currentUser && currentUser.email
+            ? currentUser.email
+            : "guest";
     }
 
-    const userId = currentUser && currentUser.email
+    return userId.toLowerCase() + "_" + key;
+}
+
+
+// Load the current user's challenge progress
+let activeUserEmail = "";
+
+function loadChallengeProgress() {
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    activeUserEmail = currentUser && currentUser.email
         ? currentUser.email.toLowerCase()
         : "guest";
 
-    return userId + "_" + key;
+    const savedProgress = localStorage.getItem(
+        getChallengeStorageKey("floodCompletedChallenges")
+    );
+
+    try {
+        const parsedProgress = JSON.parse(savedProgress || "[]");
+
+        completedTasks = Array.isArray(parsedProgress)
+            ? parsedProgress
+            : [];
+
+    } catch (error) {
+        completedTasks = [];
+    }
+
 }
 
 
-// Load the current user's progress, with a fallback for progress saved by the
-// older unscoped version of this page.
-const challengeProgressKey = getChallengeStorageKey("floodCompletedChallenges");
-const savedChallengeProgress = localStorage.getItem(challengeProgressKey)
-    ?? localStorage.getItem("floodCompletedChallenges");
+// Load progress when the page opens
 let completedTasks = [];
-
-try {
-    const parsedChallengeProgress = JSON.parse(savedChallengeProgress || "[]");
-    completedTasks = Array.isArray(parsedChallengeProgress)
-        ? parsedChallengeProgress
-        : [];
-} catch (error) {
-    completedTasks = [];
-}
-
-
-// get the points collected from the quizzes page
 function getQuizPoints() {
-
     return Number(localStorage.getItem(getChallengeStorageKey("floodQuizPoints"))) || 0;
-
 }
 
-// get the points earned from challenges
 function getChallengePoints() {
     return completedTasks.length * 50;
 }
 
+loadChallengeProgress();
 
 // calculate total points
 function getTotalPoints() {
@@ -104,11 +124,7 @@ function getTotalPoints() {
 function saveChallenges() {
 
     localStorage.setItem(
-<<<<<<< HEAD
-        getUserStorageKey("floodCompletedChallenges"),
-=======
-        challengeProgressKey,
->>>>>>> b1e12b966c7b7fbb231f84549aee50f7764fc6e9
+        getChallengeStorageKey("floodCompletedChallenges"),
         JSON.stringify(completedTasks)
     );
 
@@ -253,30 +269,101 @@ function completeChallenge(taskId) {
 
 
 // leaderboard
+// leaderboard
 function updateLeaderboard() {
+
     const leaderboard = document.getElementById("leaderboard-list");
 
     const participants = [...pointParticipants];
-<<<<<<< HEAD
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-=======
->>>>>>> b1e12b966c7b7fbb231f84549aee50f7764fc6e9
 
-    // add the current user using their saved points
-    participants.push({
-        name: currentUser.name,
-        points: getTotalPoints(),
-        isUser: true
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    // Get all registered accounts
+    let accounts = [];
+
+    try {
+        accounts = JSON.parse(
+            localStorage.getItem("accounts") || "[]"
+        );
+    } catch (error) {
+        accounts = [];
+    }
+
+
+    // Calculate points for each account
+    accounts.forEach(function(account) {
+
+        const email = account.email.toLowerCase();
+
+        // Get quiz points
+        const quizPoints = Number(
+            localStorage.getItem(
+                getChallengeStorageKey("floodQuizPoints", email)
+            )
+        ) || 0;
+
+
+        // Get completed challenges
+        let completed = [];
+
+        try {
+            completed = JSON.parse(
+                localStorage.getItem(
+                    getChallengeStorageKey("floodCompletedChallenges", email)
+                ) || "[]"
+            );
+
+        } catch (error) {
+            completed = [];
+        }
+
+
+        // Calculate total points
+        const totalPoints = quizPoints + completed.length * 50;
+
+        participants.push({
+            name: account.name,
+            email: email,
+            points: totalPoints,
+            isUser: currentUser &&
+                currentUser.email.toLowerCase() === email
+        });
+
     });
 
-    // sort participants from highest to lowest points
+
+    // Add current user if they are not in the accounts list
+    if (
+        currentUser &&
+        !accounts.some(function(account) {
+            return account.email.toLowerCase() ===
+                currentUser.email.toLowerCase();
+        })
+    ) {
+
+        participants.push({
+            name: currentUser.name,
+            email: currentUser.email.toLowerCase(),
+            points: getTotalPoints(),
+            isUser: true
+        });
+
+    }
+
+
+    // Sort participants from highest to lowest points
     participants.sort(function(a, b) {
         return b.points - a.points;
     });
 
+
     leaderboard.innerHTML = "";
 
+
     participants.forEach(function(person, index) {
+
         const row = document.createElement("div");
 
         row.className = "leaderboard-row";
@@ -285,21 +372,26 @@ function updateLeaderboard() {
             row.classList.add("current-user");
         }
 
+
         let rankClass = "";
 
         if (index === 0) {
             rankClass = "first";
+
         } else if (index === 1) {
             rankClass = "second";
+
         } else if (index === 2) {
             rankClass = "third";
         }
+
 
         let participantName = person.name;
 
         if (person.isUser) {
             participantName += ' <span class="you-label">YOU</span>';
         }
+
 
         row.innerHTML = `
             <div class="rank-number ${rankClass}">
@@ -320,12 +412,29 @@ function updateLeaderboard() {
         `;
 
         leaderboard.appendChild(row);
+
     });
+
 }
 
 
 // update the entire page
+// update the entire page
 function updatePage() {
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    const currentEmail = currentUser && currentUser.email
+        ? currentUser.email.toLowerCase()
+        : "guest";
+
+    // Reload progress if the account changes
+    if (currentEmail !== activeUserEmail) {
+        loadChallengeProgress();
+    }
+
     updateOverview();
     updateChallenges();
     updateAwards();
@@ -376,17 +485,13 @@ confirmReset.addEventListener("click", function() {
 
     // clear completed challenges
 
-    localStorage.removeItem(challengeProgressKey);
+    localStorage.removeItem(getChallengeStorageKey("floodCompletedChallenges"));
     // Remove the legacy key too so older saved progress does not reappear.
     localStorage.removeItem("floodCompletedChallenges");
 
     // reset the saved challenge list
 
-<<<<<<< HEAD
     const completedChallenges = [];
-=======
-    completedTasks = [];
->>>>>>> b1e12b966c7b7fbb231f84549aee50f7764fc6e9
 
     // close modal
 
