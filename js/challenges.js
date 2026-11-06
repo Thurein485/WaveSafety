@@ -102,10 +102,16 @@ function getTotalPoints() {
 
 // save completed challenges
 function saveChallenges() {
+
     localStorage.setItem(
+<<<<<<< HEAD
+        getUserStorageKey("floodCompletedChallenges"),
+=======
         challengeProgressKey,
+>>>>>>> b1e12b966c7b7fbb231f84549aee50f7764fc6e9
         JSON.stringify(completedTasks)
     );
+
 }
 
 
@@ -251,10 +257,14 @@ function updateLeaderboard() {
     const leaderboard = document.getElementById("leaderboard-list");
 
     const participants = [...pointParticipants];
+<<<<<<< HEAD
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+=======
+>>>>>>> b1e12b966c7b7fbb231f84549aee50f7764fc6e9
 
     // add the current user using their saved points
     participants.push({
-        name: "You",
+        name: currentUser.name,
         points: getTotalPoints(),
         isUser: true
     });
@@ -372,7 +382,11 @@ confirmReset.addEventListener("click", function() {
 
     // reset the saved challenge list
 
+<<<<<<< HEAD
+    const completedChallenges = [];
+=======
     completedTasks = [];
+>>>>>>> b1e12b966c7b7fbb231f84549aee50f7764fc6e9
 
     // close modal
 
