@@ -26,7 +26,7 @@
 <body>
 
   <!-- Desktop Navbar -->
-  <nav class="navbar navbar-expand-xl flood-navbar">
+  <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
     <div class="container-fluid">
 
       <a class="navbar-brand flood-brand" href="index.html">
@@ -34,7 +34,8 @@
         <span class="brand-name">WaveSafety</span>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -68,52 +69,135 @@
             Sign Up
           </button>
         </div>
+
+        <!-- Shown when the user is logged in -->
+        <div class="dropdown account_menu" id="loggedInControls">
+          <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="account-avatar" id="navbarAvatar">U</span>
+            <span class="account-trigger-text">
+              <span class="account-username" id="navbarUsername">User</span>
+            </span>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="account_dropdown">
+            <li class="account-dropdown-heading text-center">
+              <span>
+                <strong id="dropdownUsername">User</strong>
+                <small id="dropdownEmail">user@example.com</small>
+              </span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item" type="button" id="myProfileButton">
+                <i class="bi bi-person me-2"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <a class="dropdown-item" href="lastest_update.html">
+                <i class="bi bi-ui-checks me-2"></i> Safety Portal
+              </a>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" id="switch_account_button"
+                data-bs-toggle="modal" data-bs-target="#switch_account_modal">
+                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item account-logout" type="button" id="logoutButton">
+                <i class="bi bi-box-arrow-right me-2"></i> Log Out
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </nav>
 
   <!-- Mobile Navbar -->
-  <nav class="mobile-bottom-nav d-lg-none">
-    <a href="flood_risk.html" class="mobile-nav-item active">
-      <span class="active-label">Flood Risks</span>
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+    <a href="flood_risk.html" class="mobile-nav-item active" aria-current="page" aria-label="Flood Risks">
+      <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
       <i class="bi bi-exclamation-triangle"></i>
     </a>
 
-    <a href="solutions.html" class="mobile-nav-item">
-      <span class="active-label">Solutions</span>
+    <a href="solutions.html" class="mobile-nav-item" aria-label="Solutions">
+      <span class="active-label" id="mobile_solution">Solutions</span>
       <i class="bi bi-lightbulb"></i>
     </a>
 
-    <a href="index.html" class="mobile-nav-item">
-      <span class="active-label">Home</span>
+    <a href="index.html" class="mobile-nav-item" aria-label="Home">
+      <span class="active-label" id="mobile_home">Home</span>
       <span class="mobile-icon-circle">
         <i class="bi bi-house-door-fill"></i>
       </span>
     </a>
 
-    <a href="preparedness_guide.html" class="mobile-nav-item">
-      <span class="active-label">Preparedness</span>
+    <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
+      <span class="active-label" id="mobile_updates">Preparedness</span>
       <i class="bi bi-shield-check"></i>
     </a>
 
-    <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
-      <span class="active-label">More</span>
+    <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+      aria-label="More navigation">
+      <span class="active-label" id="mobile_more">More</span>
       <i class="bi bi-three-dots-vertical"></i>
     </button>
   </nav>
 
   <!-- Mobile Sidebar -->
-  <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
+    aria-labelledby="mobileSidebarTitle">
     <div class="offcanvas-header">
       <a href="index.html" class="sidebar-brand">
         <img src="image/favicon.png" alt="WaveSafety Logo">
-        <span>WaveSafety</span>
+        <span id="mobileSidebarTitle">WaveSafety</span>
       </a>
 
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
 
     <div class="offcanvas-body">
+      <p class="sidebar-label text-center">YOUR ACCOUNT</p>
+      <div class="dropdown account_menu d-flex justify-content-center w-100" id="mobileLoggedInControls">
+        <button class="btn account-trigger dropdown-toggle ms-5" type="button" id="mobile_account_dropdown"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="account-avatar" id="mobileNavbarAvatar">U</span>
+          <span class="account-trigger-text">
+            <span class="account-username" id="mobileNavbarUsername">User</span>
+          </span>
+        </button>
+
+        <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown"
+          aria-labelledby="mobile_account_dropdown">
+          <li class="account-dropdown-heading">
+            <span>
+              <strong id="mobileDropdownUsername">User</strong>
+              <small id="mobileDropdownEmail">user@example.com</small>
+            </span>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <button class="dropdown-item" type="button" id="mobileMyProfileButton">
+              <i class="bi bi-person me-2"></i> My Profile
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item" type="button" id="mobile_switch_account_button"
+              data-bs-toggle="modal" data-bs-target="#switch_account_modal">
+              <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
+              <i class="bi bi-box-arrow-right me-2"></i> Log Out
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <hr class="sidebar-divider">
       <p class="sidebar-label">NAVIGATION</p>
 
       <a href="index.html" class="sidebar-link">
