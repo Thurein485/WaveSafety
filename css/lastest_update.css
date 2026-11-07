@@ -9,8 +9,7 @@ body {
 }
 
 .dashboard_header {
-    background-color: #172700;
-    color: #ffffff;
+    color: #063200;
     border-bottom: 5px solid #f77f00;
 }
 
@@ -34,7 +33,7 @@ body {
 }
 
 .header_description {
-    color: #ffffff;
+    color: #054100;
     max-width: 580px;
     line-height: 1.8;
     margin-bottom: 26px;
@@ -127,9 +126,9 @@ body {
 }
 
 .total_card {
-    background-color: #172700;
+    background-color: #2a4700;
     color: #ffffff;
-    border-top: 5px solid #f77f00;
+
 }
 
 .metric_top {
@@ -242,7 +241,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 18px;
-    background-color: #172700;
+    background-color: #2a4700;
     color: #ffffff;
     padding: 24px 28px;
     border-bottom: 4px solid #f77f00;
@@ -527,7 +526,7 @@ body {
 }
 
 
-/* MAP REGIONS - KEEP ORIGINAL MAP COLOURS */
+/* MAP REGIONS */
 
 #myanmar_map path {
     stroke: #ffffff;
@@ -555,7 +554,7 @@ body {
 }
 
 #myanmar_map .very_high {
-    fill: #18291f;
+    fill: #2b1313;
 }
 
 

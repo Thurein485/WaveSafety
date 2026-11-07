@@ -22,8 +22,9 @@
     margin-bottom: 8px;
     border: 1px solid #ffffff20;
     border-radius: 20px;
-    background: linear-gradient(115deg, #1d3300 0%, #2a4700 65%, #365a08 100%);
+    background: linear-gradient(115deg, #1d3300e5 0%, #294700e5 65%, #365a08da 100%);
     box-shadow: 0 9px 25px #1d330025;
+    backdrop-filter: blur(7px);
 }
 
 .flood-navbar .container-fluid {
