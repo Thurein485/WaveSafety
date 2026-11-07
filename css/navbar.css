@@ -181,6 +181,7 @@
     border-radius: 13px;
     background: #ffffff12;
     color: var(--nav-white);
+    font-family: Arial, sans-serif;
     transition: 0.25s;
 }
 
@@ -223,6 +224,7 @@
     border: 1px solid var(--nav-border-color);
     border-radius: 16px;
     box-shadow: 0 12px 30px #26342120;
+    font-family: Arial, sans-serif;
 }
 
 .account-dropdown-heading {
