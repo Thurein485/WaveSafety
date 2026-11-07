@@ -198,10 +198,6 @@
             <!-- Overall Progress -->
             <section class="overall-progress">
                 <div class="progress-heading">
-                    <button type="button" id="reset-progress" class="reset-button">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        Reset Progress
-                    </button>
                     <div>
                         <span class="small-label">YOUR JOURNEY</span>
                         <h2>Challenge Progress</h2>
@@ -246,9 +242,14 @@
 
                         <div class="task-action">
                             <span class="task-points">+50 Points</span>
-                            <button class="complete-btn" data-task="1">
-                                Complete Challenge
-                            </button>
+                            <div class="task-buttons">
+                                <button type="button" class="undo-btn" data-task="1" hidden>
+                                    <i class="bi bi-arrow-counterclockwise"></i> Undo
+                                </button>
+                                <button type="button" class="complete-btn" data-task="1">
+                                    Complete Challenge
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -267,9 +268,14 @@
 
                         <div class="task-action">
                             <span class="task-points">+50 Points</span>
-                            <button class="complete-btn" data-task="2">
-                                Complete Challenge
-                            </button>
+                            <div class="task-buttons">
+                                <button type="button" class="undo-btn" data-task="2" hidden>
+                                    <i class="bi bi-arrow-counterclockwise"></i> Undo
+                                </button>
+                                <button type="button" class="complete-btn" data-task="2">
+                                    Complete Challenge
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -288,9 +294,14 @@
 
                         <div class="task-action">
                             <span class="task-points">+50 Points</span>
-                            <button class="complete-btn" data-task="3">
-                                Complete Challenge
-                            </button>
+                            <div class="task-buttons">
+                                <button type="button" class="undo-btn" data-task="3" hidden>
+                                    <i class="bi bi-arrow-counterclockwise"></i> Undo
+                                </button>
+                                <button type="button" class="complete-btn" data-task="3">
+                                    Complete Challenge
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -309,9 +320,14 @@
 
                         <div class="task-action">
                             <span class="task-points">+50 Points</span>
-                            <button class="complete-btn" data-task="4">
-                                Complete Challenge
-                            </button>
+                            <div class="task-buttons">
+                                <button type="button" class="undo-btn" data-task="4" hidden>
+                                    <i class="bi bi-arrow-counterclockwise"></i> Undo
+                                </button>
+                                <button type="button" class="complete-btn" data-task="4">
+                                    Complete Challenge
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -330,9 +346,14 @@
 
                         <div class="task-action">
                             <span class="task-points">+50 Points</span>
-                            <button class="complete-btn" data-task="5">
-                                Complete Challenge
-                            </button>
+                            <div class="task-buttons">
+                                <button type="button" class="undo-btn" data-task="5" hidden>
+                                    <i class="bi bi-arrow-counterclockwise"></i> Undo
+                                </button>
+                                <button type="button" class="complete-btn" data-task="5">
+                                    Complete Challenge
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -433,29 +454,6 @@
 
     <!-- Notification -->
     <div class="challenge-toast" id="challenge-toast"></div>
-
-    <!-- Reset Confirmation Modal -->
-    <div class="reset-modal" id="reset-modal">
-        <div class="reset-modal-content">
-
-            <div class="reset-modal-icon">
-                <i class="fa-solid fa-rotate-left"></i>
-            </div>
-
-            <h3>Reset your progress?</h3>
-
-            <p>
-                This will remove your completed challenges, challenge points,
-                and challenge awards. Your quiz points will not be affected.
-            </p>
-
-            <div class="reset-modal-buttons">
-                <button type="button" id="cancel-reset">Cancel</button>
-                <button type="button" id="confirm-reset">Yes, reset</button>
-            </div>
-
-        </div>
-    </div>
 
     <!-- JavaScript Files -->
     <script src="js/side_bar.js"></script>
