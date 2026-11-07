@@ -275,6 +275,12 @@ button {
     font-weight: 800;
 }
 
+.task-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .complete-btn {
     border: none;
     border-radius: 8px;
@@ -294,6 +300,26 @@ button {
     background: #e8eee3;
     color: #55704a;
     cursor: default;
+}
+
+.undo-btn {
+    border: 1px solid #d9e2d1;
+    border-radius: 8px;
+    background: #fff;
+    color: #526044;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.undo-btn:hover {
+    border-color: #c3d2b8;
+    background: #f2f6ee;
+}
+
+.undo-btn[hidden] {
+    display: none;
 }
 
 /* awards */
@@ -659,108 +685,4 @@ button {
         bottom: 15px;
         text-align: center;
     }
-}
-/* reset button */
-
-.reset-button {
-    padding: 10px 15px;
-    border: 1px solid #e5b5b5;
-    border-radius: 8px;
-    background: #fff;
-    color: #b53b3b;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.reset-button:hover {
-    background: #fff0f0;
-    border-color: #c85a5a;
-}
-
-.reset-button i {
-    margin-right: 6px;
-}
-
-
-/* reset modal */
-
-.reset-modal {
-    position: fixed;
-    z-index: 9999;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(18, 29, 10, .55);
-}
-
-.reset-modal.show {
-    display: flex;
-}
-
-.reset-modal-content {
-    width: 100%;
-    max-width: 390px;
-    padding: 30px;
-    border-radius: 15px;
-    background: #fff;
-    text-align: center;
-}
-
-.reset-modal-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 17px;
-    border-radius: 50%;
-    background: #fff0f0;
-    color: #c44b4b;
-    font-size: 22px;
-}
-
-.reset-modal-content h3 {
-    color: #2a4700;
-    font-size: 21px;
-    font-weight: 900;
-}
-
-.reset-modal-content p {
-    margin: 12px 0 23px;
-    color: #78836d;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.reset-modal-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
-
-.reset-modal-buttons button {
-    padding: 10px 17px;
-    border: 0;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-#cancel-reset {
-    background: #edf1e8;
-    color: #526044;
-}
-
-#confirm-reset {
-    background: #c44b4b;
-    color: #fff;
-}
-
-#confirm-reset:hover {
-    background: #a93636;
 }
