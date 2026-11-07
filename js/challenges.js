@@ -172,12 +172,16 @@ function updateChallenges() {
         const statusElement = document.getElementById(
             "status-" + task.id
         );
+        const undoButton = document.querySelector(
+            '.undo-btn[data-task="' + task.id + '"]'
+        );
 
         const card = taskElement.closest(".challenge-item");
 
         if (completedTasks.includes(task.id)) {
             taskElement.textContent = "Completed";
             taskElement.disabled = true;
+            undoButton.hidden = false;
 
             statusElement.textContent = "Completed successfully";
 
@@ -186,6 +190,7 @@ function updateChallenges() {
         } else {
             taskElement.textContent = "Complete Challenge";
             taskElement.disabled = false;
+            undoButton.hidden = true;
 
             statusElement.textContent = "Not completed";
 
@@ -265,6 +270,27 @@ function completeChallenge(taskId) {
     updatePage();
 
     showToast("Challenge completed! +" + task.points + " points earned.");
+}
+
+
+// undo a completed challenge and remove its points
+function undoChallenge(taskId) {
+    const task = challengeTasks.find(function(item) {
+        return item.id === taskId;
+    });
+
+    if (!task || !completedTasks.includes(taskId)) {
+        return;
+    }
+
+    completedTasks = completedTasks.filter(function(completedTaskId) {
+        return completedTaskId !== taskId;
+    });
+
+    saveChallenges();
+    updatePage();
+
+    showToast("Challenge undone. " + task.points + " points deducted.");
 }
 
 
@@ -453,67 +479,16 @@ challengeButtons.forEach(function(button) {
     });
 });
 
+const undoButtons = document.querySelectorAll(".undo-btn");
+
+undoButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        const taskId = Number(button.getAttribute("data-task"));
+
+        undoChallenge(taskId);
+    });
+});
+
 
 // load saved progress
 updatePage();
-
-// reset progress elements
-
-const resetButton = document.getElementById("reset-progress");
-const resetModal = document.getElementById("reset-modal");
-const cancelReset = document.getElementById("cancel-reset");
-const confirmReset = document.getElementById("confirm-reset");
-
-
-// open confirmation modal
-
-resetButton.addEventListener("click", function() {
-    resetModal.classList.add("show");
-});
-
-
-// cancel reset
-
-cancelReset.addEventListener("click", function() {
-    resetModal.classList.remove("show");
-});
-
-
-// confirm reset
-
-confirmReset.addEventListener("click", function() {
-
-    // clear completed challenges
-
-    localStorage.removeItem(getChallengeStorageKey("floodCompletedChallenges"));
-    // Remove the legacy key too so older saved progress does not reappear.
-    localStorage.removeItem("floodCompletedChallenges");
-
-    // reset the saved challenge list
-
-    const completedChallenges = [];
-
-    // close modal
-
-    resetModal.classList.remove("show");
-
-    // update the page
-
-    updatePage();
-
-    // show confirmation message
-
-    showToast("Challenge progress has been reset!");
-
-});
-
-
-// close modal when clicking outside
-
-resetModal.addEventListener("click", function(event) {
-
-    if (event.target === resetModal) {
-        resetModal.classList.remove("show");
-    }
-
-});
