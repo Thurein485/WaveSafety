@@ -1,1112 +1,1367 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WaveSafety | Flood Risk</title>
-    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+  <title>WaveSafety | Flood Risk</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.png">
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/flood_risk.css">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/footer.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/flood_risk.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
 </head>
 
 <body>
 
-    <!-- Desktop Navbar -->
-    <nav class="navbar navbar-expand-xl flood-navbar">
-        <div class="container-fluid">
+  <!-- Desktop Navbar -->
+  <nav class="navbar navbar-expand-xl flood-navbar">
+    <div class="container-fluid">
 
-            <a class="navbar-brand flood-brand" href="index.html">
-                <img src="image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
-                <span class="brand-name">WaveSafety</span>
-            </a>
+      <a class="navbar-brand flood-brand" href="index.html">
+        <img src="image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
+        <span class="brand-name">WaveSafety</span>
+      </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarContent">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav mx-auto align-items-xl-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="flood_risk.html">Flood Risks</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="solutions.html">Solutions</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="preparedness_guide.html">Preparedness</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about-us.html">About Us</a>
-                    </li>
-                </ul>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto align-items-xl-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="flood_risk.html">Flood Risks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="solutions.html">Solutions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="preparedness_guide.html">Preparedness</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about-us.html">About Us</a>
+          </li>
+        </ul>
 
-                <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
-                    <button class="btn btn-login authentication_button" type="button"
-                        data-bs-toggle="modal" data-bs-target="#loginModal">
-                        Log In
-                    </button>
+        <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
+          <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#loginModal">
+            Log In
+          </button>
 
-                    <button class="btn btn-signup authentication_button" type="button"
-                        data-bs-toggle="modal" data-bs-target="#signupModal">
-                        Sign Up
-                    </button>
-                </div>
-<<<<<<< HEAD
-=======
-
-                <!-- Shown when the user is logged in -->
-                <div class="dropdown account_menu" id="loggedInControls">
-
-                    <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="account-avatar" id="navbarAvatar">U</span>
-
-                        <span class="account-trigger-text">
-                            <span class="account-username" id="navbarUsername">User</span>
-                        </span>
-                    </button>
-
-                    <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="accountDropdown">
-
-                        <li class="account-dropdown-heading text-center">
-
-                            <span>
-                                <strong id="dropdownUsername">User</strong>
-                                <small id="dropdownEmail">user@example.com</small>
-                            </span>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
-                        <li>
-                            <button class="dropdown-item" type="button" id="myProfileButton">
-                                <i class="bi bi-person me-2"></i> My Profile
-                            </button>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item" href="lastest_update.html">
-                                <i class="bi bi-ui-checks me-2"></i> Safety Portal
-                            </a>
-                        </li>
-
-                        <li>
-                            <button class="dropdown-item" type="button" id="switch_account_button"
-                                data-bs-toggle="modal" data-bs-target="#switch_account_modal">
-                                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
-                            </button>
-                        </li>
-
-                        <li>
-                            <button class="dropdown-item account-logout" type="button" id="logoutButton">
-                                <i class="bi bi-box-arrow-right me-2"></i> Log Out
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-
-
->>>>>>> 9792faa19380011fc5ff141b4ab159e36d9848c0
-            </div>
+          <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#signupModal">
+            Sign Up
+          </button>
         </div>
-    </nav>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Mobile Navbar -->
-    <nav class="mobile-bottom-nav d-lg-none">
-        <a href="flood_risk.html" class="mobile-nav-item active">
-            <span class="active-label">Flood Risks</span>
-            <i class="bi bi-exclamation-triangle"></i>
-        </a>
+  <!-- Mobile Navbar -->
+  <nav class="mobile-bottom-nav d-lg-none">
+    <a href="flood_risk.html" class="mobile-nav-item active">
+      <span class="active-label">Flood Risks</span>
+      <i class="bi bi-exclamation-triangle"></i>
+    </a>
 
-        <a href="solutions.html" class="mobile-nav-item">
-            <span class="active-label">Solutions</span>
-            <i class="bi bi-lightbulb"></i>
-        </a>
+    <a href="solutions.html" class="mobile-nav-item">
+      <span class="active-label">Solutions</span>
+      <i class="bi bi-lightbulb"></i>
+    </a>
 
-        <a href="index.html" class="mobile-nav-item">
-            <span class="active-label">Home</span>
-            <span class="mobile-icon-circle">
-                <i class="bi bi-house-door-fill"></i>
-            </span>
-        </a>
+    <a href="index.html" class="mobile-nav-item">
+      <span class="active-label">Home</span>
+      <span class="mobile-icon-circle">
+        <i class="bi bi-house-door-fill"></i>
+      </span>
+    </a>
 
-        <a href="preparedness_guide.html" class="mobile-nav-item">
-            <span class="active-label">Preparedness</span>
-            <i class="bi bi-shield-check"></i>
-        </a>
+    <a href="preparedness_guide.html" class="mobile-nav-item">
+      <span class="active-label">Preparedness</span>
+      <i class="bi bi-shield-check"></i>
+    </a>
 
-        <button class="mobile-nav-item" type="button"
-            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
-            <span class="active-label">More</span>
-            <i class="bi bi-three-dots-vertical"></i>
-        </button>
-    </nav>
+    <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="active-label">More</span>
+      <i class="bi bi-three-dots-vertical"></i>
+    </button>
+  </nav>
 
-    <!-- Mobile Sidebar -->
-    <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar">
-        <div class="offcanvas-header">
-            <a href="index.html" class="sidebar-brand">
-                <img src="image/favicon.png" alt="WaveSafety Logo">
-                <span>WaveSafety</span>
-            </a>
+  <!-- Mobile Sidebar -->
+  <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+      <a href="index.html" class="sidebar-brand">
+        <img src="image/favicon.png" alt="WaveSafety Logo">
+        <span>WaveSafety</span>
+      </a>
 
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-        </div>
-
-        <div class="offcanvas-body">
-            <p class="sidebar-label">NAVIGATION</p>
-
-            <a href="index.html" class="sidebar-link">
-                <i class="bi bi-house-door"></i> Home
-            </a>
-
-            <a href="flood_risk.html" class="sidebar-link active">
-                <i class="bi bi-exclamation-triangle"></i> Flood Risks
-            </a>
-
-            <a href="solutions.html" class="sidebar-link">
-                <i class="bi bi-lightbulb"></i> Solutions
-            </a>
-
-            <a href="preparedness_guide.html" class="sidebar-link">
-                <i class="bi bi-shield-check"></i> Preparedness
-            </a>
-
-            <a href="about-us.html" class="sidebar-link">
-                <i class="bi bi-info-circle"></i> About Us
-            </a>
-
-            <div class="sidebar-tip">
-                <i class="bi bi-shield-check"></i>
-                <h5>Stay flood-ready</h5>
-                <p>Learn how to prepare before a flood happens.</p>
-                <a href="preparedness_guide.html">View safety guide →</a>
-            </div>
-        </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
     </div>
 
-    <!-- Flood Risk Hero -->
-    <section class="risk-hero">
-        <div class="container">
-            <div class="row align-items-center g-5">
+    <div class="offcanvas-body">
+      <p class="sidebar-label">NAVIGATION</p>
 
-                <div class="col-lg-7" data-aos="fade-right">
-                    <span class="hero-label">
-                        <i class="bi bi-water"></i>
-                        UNDERSTANDING FLOOD RISKS
-                    </span>
+      <a href="index.html" class="sidebar-link">
+        <i class="bi bi-house-door"></i> Home
+      </a>
 
-                    <h1>
-                        Understand the Risks.
-                        <span>Protect What Matters.</span>
-                    </h1>
+      <a href="flood_risk.html" class="sidebar-link active">
+        <i class="bi bi-exclamation-triangle"></i> Flood Risks
+      </a>
 
-                    <p class="hero-description">
-                        Floods are among the most damaging natural hazards. They can
-                        destroy homes, disrupt communities, damage infrastructure and
-                        threaten human lives. Understanding why floods happen, who is
-                        most at risk and how they affect communities is an important
-                        first step towards staying safe.
-                    </p>
+      <a href="solutions.html" class="sidebar-link">
+        <i class="bi bi-lightbulb"></i> Solutions
+      </a>
 
-                    <div class="hero-buttons">
-                        <a href="#flood-causes" class="risk-btn">
-                            Explore Flood Risks
-                            <i class="bi bi-arrow-down"></i>
-                        </a>
+      <a href="preparedness_guide.html" class="sidebar-link">
+        <i class="bi bi-shield-check"></i> Preparedness
+      </a>
 
-                        <a href="preparedness_guide.html" class="hero-text-link">
-                            Learn Safety Measures
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
+      <a href="about-us.html" class="sidebar-link">
+        <i class="bi bi-info-circle"></i> About Us
+      </a>
 
-                    <div class="hero-highlights">
-                        <div>
-                            <i class="bi bi-house-exclamation"></i>
-                            <span>Property Damage</span>
-                        </div>
+      <div class="sidebar-tip">
+        <i class="bi bi-shield-check"></i>
+        <h5>Stay flood-ready</h5>
+        <p>Learn how to prepare before a flood happens.</p>
+        <a href="preparedness_guide.html">View safety guide →</a>
+      </div>
+    </div>
+  </div>
 
-                        <div>
-                            <i class="bi bi-heart-pulse"></i>
-                            <span>Health and Safety</span>
-                        </div>
+  <!-- Sign up modal -->
+  <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
 
-                        <div>
-                            <i class="bi bi-people"></i>
-                            <span>Community Impact</span>
-                        </div>
-                    </div>
-                </div>
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
 
-                <div class="col-lg-5" data-aos="fade-left">
-                    <div class="hero-visual">
-                        <div class="hero-visual-top">
-                            <span class="visual-dot"></span>
-                            FLOOD RISK OVERVIEW
-                        </div>
-
-                        <div class="hero-water-icon">
-                            <i class="bi bi-water"></i>
-                        </div>
-
-                        <h3>Why should we understand flood risks?</h3>
-
-                        <p>
-                            Knowing the causes, warning signs and possible impacts
-                            of floods helps people make informed decisions and
-                            prepare before an emergency occurs.
-                        </p>
-
-                        <div class="visual-bottom">
-                            <div>
-                                <i class="bi bi-cloud-rain"></i>
-                                <span>Causes</span>
-                            </div>
-
-                            <div>
-                                <i class="bi bi-exclamation-triangle"></i>
-                                <span>Impacts</span>
-                            </div>
-
-                            <div>
-                                <i class="bi bi-shield-check"></i>
-                                <span>Protection</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-plus"></i>
             </div>
+
+            <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
+            <p>Create an account to stay informed and prepared.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
+            aria-label="Close"></button>
         </div>
-    </section>
 
-    <!-- Flood Causes -->
-    <section class="risk-section" id="flood-causes">
-        <div class="container">
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <form id="signupForm">
 
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">01 · UNDERSTANDING THE CAUSES</span>
-                <h2>What Causes <span>Flooding?</span></h2>
-
-                <p>
-                    Flooding happens when water covers land that is normally dry.
-                    It can occur naturally through heavy rainfall and overflowing
-                    rivers, or become worse because of human activities and
-                    environmental changes.
-                </p>
+            <div class="mb-3">
+              <label for="signupName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="signupName" name="name" placeholder="Enter your full name"
+                required>
             </div>
 
-            <div class="row g-4">
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="cause-card">
-                        <div class="cause-icon">
-                            <i class="bi bi-cloud-rain-heavy"></i>
-                        </div>
-
-                        <h3>Heavy Rainfall</h3>
-
-                        <p>
-                            Continuous or intense rainfall can produce more water
-                            than the soil, rivers and drainage systems can absorb
-                            or carry away. Water may collect in low-lying areas,
-                            streets and residential neighbourhoods.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="cause-card">
-                        <div class="cause-icon">
-                            <i class="bi bi-water"></i>
-                        </div>
-
-                        <h3>River Overflow</h3>
-
-                        <p>
-                            Rivers can rise when heavy rainfall occurs across
-                            their catchment areas. When water levels exceed
-                            riverbanks, nearby settlements, farmland and roads
-                            may become flooded.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="cause-card">
-                        <div class="cause-icon">
-                            <i class="bi bi-cloud-lightning-rain"></i>
-                        </div>
-
-                        <h3>Storms and Cyclones</h3>
-
-                        <p>
-                            Strong storms can bring intense rainfall and powerful
-                            winds. Coastal areas may also experience storm surges,
-                            which push seawater onto normally dry land.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="cause-card">
-                        <div class="cause-icon">
-                            <i class="bi bi-tree"></i>
-                        </div>
-
-                        <h3>Deforestation</h3>
-
-                        <p>
-                            Trees help absorb rainfall and slow the movement of
-                            water across the land. Removing large areas of
-                            vegetation can increase surface runoff, soil erosion
-                            and the risk of flooding.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="cause-card">
-                        <div class="cause-icon">
-                            <i class="bi bi-buildings"></i>
-                        </div>
-
-                        <h3>Urban Development</h3>
-
-                        <p>
-                            Roads, buildings and concrete surfaces prevent
-                            rainwater from soaking naturally into the ground.
-                            Poorly planned development can increase runoff
-                            and overwhelm drainage systems.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="cause-card">
-                        <div class="cause-icon">
-                            <i class="bi bi-trash"></i>
-                        </div>
-
-                        <h3>Blocked Drainage</h3>
-
-                        <p>
-                            Rubbish, sediment and poor drainage maintenance can
-                            block waterways and drains. When water cannot flow
-                            away properly, it may collect in streets and
-                            residential areas.
-                        </p>
-                    </article>
-                </div>
-
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="signupEmail" name="email" placeholder="name@example.com"
+                required>
             </div>
+
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="signupPassword" name="password"
+                placeholder="Create a password" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                placeholder="Enter your password again" required>
+            </div>
+
+            <div id="signupMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit" id="create_button">
+              Create Account <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the login modal -->
+            <p class="auth-switch">
+              Already have an account?
+              <button type="button" class="text-button" data-bs-target="#loginModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Log in
+              </button>
+            </p>
+
+          </form>
         </div>
-    </section>
 
-    <!-- Types of Floods -->
-    <section class="types-section">
-        <div class="container">
+      </div>
+    </div>
+  </div>
 
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">02 · DIFFERENT FLOOD EVENTS</span>
-                <h2>Types of <span>Floods</span></h2>
 
-                <p>
-                    Floods can develop in different ways depending on the amount
-                    of rainfall, the surrounding environment and the location
-                    of a community.
-                </p>
+  <!-- Log in modal-->
+  <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
             </div>
 
-            <div class="row g-4">
+            <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
+            <p>Log in to continue with WaveSafety.</p>
+          </div>
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="type-card">
-                        <div class="type-icon">
-                            <i class="bi bi-cloud-rain-heavy"></i>
-                        </div>
-
-                        <h3>Flash Floods</h3>
-
-                        <p>
-                            Flash floods develop rapidly, often after intense
-                            rainfall. Water levels can rise within minutes or
-                            hours, leaving people with very little time to
-                            respond or evacuate.
-                        </p>
-
-                        <span class="type-tag">Rapid onset</span>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="type-card">
-                        <div class="type-icon">
-                            <i class="bi bi-water"></i>
-                        </div>
-
-                        <h3>River Floods</h3>
-
-                        <p>
-                            River floods occur when rivers overflow their
-                            natural banks after prolonged rainfall or increased
-                            water flow from upstream areas. They can affect
-                            settlements and farmland near rivers.
-                        </p>
-
-                        <span class="type-tag">River overflow</span>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="type-card">
-                        <div class="type-icon">
-                            <i class="bi bi-buildings"></i>
-                        </div>
-
-                        <h3>Urban Floods</h3>
-
-                        <p>
-                            Urban floods happen when rainwater collects in
-                            towns and cities because drainage systems cannot
-                            remove water quickly enough. Roads, buildings
-                            and public spaces may become submerged.
-                        </p>
-
-                        <span class="type-tag">Urban areas</span>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="type-card">
-                        <div class="type-icon">
-                            <i class="bi bi-tsunami"></i>
-                        </div>
-
-                        <h3>Coastal Floods</h3>
-
-                        <p>
-                            Coastal flooding occurs when seawater moves inland
-                            due to storm surges, high tides or other coastal
-                            conditions. Low-lying coastal communities are
-                            particularly exposed.
-                        </p>
-
-                        <span class="type-tag">Coastal areas</span>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="type-card">
-                        <div class="type-icon">
-                            <i class="bi bi-cloud-rain"></i>
-                        </div>
-
-                        <h3>River Basin Floods</h3>
-
-                        <p>
-                            Flooding across a river basin can occur when
-                            rainfall affects a large area over an extended
-                            period. Water from smaller streams and tributaries
-                            can contribute to rising river levels.
-                        </p>
-
-                        <span class="type-tag">Large areas</span>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="type-card">
-                        <div class="type-icon">
-                            <i class="bi bi-house-exclamation"></i>
-                        </div>
-
-                        <h3>Dam or Levee Failure</h3>
-
-                        <p>
-                            Flooding can happen when a dam or flood protection
-                            structure fails or is overtopped. A sudden release
-                            of stored water can create dangerous conditions
-                            downstream.
-                        </p>
-
-                        <span class="type-tag">Structural failure</span>
-                    </article>
-                </div>
-
-            </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
+            aria-label="Close"></button>
         </div>
-    </section>
 
-    <!-- Early Flood Warning Signs -->
-    <section class="warning-signs-section">
-        <div class="container">
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">03 · RECOGNISING THE DANGER</span>
-                <h2>Early Warning <span>Signs of Flooding</span></h2>
-                <p>
-                    Recognising changes in weather and water levels can give
-                    people valuable time to prepare or move to a safer place.
-                    However, flash floods may develop with very little warning.
-                </p>
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="loginForm">
+
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" name="email" placeholder="name@example.com"
+                required>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="warning-card">
-                        <div class="warning-icon"><i class="bi bi-cloud-rain-heavy"></i></div>
-                        <h3>Continuous Heavy Rain</h3>
-                        <p>Rain that continues for several hours or days can saturate the soil and increase the amount of water flowing into rivers, streams and drainage channels.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="warning-card">
-                        <div class="warning-icon"><i class="bi bi-water"></i></div>
-                        <h3>Rapidly Rising Water</h3>
-                        <p>Rivers, streams and canals rising unusually quickly may overflow their banks. Fast-moving water should always be treated as dangerous.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="warning-card">
-                        <div class="warning-icon"><i class="bi bi-broadcast"></i></div>
-                        <h3>Official Flood Alerts</h3>
-                        <p>Weather warnings, flood advisories and evacuation notices from trusted authorities provide important information about possible hazards in your area.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="warning-card">
-                        <div class="warning-icon"><i class="bi bi-cloud-lightning-rain"></i></div>
-                        <h3>Storms and Strong Winds</h3>
-                        <p>Severe storms and coastal weather systems can bring intense rainfall or push seawater inland, increasing the risk of flooding in exposed areas.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="warning-card">
-                        <div class="warning-icon"><i class="bi bi-moisture"></i></div>
-                        <h3>Water Collecting on Roads</h3>
-                        <p>Water accumulating in streets, yards or low-lying places may indicate that drainage systems are overwhelmed or nearby water levels are rising.</p>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="warning-card">
-                        <div class="warning-icon"><i class="bi bi-cloud-hail"></i></div>
-                        <h3>Unusual Weather Conditions</h3>
-                        <p>Sudden severe weather, strong winds and prolonged storms can indicate conditions that may lead to flooding. Stay alert to official forecasts.</p>
-                    </article>
-                </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" name="password"
+                placeholder="Enter your password" required>
             </div>
 
-            <div class="warning-note" data-aos="fade-up">
-                <i class="bi bi-exclamation-circle-fill"></i>
-                <div>
-                    <h4>Do not wait for visible flooding.</h4>
-                    <p>Follow official warnings and evacuation instructions immediately. Never enter floodwater to check its depth or speed.</p>
-                </div>
-            </div>
+            <div id="loginMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the sign-up modal -->
+            <p class="auth-switch">
+              Don't have an account?
+              <button type="button" class="text-button" data-bs-target="#signupModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Sign up
+              </button>
+            </p>
+
+          </form>
         </div>
-    </section>
 
-    <!-- Flood Risk Factors -->
-    <section class="risk-factors-section">
-        <div class="container">
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">04 · FACTORS THAT INCREASE FLOOD RISK</span>
-                <h2>What Makes Flooding <span>More Likely?</span></h2>
-                <p>
-                    Flooding is influenced by both natural conditions and
-                    human activities. Some factors increase the amount of
-                    water entering an area, while others make it harder
-                    for water to drain away.
-                </p>
-            </div>
+      </div>
+    </div>
+  </div>
 
-            <div class="row g-4">
-                <div class="col-md-6" data-aos="fade-up">
-                    <article class="factor-item">
-                        <div class="factor-number">01</div>
-                        <div>
-                            <h3>Deforestation and Vegetation Loss</h3>
-                            <p>Removing trees and natural vegetation reduces rainfall interception and can increase surface runoff and soil erosion. This may allow more water to reach rivers and drainage channels quickly.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-                    <article class="factor-item">
-                        <div class="factor-number">02</div>
-                        <div>
-                            <h3>Poor Drainage and Waste Disposal</h3>
-                            <p>Plastic, rubbish, sediment and poorly maintained drainage channels can obstruct water flow. When drains cannot carry rainwater away efficiently, streets and nearby properties may flood.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6" data-aos="fade-up">
-                    <article class="factor-item">
-                        <div class="factor-number">03</div>
-                        <div>
-                            <h3>Urbanisation and Construction</h3>
-                            <p>Roads, roofs and concrete surfaces prevent much of the rainwater from soaking into the ground. Rapid development without adequate drainage can increase runoff and place pressure on city systems.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-                    <article class="factor-item">
-                        <div class="factor-number">04</div>
-                        <div>
-                            <h3>Climate Change and Sea-Level Rise</h3>
-                            <p>A warmer atmosphere can intensify some heavy rainfall events, while rising sea levels can increase coastal flood exposure and make storm surges more damaging in vulnerable locations.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6" data-aos="fade-up">
-                    <article class="factor-item">
-                        <div class="factor-number">05</div>
-                        <div>
-                            <h3>Low-Lying Land and Settlement Locations</h3>
-                            <p>Homes and essential facilities built near rivers, coastlines or floodplains may be more exposed because water naturally collects or spreads across these lower areas.</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-                    <article class="factor-item">
-                        <div class="factor-number">06</div>
-                        <div>
-                            <h3>Loss of Natural River Channels</h3>
-                            <p>Building too close to waterways, narrowing channels or changing natural water routes can restrict the space available for rivers to carry high flows during periods of heavy rainfall.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
+  <!-- Sign in require MODAL -->
+  <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
 
-            <div class="factor-conclusion" data-aos="fade-up">
-                <i class="bi bi-lightbulb-fill"></i>
-                <div>
-                    <h4>Flood risk can be reduced.</h4>
-                    <p>Maintaining drainage systems, protecting wetlands, restoring vegetation and planning safer development can help communities manage floodwater more effectively.</p>
-                </div>
-            </div>
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
+            aria-label="Close"></button>
         </div>
-    </section>
 
-    <!-- Flood Risk in Delta Regions -->
-    <section class="delta-risk-section">
-        <div class="container">
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">05 · FLOOD RISK IN DELTA REGIONS</span>
-                <h2>Why Are Delta Areas <span>More Exposed?</span></h2>
-                <p>
-                    River deltas are low-lying areas where rivers divide into
-                    smaller channels before reaching the sea. Their geography
-                    and location can make nearby communities more exposed to
-                    different sources of flooding.
-                </p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="delta-card">
-                        <div class="delta-icon"><i class="bi bi-water"></i></div>
-                        <h3>Low-Lying, Flat Land</h3>
-                        <p>
-                            Much of a delta is made up of flat, low-elevation
-                            land. During periods of high water, floodwater can
-                            spread across wide areas and may drain away slowly,
-                            especially where the ground is very flat.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="delta-card">
-                        <div class="delta-icon"><i class="bi bi-bezier2"></i></div>
-                        <h3>Many Rivers and Channels</h3>
-                        <p>
-                            Deltas contain rivers, distributaries, creeks and
-                            other waterways. High water levels in one channel
-                            can affect nearby settlements, farmland and
-                            transport routes connected to the wider river
-                            system.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="delta-card">
-                        <div class="delta-icon"><i class="bi bi-cloud-rain-heavy"></i></div>
-                        <h3>Rainfall and Coastal Conditions</h3>
-                        <p>
-                            Heavy monsoon rainfall can increase river levels
-                            and surface runoff. In coastal parts of a delta,
-                            high tides and storm surges can also make it harder
-                            for water to flow out to sea.
-                        </p>
-                    </article>
-                </div>
-            </div>
-
-            <div class="delta-note" data-aos="fade-up">
-                <i class="bi bi-geo-alt-fill"></i>
-                <div>
-                    <h4>Example: The Ayeyarwady Delta</h4>
-                    <p>
-                        The Ayeyarwady Delta is a useful example of a region
-                        where river channels, low-lying land, seasonal rainfall
-                        and coastal conditions all matter when understanding
-                        flood exposure. The level of risk can differ between
-                        villages and townships, so local flood information is
-                        important.
-                    </p>
-                </div>
-            </div>
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <h2>Sign in require to access this page</h2>
         </div>
-    </section>
 
-    <!-- Flood Impacts -->
-    <section class="impact-section">
-        <div class="container">
+        <div class="modal-footer">
+          <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
+            id="logged_out_controls">
 
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">06 · CONSEQUENCES OF FLOODING</span>
-                <h2>How Do Floods <span>Affect Us?</span></h2>
+            <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#loginModal">
+              Log In
+            </button>
 
-                <p>
-                    Floods can cause immediate destruction and long-term
-                    difficulties. Their effects may continue long after
-                    floodwater has receded.
-                </p>
-            </div>
-
-            <div class="row g-4">
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="impact-card">
-                        <i class="bi bi-house-damage"></i>
-                        <h3>Damage to Homes</h3>
-                        <p>
-                            Floodwater can damage walls, floors, furniture,
-                            electrical systems and personal belongings.
-                            Severe flooding may weaken buildings and make
-                            homes unsafe to occupy.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="impact-card">
-                        <i class="bi bi-heart-pulse"></i>
-                        <h3>Health Risks</h3>
-                        <p>
-                            Contaminated water can spread diseases and cause
-                            infections. Standing water may also create
-                            conditions for mosquitoes, while injuries and
-                            limited access to healthcare can increase risks.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="impact-card">
-                        <i class="bi bi-currency-exchange"></i>
-                        <h3>Economic Losses</h3>
-                        <p>
-                            Families and businesses may lose income when
-                            workplaces, crops, shops and equipment are
-                            damaged. Repair costs and temporary relocation
-                            can create additional financial pressure.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="impact-card">
-                        <i class="bi bi-signpost-2"></i>
-                        <h3>Infrastructure Damage</h3>
-                        <p>
-                            Floods can damage roads, bridges, drainage
-                            systems, electricity networks and water supplies.
-                            These disruptions may make transportation
-                            and emergency response more difficult.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="impact-card">
-                        <i class="bi bi-book"></i>
-                        <h3>Education Disruption</h3>
-                        <p>
-                            Schools may close because of damaged buildings,
-                            flooded roads or the need to use facilities
-                            as temporary shelters. Students may miss
-                            lessons and examinations.
-                        </p>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="impact-card">
-                        <i class="bi bi-tree"></i>
-                        <h3>Environmental Damage</h3>
-                        <p>
-                            Floods can cause soil erosion, damage habitats,
-                            spread waste and contaminate water sources.
-                            The effects may harm wildlife, farmland
-                            and local ecosystems.
-                        </p>
-                    </article>
-                </div>
-
-            </div>
+            <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#signupModal">
+              Sign Up
+            </button>
+          </div>
         </div>
-    </section>
 
-    <!-- Vulnerable People -->
-    <section class="vulnerable-section">
-        <div class="container">
+      </div>
+    </div>
+  </div>
 
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">07 · PEOPLE AT GREATER RISK</span>
-                <h2>Who Is Most <span>Vulnerable?</span></h2>
+  <!--Switch Account MODAL-->
+  <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
 
-                <p>
-                    Floods can affect everyone, but some people face greater
-                    difficulties because of their living conditions, health,
-                    age, mobility or access to resources.
-                </p>
-            </div>
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
 
-            <div class="row g-4">
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="vulnerable-card">
-                        <i class="bi bi-people"></i>
-                        <h3>Low-Income Families</h3>
-                        <p>
-                            Families with limited financial resources may live
-                            in flood-prone areas or houses that are difficult
-                            to protect. They may also struggle to afford
-                            repairs, temporary accommodation and replacement
-                            belongings after a flood.
-                        </p>
-                    </article>
-                </div>
+        <div class="modal-header auth-modal-header">
+          <h3>Switch Account</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
+            aria-label="Close"></button>
+        </div>
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="vulnerable-card">
-                        <i class="bi bi-person-wheelchair"></i>
-                        <h3>People with Disabilities</h3>
-                        <p>
-                            People with mobility, sensory or other disabilities
-                            may face barriers when receiving warnings,
-                            accessing transport or reaching evacuation
-                            locations without suitable assistance.
-                        </p>
-                    </article>
-                </div>
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="vulnerable-card">
-                        <i class="bi bi-person-hearts"></i>
-                        <h3>Older Adults</h3>
-                        <p>
-                            Older adults may have health or mobility challenges
-                            that make it harder to move quickly, carry
-                            emergency supplies or reach safe locations
-                            during sudden flooding.
-                        </p>
-                    </article>
-                </div>
+        <div class="modal-body">
+          <ul id="acc_list_container" class="list-group list-unstyled">
+          </ul>
+        </div>
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="vulnerable-card">
-                        <i class="bi bi-emoji-smile"></i>
-                        <h3>Children</h3>
-                        <p>
-                            Children may not recognise flood dangers or know
-                            how to respond to warnings. They depend on adults
-                            for supervision, safe evacuation and access
-                            to essential supplies.
-                        </p>
-                    </article>
-                </div>
+        <div class="modal-footer">
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <article class="vulnerable-card">
-                        <i class="bi bi-heart-pulse"></i>
-                        <h3>People with Health Conditions</h3>
-                        <p>
-                            People who need regular medication, medical
-                            equipment or ongoing treatment may experience
-                            additional risks when healthcare facilities
-                            and transportation are disrupted.
-                        </p>
-                    </article>
-                </div>
 
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <article class="vulnerable-card">
-                        <i class="bi bi-house"></i>
-                        <h3>People in Flood-Prone Areas</h3>
-                        <p>
-                            Communities near rivers, coastlines and low-lying
-                            land may face repeated flooding. Families may have
-                            fewer options for evacuation, temporary shelter,
-                            repairs and replacing damaged belongings.
-                        </p>
-                    </article>
-                </div>
-
-            </div>
-
-            <div class="community-note" data-aos="fade-up">
-                <i class="bi bi-lightbulb-fill"></i>
-                <div>
-                    <h4>Community support makes a difference</h4>
-                    <p>
-                        Share warnings in accessible formats, identify
-                        neighbours who may need assistance and include
-                        everyone in evacuation planning. Community
-                        preparation should consider children, older adults,
-                        people with disabilities and anyone who may need
-                        extra support.
-                    </p>
-                </div>
-            </div>
+          <button class="btn add_acc_button" type="button" data-bs-toggle="modal" data-bs-target="#swLoginModal">
+            Log In
+          </button>
 
         </div>
-    </section>
 
-    <!-- Community Risks -->
-    <section class="community-section">
-        <div class="container">
+      </div>
+    </div>
+  </div>
 
-            <div class="section-heading text-center" data-aos="fade-up">
-                <span class="section-label">08 · WIDER COMMUNITY IMPACT</span>
-                <h2>When Communities <span>Are Affected</span></h2>
+  <!-- Switch Acc LOG-IN MODAL -->
+  <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle" aria-hidden="true">
 
-                <p>
-                    Flood damage extends beyond individual households.
-                    When roads, schools, hospitals and communication
-                    networks are disrupted, entire communities can
-                    struggle to access essential services. Recovery
-                    may take weeks or months, especially for households
-                    with limited resources.
-                </p>
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
             </div>
 
-            <div class="community-layout">
+            <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
+            <p>Log in to add another account.</p>
+          </div>
 
-                <div class="community-feature" data-aos="fade-right">
-                    <span class="feature-label">BEYOND INDIVIDUAL HOMES</span>
-                    <i class="bi bi-buildings"></i>
-
-                    <h3>One flood can affect an entire community.</h3>
-
-                    <p>
-                        When important services and infrastructure are
-                        disrupted, families, schools, hospitals and
-                        businesses can all experience difficulties.
-                        These disruptions can affect daily routines,
-                        income, education and access to emergency assistance.
-                    </p>
-                </div>
-
-                <div class="community-details" data-aos="fade-left">
-
-                    <div class="community-detail">
-                        <i class="bi bi-hospital"></i>
-                        <div>
-                            <h3>Healthcare and Education</h3>
-                            <p>
-                                Hospitals, clinics and schools may close
-                                or become difficult to access. Students
-                                may miss lessons, while patients may
-                                struggle to receive regular treatment
-                                or urgent medical care.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="community-detail">
-                        <i class="bi bi-lightning"></i>
-                        <div>
-                            <h3>Electricity and Communication</h3>
-                            <p>
-                                Power outages and damaged communication
-                                networks can interrupt daily life and
-                                emergency coordination. People may also
-                                have difficulty charging phones,
-                                receiving alerts or contacting relatives.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="community-detail">
-                        <i class="bi bi-truck"></i>
-                        <div>
-                            <h3>Transportation and Emergency Access</h3>
-                            <p>
-                                Flooded roads and damaged bridges may
-                                prevent rescue teams, supplies and
-                                emergency services from reaching affected
-                                areas. Travel routes may remain unsafe
-                                even after rainfall has stopped.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="community-detail">
-                        <i class="bi bi-shop"></i>
-                        <div>
-                            <h3>Local Businesses and Employment</h3>
-                            <p>
-                                Damaged workplaces, markets and shops
-                                can interrupt income and local economic
-                                activity. Small businesses may struggle
-                                to reopen because of repair costs,
-                                lost stock and reduced customers.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
+            aria-label="Close"></button>
         </div>
-    </section>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="swLoginForm">
+
+            <div class="mb-3">
+              <label for="swLoginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="swLoginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="swLoginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="swLoginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="swLoginMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--REPLACE ACCOUNT MODAL -->
+  <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="replaceAccountTitle">
+            Replace an Account
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <p>
+            Your switch account list is full.
+            Choose an account to replace with the new one.
+          </p>
+
+          <form id="replaceAccountForm">
+
+            <div class="mb-3">
+              <label for="replaceAccountSelect" class="form-label">
+                Select an account
+              </label>
+
+              <select id="replaceAccountSelect" class="form-select" required>
+                <option value="">Choose an account</option>
+              </select>
+            </div>
+
+            <div id="replaceAccountMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Replace Account
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
 
 
+  <!-- Flood Risk Hero -->
+  <section class="risk-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <div class="col-lg-7" data-aos="fade-right">
+          <span class="hero-label">
+            <i class="bi bi-water"></i>
+            UNDERSTANDING FLOOD RISKS
+          </span>
 
-    <!-- AOS Animation -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 80
-        });
-    </script>
+          <h1>
+            Understand the Risks.
+            <span>Protect What Matters.</span>
+          </h1>
+
+          <p class="hero-description">
+            Floods are among the most damaging natural hazards. They can
+            destroy homes, disrupt communities, damage infrastructure and
+            threaten human lives. Understanding why floods happen, who is
+            most at risk and how they affect communities is an important
+            first step towards staying safe.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#flood-causes" class="risk-btn">
+              Explore Flood Risks
+              <i class="bi bi-arrow-down"></i>
+            </a>
+
+            <a href="preparedness_guide.html" class="hero-text-link">
+              Learn Safety Measures
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div>
+              <i class="bi bi-house-exclamation"></i>
+              <span>Property Damage</span>
+            </div>
+
+            <div>
+              <i class="bi bi-heart-pulse"></i>
+              <span>Health and Safety</span>
+            </div>
+
+            <div>
+              <i class="bi bi-people"></i>
+              <span>Community Impact</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5" data-aos="fade-left">
+          <div class="hero-visual">
+            <div class="hero-visual-top">
+              <span class="visual-dot"></span>
+              FLOOD RISK OVERVIEW
+            </div>
+
+            <div class="hero-water-icon">
+              <i class="bi bi-water"></i>
+            </div>
+
+            <h3>Why should we understand flood risks?</h3>
+
+            <p>
+              Knowing the causes, warning signs and possible impacts
+              of floods helps people make informed decisions and
+              prepare before an emergency occurs.
+            </p>
+
+            <div class="visual-bottom">
+              <div>
+                <i class="bi bi-cloud-rain"></i>
+                <span>Causes</span>
+              </div>
+
+              <div>
+                <i class="bi bi-exclamation-triangle"></i>
+                <span>Impacts</span>
+              </div>
+
+              <div>
+                <i class="bi bi-shield-check"></i>
+                <span>Protection</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Flood Causes -->
+  <section class="risk-section" id="flood-causes">
+    <div class="container">
+
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">01 · UNDERSTANDING THE CAUSES</span>
+        <h2>What Causes <span>Flooding?</span></h2>
+
+        <p>
+          Flooding happens when water covers land that is normally dry.
+          It can occur naturally through heavy rainfall and overflowing
+          rivers, or become worse because of human activities and
+          environmental changes.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="cause-card">
+            <div class="cause-icon">
+              <i class="bi bi-cloud-rain-heavy"></i>
+            </div>
+
+            <h3>Heavy Rainfall</h3>
+
+            <p>
+              Continuous or intense rainfall can produce more water
+              than the soil, rivers and drainage systems can absorb
+              or carry away. Water may collect in low-lying areas,
+              streets and residential neighbourhoods.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="cause-card">
+            <div class="cause-icon">
+              <i class="bi bi-water"></i>
+            </div>
+
+            <h3>River Overflow</h3>
+
+            <p>
+              Rivers can rise when heavy rainfall occurs across
+              their catchment areas. When water levels exceed
+              riverbanks, nearby settlements, farmland and roads
+              may become flooded.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="cause-card">
+            <div class="cause-icon">
+              <i class="bi bi-cloud-lightning-rain"></i>
+            </div>
+
+            <h3>Storms and Cyclones</h3>
+
+            <p>
+              Strong storms can bring intense rainfall and powerful
+              winds. Coastal areas may also experience storm surges,
+              which push seawater onto normally dry land.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="cause-card">
+            <div class="cause-icon">
+              <i class="bi bi-tree"></i>
+            </div>
+
+            <h3>Deforestation</h3>
+
+            <p>
+              Trees help absorb rainfall and slow the movement of
+              water across the land. Removing large areas of
+              vegetation can increase surface runoff, soil erosion
+              and the risk of flooding.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="cause-card">
+            <div class="cause-icon">
+              <i class="bi bi-buildings"></i>
+            </div>
+
+            <h3>Urban Development</h3>
+
+            <p>
+              Roads, buildings and concrete surfaces prevent
+              rainwater from soaking naturally into the ground.
+              Poorly planned development can increase runoff
+              and overwhelm drainage systems.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="cause-card">
+            <div class="cause-icon">
+              <i class="bi bi-trash"></i>
+            </div>
+
+            <h3>Blocked Drainage</h3>
+
+            <p>
+              Rubbish, sediment and poor drainage maintenance can
+              block waterways and drains. When water cannot flow
+              away properly, it may collect in streets and
+              residential areas.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of Floods -->
+  <section class="types-section">
+    <div class="container">
+
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">02 · DIFFERENT FLOOD EVENTS</span>
+        <h2>Types of <span>Floods</span></h2>
+
+        <p>
+          Floods can develop in different ways depending on the amount
+          of rainfall, the surrounding environment and the location
+          of a community.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="type-card">
+            <div class="type-icon">
+              <i class="bi bi-cloud-rain-heavy"></i>
+            </div>
+
+            <h3>Flash Floods</h3>
+
+            <p>
+              Flash floods develop rapidly, often after intense
+              rainfall. Water levels can rise within minutes or
+              hours, leaving people with very little time to
+              respond or evacuate.
+            </p>
+
+            <span class="type-tag">Rapid onset</span>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="type-card">
+            <div class="type-icon">
+              <i class="bi bi-water"></i>
+            </div>
+
+            <h3>River Floods</h3>
+
+            <p>
+              River floods occur when rivers overflow their
+              natural banks after prolonged rainfall or increased
+              water flow from upstream areas. They can affect
+              settlements and farmland near rivers.
+            </p>
+
+            <span class="type-tag">River overflow</span>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="type-card">
+            <div class="type-icon">
+              <i class="bi bi-buildings"></i>
+            </div>
+
+            <h3>Urban Floods</h3>
+
+            <p>
+              Urban floods happen when rainwater collects in
+              towns and cities because drainage systems cannot
+              remove water quickly enough. Roads, buildings
+              and public spaces may become submerged.
+            </p>
+
+            <span class="type-tag">Urban areas</span>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="type-card">
+            <div class="type-icon">
+              <i class="bi bi-tsunami"></i>
+            </div>
+
+            <h3>Coastal Floods</h3>
+
+            <p>
+              Coastal flooding occurs when seawater moves inland
+              due to storm surges, high tides or other coastal
+              conditions. Low-lying coastal communities are
+              particularly exposed.
+            </p>
+
+            <span class="type-tag">Coastal areas</span>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="type-card">
+            <div class="type-icon">
+              <i class="bi bi-cloud-rain"></i>
+            </div>
+
+            <h3>River Basin Floods</h3>
+
+            <p>
+              Flooding across a river basin can occur when
+              rainfall affects a large area over an extended
+              period. Water from smaller streams and tributaries
+              can contribute to rising river levels.
+            </p>
+
+            <span class="type-tag">Large areas</span>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="type-card">
+            <div class="type-icon">
+              <i class="bi bi-house-exclamation"></i>
+            </div>
+
+            <h3>Dam or Levee Failure</h3>
+
+            <p>
+              Flooding can happen when a dam or flood protection
+              structure fails or is overtopped. A sudden release
+              of stored water can create dangerous conditions
+              downstream.
+            </p>
+
+            <span class="type-tag">Structural failure</span>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Early Flood Warning Signs -->
+  <section class="warning-signs-section">
+    <div class="container">
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">03 · RECOGNISING THE DANGER</span>
+        <h2>Early Warning <span>Signs of Flooding</span></h2>
+        <p>
+          Recognising changes in weather and water levels can give
+          people valuable time to prepare or move to a safer place.
+          However, flash floods may develop with very little warning.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="warning-card">
+            <div class="warning-icon"><i class="bi bi-cloud-rain-heavy"></i></div>
+            <h3>Continuous Heavy Rain</h3>
+            <p>Rain that continues for several hours or days can saturate the soil and increase the amount of water
+              flowing into rivers, streams and drainage channels.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="warning-card">
+            <div class="warning-icon"><i class="bi bi-water"></i></div>
+            <h3>Rapidly Rising Water</h3>
+            <p>Rivers, streams and canals rising unusually quickly may overflow their banks. Fast-moving water should
+              always be treated as dangerous.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="warning-card">
+            <div class="warning-icon"><i class="bi bi-broadcast"></i></div>
+            <h3>Official Flood Alerts</h3>
+            <p>Weather warnings, flood advisories and evacuation notices from trusted authorities provide important
+              information about possible hazards in your area.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="warning-card">
+            <div class="warning-icon"><i class="bi bi-cloud-lightning-rain"></i></div>
+            <h3>Storms and Strong Winds</h3>
+            <p>Severe storms and coastal weather systems can bring intense rainfall or push seawater inland, increasing
+              the risk of flooding in exposed areas.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="warning-card">
+            <div class="warning-icon"><i class="bi bi-moisture"></i></div>
+            <h3>Water Collecting on Roads</h3>
+            <p>Water accumulating in streets, yards or low-lying places may indicate that drainage systems are
+              overwhelmed or nearby water levels are rising.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="warning-card">
+            <div class="warning-icon"><i class="bi bi-cloud-hail"></i></div>
+            <h3>Unusual Weather Conditions</h3>
+            <p>Sudden severe weather, strong winds and prolonged storms can indicate conditions that may lead to
+              flooding. Stay alert to official forecasts.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="warning-note" data-aos="fade-up">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <div>
+          <h4>Do not wait for visible flooding.</h4>
+          <p>Follow official warnings and evacuation instructions immediately. Never enter floodwater to check its depth
+            or speed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flood Risk Factors -->
+  <section class="risk-factors-section">
+    <div class="container">
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">04 · FACTORS THAT INCREASE FLOOD RISK</span>
+        <h2>What Makes Flooding <span>More Likely?</span></h2>
+        <p>
+          Flooding is influenced by both natural conditions and
+          human activities. Some factors increase the amount of
+          water entering an area, while others make it harder
+          for water to drain away.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-up">
+          <article class="factor-item">
+            <div class="factor-number">01</div>
+            <div>
+              <h3>Deforestation and Vegetation Loss</h3>
+              <p>Removing trees and natural vegetation reduces rainfall interception and can increase surface runoff and
+                soil erosion. This may allow more water to reach rivers and drainage channels quickly.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <article class="factor-item">
+            <div class="factor-number">02</div>
+            <div>
+              <h3>Poor Drainage and Waste Disposal</h3>
+              <p>Plastic, rubbish, sediment and poorly maintained drainage channels can obstruct water flow. When drains
+                cannot carry rainwater away efficiently, streets and nearby properties may flood.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-aos="fade-up">
+          <article class="factor-item">
+            <div class="factor-number">03</div>
+            <div>
+              <h3>Urbanisation and Construction</h3>
+              <p>Roads, roofs and concrete surfaces prevent much of the rainwater from soaking into the ground. Rapid
+                development without adequate drainage can increase runoff and place pressure on city systems.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <article class="factor-item">
+            <div class="factor-number">04</div>
+            <div>
+              <h3>Climate Change and Sea-Level Rise</h3>
+              <p>A warmer atmosphere can intensify some heavy rainfall events, while rising sea levels can increase
+                coastal flood exposure and make storm surges more damaging in vulnerable locations.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-aos="fade-up">
+          <article class="factor-item">
+            <div class="factor-number">05</div>
+            <div>
+              <h3>Low-Lying Land and Settlement Locations</h3>
+              <p>Homes and essential facilities built near rivers, coastlines or floodplains may be more exposed because
+                water naturally collects or spreads across these lower areas.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <article class="factor-item">
+            <div class="factor-number">06</div>
+            <div>
+              <h3>Loss of Natural River Channels</h3>
+              <p>Building too close to waterways, narrowing channels or changing natural water routes can restrict the
+                space available for rivers to carry high flows during periods of heavy rainfall.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="factor-conclusion" data-aos="fade-up">
+        <i class="bi bi-lightbulb-fill"></i>
+        <div>
+          <h4>Flood risk can be reduced.</h4>
+          <p>Maintaining drainage systems, protecting wetlands, restoring vegetation and planning safer development can
+            help communities manage floodwater more effectively.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flood Risk in Delta Regions -->
+  <section class="delta-risk-section">
+    <div class="container">
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">05 · FLOOD RISK IN DELTA REGIONS</span>
+        <h2>Why Are Delta Areas <span>More Exposed?</span></h2>
+        <p>
+          River deltas are low-lying areas where rivers divide into
+          smaller channels before reaching the sea. Their geography
+          and location can make nearby communities more exposed to
+          different sources of flooding.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="delta-card">
+            <div class="delta-icon"><i class="bi bi-water"></i></div>
+            <h3>Low-Lying, Flat Land</h3>
+            <p>
+              Much of a delta is made up of flat, low-elevation
+              land. During periods of high water, floodwater can
+              spread across wide areas and may drain away slowly,
+              especially where the ground is very flat.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="delta-card">
+            <div class="delta-icon"><i class="bi bi-bezier2"></i></div>
+            <h3>Many Rivers and Channels</h3>
+            <p>
+              Deltas contain rivers, distributaries, creeks and
+              other waterways. High water levels in one channel
+              can affect nearby settlements, farmland and
+              transport routes connected to the wider river
+              system.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="delta-card">
+            <div class="delta-icon"><i class="bi bi-cloud-rain-heavy"></i></div>
+            <h3>Rainfall and Coastal Conditions</h3>
+            <p>
+              Heavy monsoon rainfall can increase river levels
+              and surface runoff. In coastal parts of a delta,
+              high tides and storm surges can also make it harder
+              for water to flow out to sea.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="delta-note" data-aos="fade-up">
+        <i class="bi bi-geo-alt-fill"></i>
+        <div>
+          <h4>Example: The Ayeyarwady Delta</h4>
+          <p>
+            The Ayeyarwady Delta is a useful example of a region
+            where river channels, low-lying land, seasonal rainfall
+            and coastal conditions all matter when understanding
+            flood exposure. The level of risk can differ between
+            villages and townships, so local flood information is
+            important.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flood Impacts -->
+  <section class="impact-section">
+    <div class="container">
+
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">06 · CONSEQUENCES OF FLOODING</span>
+        <h2>How Do Floods <span>Affect Us?</span></h2>
+
+        <p>
+          Floods can cause immediate destruction and long-term
+          difficulties. Their effects may continue long after
+          floodwater has receded.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="impact-card">
+            <i class="bi bi-house-damage"></i>
+            <h3>Damage to Homes</h3>
+            <p>
+              Floodwater can damage walls, floors, furniture,
+              electrical systems and personal belongings.
+              Severe flooding may weaken buildings and make
+              homes unsafe to occupy.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="impact-card">
+            <i class="bi bi-heart-pulse"></i>
+            <h3>Health Risks</h3>
+            <p>
+              Contaminated water can spread diseases and cause
+              infections. Standing water may also create
+              conditions for mosquitoes, while injuries and
+              limited access to healthcare can increase risks.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="impact-card">
+            <i class="bi bi-currency-exchange"></i>
+            <h3>Economic Losses</h3>
+            <p>
+              Families and businesses may lose income when
+              workplaces, crops, shops and equipment are
+              damaged. Repair costs and temporary relocation
+              can create additional financial pressure.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="impact-card">
+            <i class="bi bi-signpost-2"></i>
+            <h3>Infrastructure Damage</h3>
+            <p>
+              Floods can damage roads, bridges, drainage
+              systems, electricity networks and water supplies.
+              These disruptions may make transportation
+              and emergency response more difficult.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="impact-card">
+            <i class="bi bi-book"></i>
+            <h3>Education Disruption</h3>
+            <p>
+              Schools may close because of damaged buildings,
+              flooded roads or the need to use facilities
+              as temporary shelters. Students may miss
+              lessons and examinations.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="impact-card">
+            <i class="bi bi-tree"></i>
+            <h3>Environmental Damage</h3>
+            <p>
+              Floods can cause soil erosion, damage habitats,
+              spread waste and contaminate water sources.
+              The effects may harm wildlife, farmland
+              and local ecosystems.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Vulnerable People -->
+  <section class="vulnerable-section">
+    <div class="container">
+
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">07 · PEOPLE AT GREATER RISK</span>
+        <h2>Who Is Most <span>Vulnerable?</span></h2>
+
+        <p>
+          Floods can affect everyone, but some people face greater
+          difficulties because of their living conditions, health,
+          age, mobility or access to resources.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="vulnerable-card">
+            <i class="bi bi-people"></i>
+            <h3>Low-Income Families</h3>
+            <p>
+              Families with limited financial resources may live
+              in flood-prone areas or houses that are difficult
+              to protect. They may also struggle to afford
+              repairs, temporary accommodation and replacement
+              belongings after a flood.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="vulnerable-card">
+            <i class="bi bi-person-wheelchair"></i>
+            <h3>People with Disabilities</h3>
+            <p>
+              People with mobility, sensory or other disabilities
+              may face barriers when receiving warnings,
+              accessing transport or reaching evacuation
+              locations without suitable assistance.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="vulnerable-card">
+            <i class="bi bi-person-hearts"></i>
+            <h3>Older Adults</h3>
+            <p>
+              Older adults may have health or mobility challenges
+              that make it harder to move quickly, carry
+              emergency supplies or reach safe locations
+              during sudden flooding.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="vulnerable-card">
+            <i class="bi bi-emoji-smile"></i>
+            <h3>Children</h3>
+            <p>
+              Children may not recognise flood dangers or know
+              how to respond to warnings. They depend on adults
+              for supervision, safe evacuation and access
+              to essential supplies.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <article class="vulnerable-card">
+            <i class="bi bi-heart-pulse"></i>
+            <h3>People with Health Conditions</h3>
+            <p>
+              People who need regular medication, medical
+              equipment or ongoing treatment may experience
+              additional risks when healthcare facilities
+              and transportation are disrupted.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <article class="vulnerable-card">
+            <i class="bi bi-house"></i>
+            <h3>People in Flood-Prone Areas</h3>
+            <p>
+              Communities near rivers, coastlines and low-lying
+              land may face repeated flooding. Families may have
+              fewer options for evacuation, temporary shelter,
+              repairs and replacing damaged belongings.
+            </p>
+          </article>
+        </div>
+
+      </div>
+
+      <div class="community-note" data-aos="fade-up">
+        <i class="bi bi-lightbulb-fill"></i>
+        <div>
+          <h4>Community support makes a difference</h4>
+          <p>
+            Share warnings in accessible formats, identify
+            neighbours who may need assistance and include
+            everyone in evacuation planning. Community
+            preparation should consider children, older adults,
+            people with disabilities and anyone who may need
+            extra support.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Community Risks -->
+  <section class="community-section">
+    <div class="container">
+
+      <div class="section-heading text-center" data-aos="fade-up">
+        <span class="section-label">08 · WIDER COMMUNITY IMPACT</span>
+        <h2>When Communities <span>Are Affected</span></h2>
+
+        <p>
+          Flood damage extends beyond individual households.
+          When roads, schools, hospitals and communication
+          networks are disrupted, entire communities can
+          struggle to access essential services. Recovery
+          may take weeks or months, especially for households
+          with limited resources.
+        </p>
+      </div>
+
+      <div class="community-layout">
+
+        <div class="community-feature" data-aos="fade-right">
+          <span class="feature-label">BEYOND INDIVIDUAL HOMES</span>
+          <i class="bi bi-buildings"></i>
+
+          <h3>One flood can affect an entire community.</h3>
+
+          <p>
+            When important services and infrastructure are
+            disrupted, families, schools, hospitals and
+            businesses can all experience difficulties.
+            These disruptions can affect daily routines,
+            income, education and access to emergency assistance.
+          </p>
+        </div>
+
+        <div class="community-details" data-aos="fade-left">
+
+          <div class="community-detail">
+            <i class="bi bi-hospital"></i>
+            <div>
+              <h3>Healthcare and Education</h3>
+              <p>
+                Hospitals, clinics and schools may close
+                or become difficult to access. Students
+                may miss lessons, while patients may
+                struggle to receive regular treatment
+                or urgent medical care.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-detail">
+            <i class="bi bi-lightning"></i>
+            <div>
+              <h3>Electricity and Communication</h3>
+              <p>
+                Power outages and damaged communication
+                networks can interrupt daily life and
+                emergency coordination. People may also
+                have difficulty charging phones,
+                receiving alerts or contacting relatives.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-detail">
+            <i class="bi bi-truck"></i>
+            <div>
+              <h3>Transportation and Emergency Access</h3>
+              <p>
+                Flooded roads and damaged bridges may
+                prevent rescue teams, supplies and
+                emergency services from reaching affected
+                areas. Travel routes may remain unsafe
+                even after rainfall has stopped.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-detail">
+            <i class="bi bi-shop"></i>
+            <div>
+              <h3>Local Businesses and Employment</h3>
+              <p>
+                Damaged workplaces, markets and shops
+                can interrupt income and local economic
+                activity. Small businesses may struggle
+                to reopen because of repair costs,
+                lost stock and reduced customers.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Javascript -->
+  <script src="js/navbar.js"></script>
+
+  <!-- Bootstrap JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 80
+    });
+  </script>
 
 </body>
+
 </html>
