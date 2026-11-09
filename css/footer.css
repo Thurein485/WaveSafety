@@ -6,7 +6,7 @@
 }
 
 .wavesafety-footer {
-    background: var(--footer-dark-green);
+    background: linear-gradient(115deg, #1d3300 0%, #294700 65%, #365a08 100%);
     color: var(--footer-cream);
 }
 
