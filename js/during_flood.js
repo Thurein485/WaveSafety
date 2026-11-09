@@ -51,17 +51,17 @@ function updateChecklist() {
 
     if (completed === duringChecks.length) {
         checklistStatus.innerHTML =
-            '<i class="fa-solid fa-circle-check"></i> All essential supplies are ready!';
+            '<i class="bi bi-check-circle-fill"></i> All essential supplies are ready!';
 
     } else if (completed > 0) {
         checklistStatus.innerHTML =
-            '<i class="fa-solid fa-circle-check"></i> ' +
+            '<i class="bi bi-check-circle-fill"></i> ' +
             completed + " of " + duringChecks.length +
             " supplies prepared. Keep going!";
 
     } else {
         checklistStatus.innerHTML =
-            '<i class="fa-solid fa-circle-info"></i> Start checking your supplies.';
+            '<i class="bi bi-info-circle-fill"></i> Start checking your supplies.';
     }
 }
 
@@ -219,14 +219,14 @@ function showQuestion() {
     });
 
     challengeFeedback.innerHTML =
-        '<i class="fa-solid fa-circle-info"></i> Choose an answer to see your result.';
+        '<i class="bi bi-info-circle-fill"></i> Choose an answer to see your result.';
 
     challengeFeedback.className = "challenge-feedback";
 
     nextQuestion.disabled = true;
 
     nextQuestion.innerHTML =
-        'Next question <i class="fa-solid fa-arrow-right"></i>';
+        'Next question <i class="bi bi-arrow-right"></i>';
 }
 
 
@@ -258,13 +258,13 @@ function checkAnswer(selectedAnswer) {
         score++;
 
         challengeFeedback.innerHTML =
-            '<i class="fa-solid fa-circle-check"></i> ' + question.explanation;
+            '<i class="bi bi-check-circle-fill"></i> ' + question.explanation;
 
         challengeFeedback.classList.add("correct-feedback");
 
     } else {
         challengeFeedback.innerHTML =
-            '<i class="fa-solid fa-circle-xmark"></i> Not quite! ' + question.explanation;
+            '<i class="bi bi-x-circle-fill"></i> Not quite! ' + question.explanation;
 
         challengeFeedback.classList.add("wrong-feedback");
     }
@@ -275,7 +275,7 @@ function checkAnswer(selectedAnswer) {
 
     if (currentQuestion === questions.length - 1) {
         nextQuestion.innerHTML =
-            'See my result <i class="fa-solid fa-arrow-right"></i>';
+            'See my result <i class="bi bi-arrow-right"></i>';
     }
 }
 
@@ -325,19 +325,19 @@ function showResult() {
 
     if (score === questions.length) {
         challengeFeedback.innerHTML =
-            '<i class="fa-solid fa-trophy"></i> Excellent! You know your flood safety rules. Keep following official instructions.';
+            '<i class="bi bi-trophy-fill"></i> Excellent! You know your flood safety rules. Keep following official instructions.';
 
         challengeFeedback.classList.add("correct-feedback");
 
     } else if (score >= 3) {
         challengeFeedback.innerHTML =
-            '<i class="fa-solid fa-circle-check"></i> Good job! Review the questions you missed to improve your safety knowledge.';
+            '<i class="bi bi-check-circle-fill"></i> Good job! Review the questions you missed to improve your safety knowledge.';
 
         challengeFeedback.classList.add("correct-feedback");
 
     } else {
         challengeFeedback.innerHTML =
-            '<i class="fa-solid fa-book-open"></i> Keep learning! Review the flood safety tips and try again.';
+            '<i class="bi bi-book-half"></i> Keep learning! Review the flood safety tips and try again.';
 
         challengeFeedback.classList.add("wrong-feedback");
     }
@@ -345,7 +345,7 @@ function showResult() {
     nextQuestion.disabled = false;
 
     nextQuestion.innerHTML =
-        'Try again <i class="fa-solid fa-rotate-right"></i>';
+        'Try again <i class="bi bi-arrow-clockwise"></i>';
 }
 
 

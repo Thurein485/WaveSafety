@@ -258,7 +258,7 @@ function updateProgress() {
     ) {
         if (points >= 80) {
             rewardCard.classList.add("earned");
-            rewardIcon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+            rewardIcon.innerHTML = '<i class="bi bi-trophy-fill"></i>';
             rewardLabel.textContent = "REWARD UNLOCKED!";
             rewardTitle.textContent = "Flood Ready Champion!";
             rewardDescription.textContent =
@@ -267,7 +267,7 @@ function updateProgress() {
 
         } else if (points >= 40) {
             rewardCard.classList.remove("earned");
-            rewardIcon.innerHTML = '<i class="fa-solid fa-medal"></i>';
+            rewardIcon.innerHTML = '<i class="bi bi-award-fill"></i>';
             rewardLabel.textContent = "SAFETY LEARNER";
             rewardTitle.textContent = "You're doing great!";
             rewardDescription.textContent =
@@ -277,7 +277,7 @@ function updateProgress() {
 
         } else if (points >= 10) {
             rewardCard.classList.remove("earned");
-            rewardIcon.innerHTML = '<i class="fa-solid fa-star"></i>';
+            rewardIcon.innerHTML = '<i class="bi bi-star-fill"></i>';
             rewardLabel.textContent = "FIRST STEP UNLOCKED";
             rewardTitle.textContent = "Nice start!";
             rewardDescription.textContent =
@@ -287,7 +287,7 @@ function updateProgress() {
 
         } else {
             rewardCard.classList.remove("earned");
-            rewardIcon.innerHTML = '<i class="fa-solid fa-lock"></i>';
+            rewardIcon.innerHTML = '<i class="bi bi-lock-fill"></i>';
             rewardLabel.textContent = "REWARD LOCKED";
             rewardTitle.textContent = "Your reward is waiting!";
             rewardDescription.textContent =

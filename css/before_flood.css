@@ -386,12 +386,12 @@ a {
 
 .orange-icon {
     background: #fff0df;
-    color: #d87d18;
+    color: #a9580c;
 }
 
 .yellow-icon {
     background: #fff5c8;
-    color: #9b7900;
+    color: #806200;
 }
 
 .red-icon {
@@ -530,7 +530,7 @@ a {
 
 .tip-warning i {
     margin-top: 3px;
-    color: #c77b12;
+    color: #9b5b08;
 }
 
 /* checklist */
@@ -737,7 +737,7 @@ a {
 }
 
 .progress-tip i {
-    color: #d88b20;
+    color: #9b5b08;
 }
 
 .reward-card {
@@ -758,7 +758,7 @@ a {
     flex-shrink: 0;
     border-radius: 12px;
     background: #fff2d7;
-    color: #b47a16;
+    color: #8f5d00;
 }
 
 .reward-text {
@@ -815,6 +815,23 @@ a {
     margin-bottom: 18px;
 }
 
+/* Keep the flood-tip icons distinct from the shared footer safety icon. */
+.safety-section .safety-icon {
+    font-size: 23px;
+}
+
+.safety-section .safety-icon.red-icon {
+    color: #b83b2e;
+}
+
+.safety-section .safety-icon.yellow-icon {
+    color: #806200;
+}
+
+.safety-section .safety-icon.green-icon {
+    color: #2a4700;
+}
+
 .safety-card h3 {
     margin: 0 0 10px;
     color: #2a4700;
@@ -848,7 +865,7 @@ a {
     flex-shrink: 0;
     border-radius: 15px;
     background: #fff0df;
-    color: #c87818;
+    color: #a9580c;
     font-size: 24px;
 }
 
