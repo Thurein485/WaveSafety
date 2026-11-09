@@ -284,39 +284,57 @@ function updateComparison() {
 }
 
 
-// Scroll Progress
+// Animate the sourced flood exposure statistics when they enter the viewport.
+const floodStatCounters = document.querySelectorAll("[data-count-to]");
+const floodStatNumberFormat = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 0
+});
 
-const scrollProgress = document.getElementById("scrollProgress");
-const backToTop = document.getElementById("backToTop");
+function formatFloodStat(value, element) {
+    const suffix = element.dataset.countSuffix || "";
 
-window.addEventListener("scroll", () => {
-
-    const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-    const scrollPercentage =
-        scrollableHeight > 0
-            ? (window.scrollY / scrollableHeight) * 100
-            : 0;
-
-    scrollProgress.style.width = scrollPercentage + "%";
-
-    if (window.scrollY > 400) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
+    if (element.dataset.countFormat === "millions") {
+        return `${(value / 1000000).toFixed(1)}M`;
     }
 
-});
+    return `${floodStatNumberFormat.format(Math.round(value))}${suffix}`;
+}
 
+function animateFloodStat(element) {
+    const target = Number(element.dataset.countTo);
 
-// Back to Top
+    if (!Number.isFinite(target) || target < 0) return;
 
-backToTop.addEventListener("click", () => {
+    const duration = 1300;
+    const startTime = performance.now();
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    function updateCounter(currentTime) {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
 
-});
+        element.textContent = formatFloodStat(target * easedProgress, element);
+
+        if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+        }
+    }
+
+    requestAnimationFrame(updateCounter);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if ("IntersectionObserver" in window) {
+        const floodStatObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateFloodStat(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.35 });
+
+        floodStatCounters.forEach(counter => floodStatObserver.observe(counter));
+    } else {
+        floodStatCounters.forEach(animateFloodStat);
+    }
+}

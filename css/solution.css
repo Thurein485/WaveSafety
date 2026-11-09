@@ -23,19 +23,7 @@ body {
     margin: 0;
     background: #ffffff;
     color: var(--text-dark);
-    font-family: Georgia, serif;
-}
-
-/* Scroll Progress */
-
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 4px;
-    width: 0;
-    background: var(--orange);
-    z-index: 2000;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Hero */
@@ -560,28 +548,6 @@ body {
 .site-footer p {
     margin: 0;
     font-size: 12px;
-}
-
-/* Back to Top */
-
-.back-to-top {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 45px;
-    height: 45px;
-    background: var(--orange);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 20px;
-    display: none;
-    z-index: 1000;
-    cursor: pointer;
-}
-
-.back-to-top.show {
-    display: block;
 }
 
 /* Responsive */

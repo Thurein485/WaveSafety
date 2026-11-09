@@ -1,1143 +1,1210 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>WaveSafety | Solutions</title>
-    <link rel="icon" type="image/x-icon" href="image/favicon.png" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="css/solution.css" />
-    <link rel="stylesheet" href="css/navbar.css" />
-    <link rel="stylesheet" href="css/footer.css" />
-  </head>
+  <title>WaveSafety | Solutions</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.png" />
 
-  <body>
-    <!-- Desktop navbar -->
-    <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
-        <div class="container-fluid">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/solution.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/back_to_top.css">
+</head>
 
-            <!-- Website logo -->
-            <a class="navbar-brand flood-brand" href="index.html">
-                <img src="image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
-                <span class="brand-name">WaveSafety</span>
-            </a>
+<body>
+  <!-- Desktop navbar -->
+  <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
+    <div class="container-fluid">
 
-            <!-- Mobile toggler for tablet/desktop-width navigation -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
-                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+      <!-- Website logo -->
+      <a class="navbar-brand flood-brand" href="index.html">
+        <img src="image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
+        <span class="brand-name">WaveSafety</span>
+      </a>
 
-            <!-- Desktop navigation links and account buttons -->
-            <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Mobile toggler for tablet/desktop-width navigation -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-                <ul class="navbar-nav mx-auto align-items-xl-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="flood_risk.html">Flood Risks</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="solutions.html">Solutions</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="preparedness_guide.html">Preparedness</a>
-                    </li>
+      <!-- Desktop navigation links and account buttons -->
+      <div class="collapse navbar-collapse" id="navbarContent">
 
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="about-us.html">About Us</a>
-                    </li>
-                </ul>
-
-                <!-- Desktop account buttons -->
-
-                <!-- Shown when the user is logged out -->
-                <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
-
-                    <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
-                        data-bs-target="#loginModal">
-                        Log In
-                    </button>
-
-                    <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
-                        data-bs-target="#signupModal">
-                        Sign Up
-                    </button>
-                </div>
-
-                <!-- Shown when the user is logged in -->
-                <div class="dropdown account_menu" id="loggedInControls">
-
-                    <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="account-avatar" id="navbarAvatar">U</span>
-
-                        <span class="account-trigger-text">
-                            <span class="account-username" id="navbarUsername">User</span>
-                        </span>
-                    </button>
-
-                    <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="accountDropdown">
-
-                        <li class="account-dropdown-heading text-center">
-
-                            <span>
-                                <strong id="dropdownUsername">User</strong>
-                                <small id="dropdownEmail">user@example.com</small>
-                            </span>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
-                        <li>
-                            <button class="dropdown-item" type="button" id="myProfileButton">
-                                <i class="bi bi-person me-2"></i> My Profile
-                            </button>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item" href="lastest_update.html">
-                                <i class="bi bi-ui-checks me-2"></i> Safety Portal
-                            </a>
-                        </li>
-
-                        <li>
-                            <button class="dropdown-item" type="button" id="switch_account_button"
-                                data-bs-toggle="modal" data-bs-target="#switch_account_modal">
-                                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
-                            </button>
-                        </li>
-
-                        <li>
-                            <button class="dropdown-item account-logout" type="button" id="logoutButton">
-                                <i class="bi bi-box-arrow-right me-2"></i> Log Out
-                            </button>
-                        </li>
-                    </ul>
-                </div>
+        <ul class="navbar-nav mx-auto align-items-xl-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="flood_risk.html">Flood Risks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="solutions.html">Solutions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="preparedness_guide.html">Preparedness</a>
+          </li>
 
 
-            </div>
+          <li class="nav-item">
+            <a class="nav-link" href="about-us.html">About Us</a>
+          </li>
+        </ul>
+
+        <!-- Desktop account buttons -->
+
+        <!-- Shown when the user is logged out -->
+        <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
+
+          <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#loginModal">
+            Log In
+          </button>
+
+          <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#signupModal">
+            Sign Up
+          </button>
         </div>
-    </nav>
 
+        <!-- Shown when the user is logged in -->
+        <div class="dropdown account_menu" id="loggedInControls">
 
-    <!-- Mobile navbar  -->
-    <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+          <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="account-avatar" id="navbarAvatar">U</span>
 
-        <!-- Flood risks shortcut -->
-        <a href="flood_risk.html" class="mobile-nav-item" aria-label="Flood Risks">
-            <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
-            <i class="bi bi-exclamation-triangle"></i>
-        </a>
-
-        <!-- Solutions shortcut -->
-        <a href="solutions.html" class="mobile-nav-item active" aria-current="page" aria-label="Solutions">
-            <span class="active-label" id="mobile_solution">Solutions</span>
-            <i class="bi bi-lightbulb"></i>
-        </a>
-
-        <!-- Home shortcut -->
-        <a href="index.html" class="mobile-nav-item" aria-label="Home">
-            <span class="active-label" id="mobile_home">Home</span>
-            <span class="mobile-icon-circle">
-                <i class="bi bi-house-door-fill"></i>
+            <span class="account-trigger-text">
+              <span class="account-username" id="navbarUsername">User</span>
             </span>
-        </a>
+          </button>
 
-        <!-- Updates shortcut -->
-        <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
-            <span class="active-label" id="mobile_updates">Preparedness</span>
-            <i class="bi bi-shield-check"></i>
-        </a>
+          <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="accountDropdown">
 
-        <!-- Three dots open the sidebar -->
+            <li class="account-dropdown-heading text-center">
 
-        <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
-            aria-controls="mobileSidebar" aria-label="Open menu">
-            <span class="active-label" id="mobile_more">More</span>
-            <i class="bi bi-three-dots-vertical"></i>
-        </button>
+              <span>
+                <strong id="dropdownUsername">User</strong>
+                <small id="dropdownEmail">user@example.com</small>
+              </span>
+            </li>
 
-    </nav>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
 
+            <li>
+              <button class="dropdown-item" type="button" id="myProfileButton">
+                <i class="bi bi-person me-2"></i> My Profile
+              </button>
+            </li>
 
-    <!-- mobile sidebar -->
-    <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
-        aria-labelledby="mobileSidebarTitle">
+            <li>
+              <a class="dropdown-item" href="lastest_update.html">
+                <i class="bi bi-ui-checks me-2"></i> Safety Portal
+              </a>
+            </li>
 
-        <!-- Sidebar header -->
-        <div class="offcanvas-header">
-            <a href="index.html" class="sidebar-brand">
-                <img src="image/favicon.png" alt="WaveSafety Logo">
-                <span id="mobileSidebarTitle">WaveSafety</span>
-            </a>
+            <li>
+              <button class="dropdown-item" type="button" id="switch_account_button" data-bs-toggle="modal"
+                data-bs-target="#switch_account_modal">
+                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+              </button>
+            </li>
 
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <li>
+              <button class="dropdown-item account-logout" type="button" id="logoutButton">
+                <i class="bi bi-box-arrow-right me-2"></i> Log Out
+              </button>
+            </li>
+          </ul>
         </div>
 
-        <!-- Sidebar links and account options -->
-        <div class="offcanvas-body">
 
-            <p class="sidebar-label text-center">YOUR ACCOUNT</p>
-            <!-- Shown when the user is logged in -->
-            <div class="dropdown account_menu d-flex justify-content-center w-100" id="mobileLoggedInControls">
-
-                <button class="btn account-trigger dropdown-toggle ms-5" type="button" id="mobile_account_dropdown"
-                    data-bs-toggle="dropdown" aria-expanded="false">
-
-                    <span class="account-avatar" id="mobileNavbarAvatar">U</span>
-
-                    <span class="account-trigger-text">
-                        <span class="account-username" id="mobileNavbarUsername">User</span>
-                    </span>
-
-                </button>
-
-                <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown " aria-labelledby="mobile_account_dropdown">
-
-                    <li class="account-dropdown-heading">
-
-
-
-                        <span>
-                            <strong id="mobileDropdownUsername">User</strong>
-                            <small id="mobileDropdownEmail">user@example.com</small>
-                        </span>
-
-                    </li>
-
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
-
-                    <li>
-                        <button class="dropdown-item" type="button" id="mobileMyProfileButton">
-                            <i class="bi bi-person me-2"></i> My Profile
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="dropdown-item" type="button" id="mobile_switch_account_button"
-                            data-bs-toggle="modal" data-bs-target="#switch_account_modal">
-                            <i class="bi bi-arrow-left-right me-2"></i> Switch Account
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
-                            <i class="bi bi-box-arrow-right me-2"></i> Log Out
-                        </button>
-                    </li>
-
-                </ul>
-            </div>
-
-            <hr class="sidebar-divider">
-
-            <p class="sidebar-label">NAVIGATION</p>
-
-            <a href="index.html" class="sidebar-link">
-                <i class="bi bi-house-door"></i> Home
-            </a>
-
-            <a href="flood_risk.html" class="sidebar-link">
-                <i class="bi bi-exclamation-triangle"></i> Flood Risks
-            </a>
-
-            <a href="solutions.html" class="sidebar-link active" aria-current="page">
-                <i class="bi bi-lightbulb"></i> Solutions
-            </a>
-
-            <a href="preparedness_guide.html" class="sidebar-link">
-                <i class="bi bi-shield-check"></i> Preparedness
-            </a>
-
-            <a href="about-us.html" class="sidebar-link">
-                <i class="bi bi-info-circle"></i> About Us
-            </a>
-
-            <hr class="sidebar-divider">
-
-            <p class="sidebar-label">YOUR ACCOUNT</p>
-
-            <button class="sidebar-signup authentication_button" type="button" data-bs-dismiss="offcanvas"
-                data-bs-toggle="modal" data-bs-target="#signupModal">
-                <i class="bi bi-person-plus me-2"></i> Sign Up
-            </button>
-
-            <button class="sidebar-login authentication_button" type="button" data-bs-dismiss="offcanvas"
-                data-bs-toggle="modal" data-bs-target="#loginModal">
-                Log In
-            </button>
-
-
-
-            <!-- Preparedness information card -->
-            <div class="sidebar-tip">
-                <i class="bi bi-shield-check"></i>
-                <h5>Stay flood-ready</h5>
-                <p>Learn how to prepare before a flood happens.</p>
-                <a href="preparedness_guide.html">View safety guide →</a>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- Sign up modal -->
-    <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <div>
-                        <div class="modal-icon">
-                            <i class="bi bi-person-plus"></i>
-                        </div>
-
-                        <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
-                        <p>Create an account to stay informed and prepared.</p>
-                    </div>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Sign-up form -->
-                <div class="modal-body">
-                    <form id="signupForm">
-
-                        <div class="mb-3">
-                            <label for="signupName" class="form-label">Full Name</label>
-                            <input type="text" class="form-control" id="signupName" name="name"
-                                placeholder="Enter your full name" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="signupEmail" class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="signupEmail" name="email"
-                                placeholder="name@example.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="signupPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="signupPassword" name="password"
-                                placeholder="Create a password" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="confirmPassword" class="form-label">Confirm Password</label>
-                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
-                                placeholder="Enter your password again" required>
-                        </div>
-
-                        <div id="signupMessage" class="mb-3"></div>
-                        <button type="submit" class="auth-submit" id="create_button">
-                            Create Account <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                        <!-- Switch to the login modal -->
-                        <p class="auth-switch">
-                            Already have an account?
-                            <button type="button" class="text-button" data-bs-target="#loginModal"
-                                data-bs-toggle="modal" data-bs-dismiss="modal">
-                                Log in
-                            </button>
-                        </p>
-
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Log in modal-->
-    <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <div>
-                        <div class="modal-icon">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-
-                        <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
-                        <p>Log in to continue with WaveSafety.</p>
-                    </div>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Login form -->
-                <div class="modal-body">
-                    <form id="loginForm">
-
-                        <div class="mb-3">
-                            <label for="loginEmail" class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="loginEmail" name="email"
-                                placeholder="name@example.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="loginPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="loginPassword" name="password"
-                                placeholder="Enter your password" required>
-                        </div>
-
-                        <div id="loginMessage" class="mb-3"></div>
-                        <button type="submit" class="auth-submit">
-                            Log In <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                        <!-- Switch to the sign-up modal -->
-                        <p class="auth-switch">
-                            Don't have an account?
-                            <button type="button" class="text-button" data-bs-target="#signupModal"
-                                data-bs-toggle="modal" data-bs-dismiss="modal">
-                                Sign up
-                            </button>
-                        </p>
-
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- Sign in require MODAL -->
-    <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Sign-up form -->
-                <div class="modal-body">
-                    <h2>Sign in require to access this page</h2>
-                </div>
-
-                <div class="modal-footer">
-                    <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
-                        id="logged_out_controls">
-
-                        <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
-                            data-bs-target="#loginModal">
-                            Log In
-                        </button>
-
-                        <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
-                            data-bs-target="#signupModal">
-                            Sign Up
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!--Switch Account MODAL-->
-    <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-
-                <div class="modal-header auth-modal-header">
-                    <h3>Switch Account</h3>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-
-                <div class="modal-body">
-                    <ul id="acc_list_container" class="list-group list-unstyled">
-                    </ul>
-                </div>
-
-                <div class="modal-footer">
-
-
-                    <button class="btn add_acc_button" type="button" data-bs-toggle="modal"
-                        data-bs-target="#swLoginModal">
-                        Log In
-                    </button>
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- Switch Acc LOG-IN MODAL -->
-    <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal header -->
-                <div class="modal-header auth-modal-header">
-                    <div>
-                        <div class="modal-icon">
-                            <i class="bi bi-person-check"></i>
-                        </div>
-
-                        <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
-                        <p>Log in to add another account.</p>
-                    </div>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
-                        aria-label="Close"></button>
-                </div>
-
-                <!-- Login form -->
-                <div class="modal-body">
-                    <form id="swLoginForm">
-
-                        <div class="mb-3">
-                            <label for="swLoginEmail" class="form-label">Email Address</label>
-                            <input type="email" class="form-control" id="swLoginEmail" name="email"
-                                placeholder="name@example.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="swLoginPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="swLoginPassword" name="password"
-                                placeholder="Enter your password" required>
-                        </div>
-
-                        <div id="swLoginMessage" class="mb-3"></div>
-
-                        <button type="submit" class="auth-submit">
-                            Log In <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!--REPLACE ACCOUNT MODAL -->
-    <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
-        aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title" id="replaceAccountTitle">
-                        Replace an Account
-                    </h5>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body">
-
-                    <p>
-                        Your switch account list is full.
-                        Choose an account to replace with the new one.
-                    </p>
-
-                    <form id="replaceAccountForm">
-
-                        <div class="mb-3">
-                            <label for="replaceAccountSelect" class="form-label">
-                                Select an account
-                            </label>
-
-                            <select id="replaceAccountSelect" class="form-select" required>
-                                <option value="">Choose an account</option>
-                            </select>
-                        </div>
-
-                        <div id="replaceAccountMessage" class="mb-3"></div>
-
-                        <button type="submit" class="auth-submit">
-                            Replace Account
-                            <i class="bi bi-arrow-right"></i>
-                        </button>
-
-                    </form>
-
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-    <!-- JavaScript -->
-
-
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- Hero -->
-    <header class="solutions-hero">
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content">
-        <span>PREVENTION • PROTECTION • PREPAREDNESS</span>
-        <h1>Building Safer Communities Together</h1>
-        <p>Discover practical ways to reduce flood risks, protect homes and create more resilient communities.</p>
-        <a href="#all-solutions" class="btn primary-btn">Explore Solutions</a>
       </div>
-    </header>
-
-    <main>
-      <!-- Why Solutions Matter -->
-      <section class="container intro-section">
-        <div class="section-label">SOLUTIONS FOR FLOOD RISK REDUCTION</div>
-
-        <h2>Stronger communities begin with <span>smarter solutions.</span></h2>
-
-        <p class="section-description">
-          Floods cannot always be prevented, but their impacts can be reduced. The right combination of prevention, infrastructure and preparedness can help protect people, homes and the environment.
-        </p>
-
-        <div class="row g-3 mt-4">
-          <div class="col-lg-5">
-            <div class="why-card">
-              <div class="why-heading">
-                <i class="bi bi-lightbulb"></i>
-                <h3>Why Solutions Matter</h3>
-              </div>
-
-              <p>Flooding can damage homes, crops, roads and access to clean water. Effective flood solutions help communities reduce these risks and recover more safely.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <div class="statistics-card">
-              <div class="stat-item">
-                <i class="bi bi-people-fill"></i>
-                <h3>1 million+</h3>
-                <p>People affected by floods worldwide.</p>
-              </div>
-
-              <div class="stat-item">
-                <i class="bi bi-geo-alt-fill"></i>
-                <h3>70 / 330</h3>
-                <p>Example statistic placeholder.</p>
-              </div>
-
-              <div class="stat-item">
-                <i class="bi bi-currency-dollar"></i>
-                <h3>$100 Million</h3>
-                <p>Example economic loss placeholder.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Solutions -->
-      <section class="container solutions-section" id="all-solutions">
-        <div class="section-heading">
-          <div class="section-label">EXPLORE YOUR OPTIONS</div>
-          <h2>Our Flood Solutions</h2>
-          <p>Explore different ways to reduce flood risks and protect communities.</p>
-        </div>
-
-        <!-- Filters -->
-        <div class="filter-area">
-          <button class="filter-btn active" data-filter="all">All Solutions</button>
-          <button class="filter-btn" data-filter="nature">Nature</button>
-          <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
-          <button class="filter-btn" data-filter="homes">Homes</button>
-          <button class="filter-btn" data-filter="preparedness">Preparedness</button>
-        </div>
-
-        <div class="solution-list">
-          <!-- Nature-Based Solutions -->
-          <article class="solution-card" data-category="nature" id="nature">
-            <div class="solution-title">
-              <div class="solution-icon brown">
-                <i class="bi bi-tree-fill"></i>
-              </div>
-
-              <div>
-                <h3>Nature-Based Solutions</h3>
-                <p>Let nature help protect the land.</p>
-              </div>
-            </div>
-
-            <div class="solution-content">
-              <img src="image/nature-based.jpeg" alt="Forest and natural landscape" />
-
-              <div class="solution-information">
-                <p>Forests, wetlands and mangroves absorb excess water, slow runoff and reduce erosion. They also support biodiversity and help communities become more resilient.</p>
-
-                <div class="benefit-panel">
-                  <div>
-                    <h4>Key Benefits</h4>
-                    <ul>
-                      <li>Reduces flood peaks and erosion</li>
-                      <li>Protects biodiversity</li>
-                      <li>Supports livelihoods</li>
-                      <li>Improves water quality</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4>Examples</h4>
-                    <ul>
-                      <li>Reforestation</li>
-                      <li>Wetland restoration</li>
-                      <li>Riverbank vegetation</li>
-                      <li>Mangrove protection</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="solution-footer">
-              <span>
-                <i class="bi bi-tree"></i>
-                Healthier ecosystems. Safer communities. A more resilient future.
-              </span>
-              <i class="bi bi-flower1 footer-icon"></i>
-            </div>
-          </article>
-
-          <!-- Drainage and Infrastructure -->
-          <article class="solution-card" data-category="infrastructure" id="drainage">
-            <div class="solution-title">
-              <div class="solution-icon">
-                <i class="bi bi-water"></i>
-              </div>
-
-              <div>
-                <h3>Drainage & Infrastructure</h3>
-                <p>Help water move, not stay.</p>
-              </div>
-            </div>
-
-            <div class="solution-content">
-              <img src="image/water-drainge.jpeg" alt="Water drainage system" />
-
-              <div class="solution-information">
-                <p>Well-maintained drains, canals and culverts keep water flowing safely. Upgrading drainage systems and removing blockages can reduce waterlogging in urban and rural areas.</p>
-
-                <div class="benefit-panel">
-                  <div>
-                    <h4>Key Benefits</h4>
-                    <ul>
-                      <li>Reduces waterlogging</li>
-                      <li>Protects infrastructure</li>
-                      <li>Improves public health</li>
-                      <li>Prevents road damage</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4>Key Actions</h4>
-                    <ul>
-                      <li>Clean and maintain drains</li>
-                      <li>Upgrade drainage systems</li>
-                      <li>Plan for proper waste disposal</li>
-                      <li>Inspect canals and culverts</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="solution-footer">
-              <span>
-                <i class="bi bi-droplet"></i>
-                Clearer water flow. Less flooding. Stronger infrastructure.
-              </span>
-              <i class="bi bi-buildings footer-icon"></i>
-            </div>
-          </article>
-
-          <!-- Flood-Resilient Homes -->
-          <article class="solution-card" data-category="homes" id="homes">
-            <div class="solution-title">
-              <div class="solution-icon brown">
-                <i class="bi bi-house-fill"></i>
-              </div>
-
-              <div>
-                <h3>Flood-Resilient Homes</h3>
-                <p>Build safer, stronger spaces.</p>
-              </div>
-            </div>
-
-            <div class="solution-content">
-              <img src="image/elevated-house.jpeg" alt="Elevated flood-resilient house" />
-
-              <div class="solution-information">
-                <p>
-                  Using suitable building materials, raising floors and avoiding high-risk areas can help reduce damage to homes and belongings. Flood-resilient designs make communities safer during
-                  floods.
-                </p>
-
-                <div class="benefit-panel">
-                  <div>
-                    <h4>Key Benefits</h4>
-                    <ul>
-                      <li>Reduces property damage</li>
-                      <li>Protects lives</li>
-                      <li>Keeps families together</li>
-                      <li>Supports long-term recovery</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4>Design Tips</h4>
-                    <ul>
-                      <li>Elevated floors</li>
-                      <li>Flood-resistant materials</li>
-                      <li>Safe electrical systems</li>
-                      <li>Secure foundations</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="solution-footer">
-              <span>
-                <i class="bi bi-house-check"></i>
-                Safer homes. Stronger families. Greater resilience.
-              </span>
-              <i class="bi bi-houses footer-icon"></i>
-            </div>
-          </article>
-
-          <!-- Early Warning and Preparedness -->
-          <article class="solution-card" data-category="preparedness" id="warning">
-            <div class="solution-title">
-              <div class="solution-icon brown">
-                <i class="bi bi-shield-fill-check"></i>
-              </div>
-
-              <div>
-                <h3>Early Warning & Preparedness</h3>
-                <p>Give people time to act.</p>
-              </div>
-            </div>
-
-            <div class="solution-content">
-              <img src="image/flood-monitoring.jpeg" alt="Flood monitoring and warning equipment" />
-
-              <div class="solution-information">
-                <p>
-                  Timely alerts, clear evacuation plans and emergency supplies help communities make informed decisions before floodwater becomes dangerous. Preparedness saves lives and reduces
-                  damage.
-                </p>
-
-                <div class="benefit-panel">
-                  <div>
-                    <h4>Key Benefits</h4>
-                    <ul>
-                      <li>Faster response</li>
-                      <li>Less panic and confusion</li>
-                      <li>Lower casualties</li>
-                      <li>Stronger community support</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4>What to Prepare</h4>
-                    <ul>
-                      <li>Emergency kits</li>
-                      <li>Evacuation routes</li>
-                      <li>Family communication plans</li>
-                      <li>Important documents</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="solution-footer">
-              <span>
-                <i class="bi bi-person-check"></i>
-                Be informed. Be prepared. Be safer.
-              </span>
-              <i class="bi bi-shield-check footer-icon"></i>
-            </div>
-          </article>
-
-          <!-- Dam Safety and Flood Control -->
-          <article class="solution-card" data-category="infrastructure" id="dam">
-            <div class="solution-title">
-              <div class="solution-icon brown">
-                <i class="bi bi-shield-fill-check"></i>
-              </div>
-
-              <div>
-                <h3>Dam Safety & Flood Control</h3>
-                <p>Control water. Protect communities.</p>
-              </div>
-            </div>
-
-            <div class="solution-content">
-              <img src="image/dam.jpeg" alt="Dam and water reservoir" />
-
-              <div class="solution-information">
-                <p>
-                  Dams and reservoirs can store excess water and regulate their release to help reduce downstream flood risks. Proper maintenance, water-level monitoring and safe spillways are
-                  essential to protect nearby communities.
-                </p>
-
-                <div class="benefit-panel">
-                  <div>
-                    <h4>Key Benefits</h4>
-                    <ul>
-                      <li>Reduced flood risk</li>
-                      <li>Controlled water releases</li>
-                      <li>Protection for homes and crops</li>
-                      <li>Safer downstream communities</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4>Key Actions</h4>
-                    <ul>
-                      <li>Monitor water levels</li>
-                      <li>Inspect dam structures</li>
-                      <li>Maintain safe spillways</li>
-                      <li>Prepare emergency plans</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="solution-footer">
-              <span>
-                <i class="bi bi-shield-check"></i>
-                Stay informed. Stay prepared. Stay safe.
-              </span>
-              <i class="bi bi-water footer-icon"></i>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Solution Finder -->
-      <section class="finder-section" id="solution-finder">
-        <div class="container">
-          <div class="section-heading">
-            <div class="section-label">FIND WHAT WORKS FOR YOUR AREA</div>
-            <h2>Find the Right Flood Solution</h2>
-            <p>Choose the main problem affecting your area to explore possible solutions.</p>
-          </div>
-
-          <div class="finder-box">
-            <label for="floodProblem"> What is the main flood-related problem in your area? </label>
-
-            <select class="form-select" id="floodProblem">
-              <option value="">Choose a problem</option>
-              <option value="drainage">Frequent flooding and poor drainage</option>
-              <option value="coastal">Coastal flooding and rising water levels</option>
-              <option value="homes">Flood damage to houses</option>
-              <option value="erosion">Riverbank erosion and environmental damage</option>
-              <option value="warning">Lack of flood warnings and preparedness</option>
-              <option value="dam">Dam and reservoir-related flood concerns</option>
-            </select>
-
-            <button class="btn primary-btn mt-3" id="findSolutionBtn">Find Solutions <i class="bi bi-arrow-right"></i></button>
-
-            <div id="finderResults" class="finder-results" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Compare Solutions -->
-      <section class="container comparison-section" id="compare">
-        <div class="section-heading">
-          <div class="section-label">MAKE AN INFORMED CHOICE</div>
-          <h2>Compare Flood Solutions</h2>
-          <p>Select up to two solutions to compare their benefits and considerations.</p>
-        </div>
-
-        <div class="compare-options">
-          <label>
-            <input type="checkbox" class="compare-check" value="nature" />
-            Nature-Based Solutions
-          </label>
-
-          <label>
-            <input type="checkbox" class="compare-check" value="drainage" />
-            Drainage & Infrastructure
-          </label>
-
-          <label>
-            <input type="checkbox" class="compare-check" value="homes" />
-            Flood-Resilient Homes
-          </label>
-
-          <label>
-            <input type="checkbox" class="compare-check" value="warning" />
-            Early Warning & Preparedness
-          </label>
-
-          <label>
-            <input type="checkbox" class="compare-check" value="dam" />
-            Dam Safety & Flood Control
-          </label>
-        </div>
-
-        <p class="compare-status" id="compareStatus" aria-live="polite">Select two solutions to compare.</p>
-
-        <div class="table-responsive">
-          <table class="table comparison-table">
-            <thead>
-              <tr>
-                <th>Comparison</th>
-                <th id="compareHeading1">Solution 1</th>
-                <th id="compareHeading2">Solution 2</th>
-              </tr>
-            </thead>
-
-            <tbody id="comparisonBody">
-              <tr>
-                <td>Key benefit</td>
-                <td colspan="2">Select two solutions above.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="stat-note">This comparison is general guidance. The suitability and cost of a solution depend on local conditions and professional assessment.</p>
-      </section>
-
-      <!-- FAQs -->
-      <section class="faq-section">
-        <div class="container">
-          <div class="section-heading">
-            <div class="section-label">LEARN MORE</div>
-            <h2>Frequently Asked Questions</h2>
-            <p>Some common questions about flood prevention and solutions.</p>
-          </div>
-
-          <div class="accordion" id="solutionsFAQ">
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">Can flooding be completely prevented?</button>
-              </h3>
-
-              <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#solutionsFAQ">
-                <div class="accordion-body">
-                  Flooding cannot always be prevented, especially during extreme weather. However, good planning, suitable infrastructure, early warnings and community preparedness can reduce its
-                  impacts.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">Which flood solution is the most effective?</button>
-              </h3>
-
-              <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
-                <div class="accordion-body">
-                  There is no single solution for every location. The best approach depends on the type of flooding, local geography, available resources and the needs of the community.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">How can communities help reduce flood risks?</button>
-              </h3>
-
-              <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
-                <div class="accordion-body">
-                  Communities can keep drainage systems clear, protect natural areas, prepare emergency plans, follow official warnings and support vulnerable neighbours.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">Why are early warning systems important?</button>
-              </h3>
-
-              <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
-                <div class="accordion-body">Early warnings give people time to prepare, protect important belongings and move to safer locations when authorities advise evacuation.</div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFive">Are nature-based solutions enough on their own?</button>
-              </h3>
-
-              <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
-                <div class="accordion-body">
-                  Nature-based solutions are valuable, but they may not be enough for every flood risk. They often work best alongside suitable drainage, infrastructure, planning and preparedness.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Final CTA -->
-      <section class="final-cta">
-        <div class="container">
-          <h2>A safer tomorrow is possible.</h2>
-          <p>Learn the risks. Choose practical solutions. Prepare together.</p>
-          <a href="preparedness_guide.html" class="btn cta-btn"> Explore Preparedness Guide </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="wavesafety-footer pt-5">
-      <div class="container">
-        <div class="row g-4 pb-4">
-          <div class="col-lg-4 col-md-6"><a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3"><img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span></a><p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through reliable information and practical safety guidance.</p><div class="d-flex gap-3 mt-3"><a href="#" class="footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" class="footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" class="footer-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="mailto:info@wavesafety.com" class="footer-social" aria-label="Email"><i class="bi bi-envelope-fill"></i></a></div></div>
-          <div class="col-6 col-lg-2 col-md-3"><h5 class="footer-heading">Explore</h5><ul class="list-unstyled footer-links"><li><a href="index.html">Home</a></li><li><a href="flood_risk.html">Flood Risks</a></li><li><a class="active" href="solutions.html" aria-current="page">Solutions</a></li><li><a href="preparedness_guide.html">Preparedness</a></li><li><a href="lastest_update.html">Updates</a></li></ul></div>
-          <div class="col-6 col-lg-2 col-md-3"><h5 class="footer-heading">About Us</h5><ul class="list-unstyled footer-links"><li><a href="about-us.html">Our Mission</a></li><li><a href="about-us.html#members">Our Team</a></li><li><a href="about-us.html#contact">Contact Us</a></li></ul></div>
-          <div class="col-lg-4 col-md-12"><div class="footer-safety-card p-4 rounded-4 h-100"><i class="bi bi-shield-check safety-icon"></i><h5 class="footer-heading mt-3">Be Ready Before the Flood</h5><p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for emergencies.</p><a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2"></i></a></div></div>
-        </div>
-        <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3"><i class="bi bi-exclamation-triangle-fill reminder-icon"></i><div><h6 class="mb-1">Flood Safety Reminder</h6><p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p></div></div>
-        <div class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p><div class="d-flex flex-wrap gap-3"><a href="about-us.html" class="bottom-link">About Us</a><a href="preparedness_guide.html" class="bottom-link">Safety Guide</a><a href="#" class="bottom-link">Back to Top ↑</a></div></div>
-      </div>
-    </footer>
-
-    <!-- Back to Top -->
-    <button id="backToTop" class="back-to-top" aria-label="Back to top">
-      <i class="bi bi-arrow-up"></i>
+    </div>
+  </nav>
+
+
+  <!-- Mobile navbar  -->
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+
+    <!-- Flood risks shortcut -->
+    <a href="flood_risk.html" class="mobile-nav-item" aria-label="Flood Risks">
+      <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
+      <i class="bi bi-exclamation-triangle"></i>
+    </a>
+
+    <!-- Solutions shortcut -->
+    <a href="solutions.html" class="mobile-nav-item active" aria-current="page" aria-label="Solutions">
+      <span class="active-label" id="mobile_solution">Solutions</span>
+      <i class="bi bi-lightbulb"></i>
+    </a>
+
+    <!-- Home shortcut -->
+    <a href="index.html" class="mobile-nav-item" aria-label="Home">
+      <span class="active-label" id="mobile_home">Home</span>
+      <span class="mobile-icon-circle">
+        <i class="bi bi-house-door-fill"></i>
+      </span>
+    </a>
+
+    <!-- Updates shortcut -->
+    <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
+      <span class="active-label" id="mobile_updates">Preparedness</span>
+      <i class="bi bi-shield-check"></i>
+    </a>
+
+    <!-- Three dots open the sidebar -->
+
+    <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+      aria-controls="mobileSidebar" aria-label="Open menu">
+      <span class="active-label" id="mobile_more">More</span>
+      <i class="bi bi-three-dots-vertical"></i>
     </button>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/navbar.js"></script>
-    <script src="js/solutions.js"></script>
-  </body>
+  </nav>
+
+
+  <!-- mobile sidebar -->
+  <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
+    aria-labelledby="mobileSidebarTitle">
+
+    <!-- Sidebar header -->
+    <div class="offcanvas-header">
+      <a href="index.html" class="sidebar-brand">
+        <img src="image/favicon.png" alt="WaveSafety Logo">
+        <span id="mobileSidebarTitle">WaveSafety</span>
+      </a>
+
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <!-- Sidebar links and account options -->
+    <div class="offcanvas-body">
+
+      <p class="sidebar-label text-center">YOUR ACCOUNT</p>
+      <!-- Shown when the user is logged in -->
+      <div class="dropdown account_menu d-flex justify-content-center w-100" id="mobileLoggedInControls">
+
+        <button class="btn account-trigger dropdown-toggle ms-5" type="button" id="mobile_account_dropdown"
+          data-bs-toggle="dropdown" aria-expanded="false">
+
+          <span class="account-avatar" id="mobileNavbarAvatar">U</span>
+
+          <span class="account-trigger-text">
+            <span class="account-username" id="mobileNavbarUsername">User</span>
+          </span>
+
+        </button>
+
+        <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown "
+          aria-labelledby="mobile_account_dropdown">
+
+          <li class="account-dropdown-heading">
+
+
+
+            <span>
+              <strong id="mobileDropdownUsername">User</strong>
+              <small id="mobileDropdownEmail">user@example.com</small>
+            </span>
+
+          </li>
+
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <button class="dropdown-item" type="button" id="mobileMyProfileButton">
+              <i class="bi bi-person me-2"></i> My Profile
+            </button>
+          </li>
+
+          <li>
+            <button class="dropdown-item" type="button" id="mobile_switch_account_button" data-bs-toggle="modal"
+              data-bs-target="#switch_account_modal">
+              <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+            </button>
+          </li>
+
+          <li>
+            <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
+              <i class="bi bi-box-arrow-right me-2"></i> Log Out
+            </button>
+          </li>
+
+        </ul>
+      </div>
+
+      <hr class="sidebar-divider">
+
+      <p class="sidebar-label">NAVIGATION</p>
+
+      <a href="index.html" class="sidebar-link">
+        <i class="bi bi-house-door"></i> Home
+      </a>
+
+      <a href="flood_risk.html" class="sidebar-link">
+        <i class="bi bi-exclamation-triangle"></i> Flood Risks
+      </a>
+
+      <a href="solutions.html" class="sidebar-link active" aria-current="page">
+        <i class="bi bi-lightbulb"></i> Solutions
+      </a>
+
+      <a href="preparedness_guide.html" class="sidebar-link">
+        <i class="bi bi-shield-check"></i> Preparedness
+      </a>
+
+      <a href="about-us.html" class="sidebar-link">
+        <i class="bi bi-info-circle"></i> About Us
+      </a>
+
+      <hr class="sidebar-divider">
+
+      <p class="sidebar-label">YOUR ACCOUNT</p>
+
+      <button class="sidebar-signup authentication_button" type="button" data-bs-dismiss="offcanvas"
+        data-bs-toggle="modal" data-bs-target="#signupModal">
+        <i class="bi bi-person-plus me-2"></i> Sign Up
+      </button>
+
+      <button class="sidebar-login authentication_button" type="button" data-bs-dismiss="offcanvas"
+        data-bs-toggle="modal" data-bs-target="#loginModal">
+        Log In
+      </button>
+
+
+
+      <!-- Preparedness information card -->
+      <div class="sidebar-tip">
+        <i class="bi bi-shield-check"></i>
+        <h5>Stay flood-ready</h5>
+        <p>Learn how to prepare before a flood happens.</p>
+        <a href="preparedness_guide.html">View safety guide →</a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Sign up modal -->
+  <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-plus"></i>
+            </div>
+
+            <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
+            <p>Create an account to stay informed and prepared.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <form id="signupForm">
+
+            <div class="mb-3">
+              <label for="signupName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="signupName" name="name" placeholder="Enter your full name"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="signupEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="signupPassword" name="password"
+                placeholder="Create a password" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                placeholder="Enter your password again" required>
+            </div>
+
+            <div id="signupMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit" id="create_button">
+              Create Account <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the login modal -->
+            <p class="auth-switch">
+              Already have an account?
+              <button type="button" class="text-button" data-bs-target="#loginModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Log in
+              </button>
+            </p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remaining authentication modals -->
+
+  <!-- Log in modal-->
+  <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
+            <p>Log in to continue with WaveSafety.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="loginForm">
+
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="loginMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the sign-up modal -->
+            <p class="auth-switch">
+              Don't have an account?
+              <button type="button" class="text-button" data-bs-target="#signupModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Sign up
+              </button>
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign in require MODAL -->
+  <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <h2>Sign in require to access this page</h2>
+        </div>
+
+        <div class="modal-footer">
+          <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
+            id="logged_out_controls">
+
+            <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#loginModal">
+              Log In
+            </button>
+
+            <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#signupModal">
+              Sign Up
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Switch Account MODAL-->
+  <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+
+        <div class="modal-header auth-modal-header">
+          <h3>Switch Account</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+
+        <div class="modal-body">
+          <ul id="acc_list_container" class="list-group list-unstyled">
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+
+
+          <button class="btn add_acc_button" type="button" data-bs-toggle="modal" data-bs-target="#swLoginModal">
+            Log In
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Switch Acc LOG-IN MODAL -->
+  <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
+            <p>Log in to add another account.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="swLoginForm">
+
+            <div class="mb-3">
+              <label for="swLoginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="swLoginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="swLoginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="swLoginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="swLoginMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--REPLACE ACCOUNT MODAL -->
+  <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="replaceAccountTitle">
+            Replace an Account
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <p>
+            Your switch account list is full.
+            Choose an account to replace with the new one.
+          </p>
+
+          <form id="replaceAccountForm">
+
+            <div class="mb-3">
+              <label for="replaceAccountSelect" class="form-label">
+                Select an account
+              </label>
+
+              <select id="replaceAccountSelect" class="form-select" required>
+                <option value="">Choose an account</option>
+              </select>
+            </div>
+
+            <div id="replaceAccountMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Replace Account
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- JavaScript -->
+
+
+  <!-- Hero -->
+  <header class="solutions-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span>PREVENTION • PROTECTION • PREPAREDNESS</span>
+      <h1>Building Safer Communities Together</h1>
+      <p>Discover practical ways to reduce flood risks, protect homes and create more resilient communities.</p>
+      <a href="#all-solutions" class="btn primary-btn">Explore Solutions</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Why Solutions Matter -->
+    <section class="container intro-section">
+      <div class="section-label">SOLUTIONS FOR FLOOD RISK REDUCTION</div>
+
+      <h2>Stronger communities begin with <span>smarter solutions.</span></h2>
+
+      <p class="section-description">
+        Floods cannot always be prevented, but their impacts can be reduced. The right combination of prevention,
+        infrastructure and preparedness can help protect people, homes and the environment.
+      </p>
+
+      <div class="row g-3 mt-4">
+        <div class="col-lg-5">
+          <div class="why-card">
+            <div class="why-heading">
+              <i class="bi bi-lightbulb"></i>
+              <h3>Why Solutions Matter</h3>
+            </div>
+
+            <p>Flooding can damage homes, crops, roads and access to clean water. Effective flood solutions help
+              communities reduce these risks and recover more safely.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="statistics-card">
+            <div class="stat-item">
+              <i class="bi bi-people-fill"></i>
+              <h3 data-count-to="2378957" data-count-format="millions">2.4M</h3>
+              <p>People exposed to flooding in Myanmar.</p>
+            </div>
+
+            <div class="stat-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <h3 data-count-to="192" data-count-suffix="/330">192/330</h3>
+              <p>Townships with flooding detected.</p>
+            </div>
+
+            <div class="stat-item">
+              <i class="bi bi-tree-fill"></i>
+              <h3 data-count-to="432127" data-count-suffix=" ha">432,127 ha</h3>
+              <p>Of cropland exposed to flooding.</p>
+            </div>
+          </div>
+          <p class="stat-note mb-0">
+            World Bank satellite analysis, 6–26 September 2024. “Exposed” means located in a mapped flood area; it does
+            not mean confirmed damage.
+            <a href="https://documents1.worldbank.org/curated/en/099061125060524995/pdf/P507337-0e233021-6a0c-45ba-a171-8641c52ae0f2.pdf"
+              target="_blank" rel="noopener noreferrer">Read the analysis</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions -->
+    <section class="container solutions-section" id="all-solutions">
+      <div class="section-heading">
+        <div class="section-label">EXPLORE YOUR OPTIONS</div>
+        <h2>Our Flood Solutions</h2>
+        <p>Explore different ways to reduce flood risks and protect communities.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-area">
+        <button class="filter-btn active" data-filter="all">All Solutions</button>
+        <button class="filter-btn" data-filter="nature">Nature</button>
+        <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+        <button class="filter-btn" data-filter="homes">Homes</button>
+        <button class="filter-btn" data-filter="preparedness">Preparedness</button>
+      </div>
+
+      <div class="solution-list">
+        <!-- Nature-Based Solutions -->
+        <article class="solution-card" data-category="nature" id="nature">
+          <div class="solution-title">
+            <div class="solution-icon brown">
+              <i class="bi bi-tree-fill"></i>
+            </div>
+
+            <div>
+              <h3>Nature-Based Solutions</h3>
+              <p>Let nature help protect the land.</p>
+            </div>
+          </div>
+
+          <div class="solution-content">
+            <img src="image/nature myanmar.jpeg" alt="Forest and natural landscape" />
+
+            <div class="solution-information">
+              <p>Forests, wetlands and mangroves absorb excess water, slow runoff and reduce erosion. They also support
+                biodiversity and help communities become more resilient.</p>
+
+              <div class="benefit-panel">
+                <div>
+                  <h4>Key Benefits</h4>
+                  <ul>
+                    <li>Reduces flood peaks and erosion</li>
+                    <li>Protects biodiversity</li>
+                    <li>Supports livelihoods</li>
+                    <li>Improves water quality</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4>Examples</h4>
+                  <ul>
+                    <li>Reforestation</li>
+                    <li>Wetland restoration</li>
+                    <li>Riverbank vegetation</li>
+                    <li>Mangrove protection</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-footer">
+            <span>
+              <i class="bi bi-tree"></i>
+              Healthier ecosystems. Safer communities. A more resilient future.
+            </span>
+            <i class="bi bi-flower1 footer-icon"></i>
+          </div>
+        </article>
+
+        <!-- Drainage and Infrastructure -->
+        <article class="solution-card" data-category="infrastructure" id="drainage">
+          <div class="solution-title">
+            <div class="solution-icon">
+              <i class="bi bi-water"></i>
+            </div>
+
+            <div>
+              <h3>Drainage & Infrastructure</h3>
+              <p>Help water move, not stay.</p>
+            </div>
+          </div>
+
+          <div class="solution-content">
+            <img src="image/drainage myanmar.png" alt="Water drainage system" />
+
+            <div class="solution-information">
+              <p>Well-maintained drains, canals and culverts keep water flowing safely. Upgrading drainage systems and
+                removing blockages can reduce waterlogging in urban and rural areas.</p>
+
+              <div class="benefit-panel">
+                <div>
+                  <h4>Key Benefits</h4>
+                  <ul>
+                    <li>Reduces waterlogging</li>
+                    <li>Protects infrastructure</li>
+                    <li>Improves public health</li>
+                    <li>Prevents road damage</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4>Key Actions</h4>
+                  <ul>
+                    <li>Clean and maintain drains</li>
+                    <li>Upgrade drainage systems</li>
+                    <li>Plan for proper waste disposal</li>
+                    <li>Inspect canals and culverts</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-footer">
+            <span>
+              <i class="bi bi-droplet"></i>
+              Clearer water flow. Less flooding. Stronger infrastructure.
+            </span>
+            <i class="bi bi-buildings footer-icon"></i>
+          </div>
+        </article>
+
+        <!-- Flood-Resilient Homes -->
+        <article class="solution-card" data-category="homes" id="homes">
+          <div class="solution-title">
+            <div class="solution-icon brown">
+              <i class="bi bi-house-fill"></i>
+            </div>
+
+            <div>
+              <h3>Flood-Resilient Homes</h3>
+              <p>Build safer, stronger spaces.</p>
+            </div>
+          </div>
+
+          <div class="solution-content">
+            <img src="image/long leg.jpg" alt="Elevated flood-resilient house" />
+
+            <div class="solution-information">
+              <p>
+                Using suitable building materials, raising floors and avoiding high-risk areas can help reduce damage to
+                homes and belongings. Flood-resilient designs make communities safer during
+                floods.
+              </p>
+
+              <div class="benefit-panel">
+                <div>
+                  <h4>Key Benefits</h4>
+                  <ul>
+                    <li>Reduces property damage</li>
+                    <li>Protects lives</li>
+                    <li>Keeps families together</li>
+                    <li>Supports long-term recovery</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4>Design Tips</h4>
+                  <ul>
+                    <li>Elevated floors</li>
+                    <li>Flood-resistant materials</li>
+                    <li>Safe electrical systems</li>
+                    <li>Secure foundations</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-footer">
+            <span>
+              <i class="bi bi-house-check"></i>
+              Safer homes. Stronger families. Greater resilience.
+            </span>
+            <i class="bi bi-houses footer-icon"></i>
+          </div>
+        </article>
+
+        <!-- Early Warning and Preparedness -->
+        <article class="solution-card" data-category="preparedness" id="warning">
+          <div class="solution-title">
+            <div class="solution-icon brown">
+              <i class="bi bi-shield-fill-check"></i>
+            </div>
+
+            <div>
+              <h3>Early Warning & Preparedness</h3>
+              <p>Give people time to act.</p>
+            </div>
+          </div>
+
+          <div class="solution-content">
+            <img src="image/early warning.jpeg" alt="Flood monitoring and warning equipment" />
+
+            <div class="solution-information">
+              <p>
+                Timely alerts, clear evacuation plans and emergency supplies help communities make informed decisions
+                before floodwater becomes dangerous. Preparedness saves lives and reduces
+                damage.
+              </p>
+
+              <div class="benefit-panel">
+                <div>
+                  <h4>Key Benefits</h4>
+                  <ul>
+                    <li>Faster response</li>
+                    <li>Less panic and confusion</li>
+                    <li>Lower casualties</li>
+                    <li>Stronger community support</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4>What to Prepare</h4>
+                  <ul>
+                    <li>Emergency kits</li>
+                    <li>Evacuation routes</li>
+                    <li>Family communication plans</li>
+                    <li>Important documents</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-footer">
+            <span>
+              <i class="bi bi-person-check"></i>
+              Be informed. Be prepared. Be safer.
+            </span>
+            <i class="bi bi-shield-check footer-icon"></i>
+          </div>
+        </article>
+
+        <!-- Dam Safety and Flood Control -->
+        <article class="solution-card" data-category="infrastructure" id="dam">
+          <div class="solution-title">
+            <div class="solution-icon brown">
+              <i class="bi bi-shield-fill-check"></i>
+            </div>
+
+            <div>
+              <h3>Dam Safety & Flood Control</h3>
+              <p>Control water. Protect communities.</p>
+            </div>
+          </div>
+
+          <div class="solution-content">
+            <img src="image/myanmar dam.jpg" alt="Dam and water reservoir" />
+
+            <div class="solution-information">
+              <p>
+                Dams and reservoirs can store excess water and regulate their release to help reduce downstream flood
+                risks. Proper maintenance, water-level monitoring and safe spillways are
+                essential to protect nearby communities.
+              </p>
+
+              <div class="benefit-panel">
+                <div>
+                  <h4>Key Benefits</h4>
+                  <ul>
+                    <li>Reduced flood risk</li>
+                    <li>Controlled water releases</li>
+                    <li>Protection for homes and crops</li>
+                    <li>Safer downstream communities</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4>Key Actions</h4>
+                  <ul>
+                    <li>Monitor water levels</li>
+                    <li>Inspect dam structures</li>
+                    <li>Maintain safe spillways</li>
+                    <li>Prepare emergency plans</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-footer">
+            <span>
+              <i class="bi bi-shield-check"></i>
+              Stay informed. Stay prepared. Stay safe.
+            </span>
+            <i class="bi bi-water footer-icon"></i>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Solution Finder -->
+    <section class="finder-section" id="solution-finder">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">FIND WHAT WORKS FOR YOUR AREA</div>
+          <h2>Find the Right Flood Solution</h2>
+          <p>Choose the main problem affecting your area to explore possible solutions.</p>
+        </div>
+
+        <div class="finder-box">
+          <label for="floodProblem"> What is the main flood-related problem in your area? </label>
+
+          <select class="form-select" id="floodProblem">
+            <option value="">Choose a problem</option>
+            <option value="drainage">Frequent flooding and poor drainage</option>
+            <option value="coastal">Coastal flooding and rising water levels</option>
+            <option value="homes">Flood damage to houses</option>
+            <option value="erosion">Riverbank erosion and environmental damage</option>
+            <option value="warning">Lack of flood warnings and preparedness</option>
+            <option value="dam">Dam and reservoir-related flood concerns</option>
+          </select>
+
+          <button class="btn primary-btn mt-3" id="findSolutionBtn">Find Solutions <i
+              class="bi bi-arrow-right"></i></button>
+
+          <div id="finderResults" class="finder-results" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare Solutions -->
+    <section class="container comparison-section" id="compare">
+      <div class="section-heading">
+        <div class="section-label">MAKE AN INFORMED CHOICE</div>
+        <h2>Compare Flood Solutions</h2>
+        <p>Select up to two solutions to compare their benefits and considerations.</p>
+      </div>
+
+      <div class="compare-options">
+        <label>
+          <input type="checkbox" class="compare-check" value="nature" />
+          Nature-Based Solutions
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="drainage" />
+          Drainage & Infrastructure
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="homes" />
+          Flood-Resilient Homes
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="warning" />
+          Early Warning & Preparedness
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="dam" />
+          Dam Safety & Flood Control
+        </label>
+      </div>
+
+      <p class="compare-status" id="compareStatus" aria-live="polite">Select two solutions to compare.</p>
+
+      <div class="table-responsive">
+        <table class="table comparison-table">
+          <thead>
+            <tr>
+              <th>Comparison</th>
+              <th id="compareHeading1">Solution 1</th>
+              <th id="compareHeading2">Solution 2</th>
+            </tr>
+          </thead>
+
+          <tbody id="comparisonBody">
+            <tr>
+              <td>Key benefit</td>
+              <td colspan="2">Select two solutions above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="stat-note">This comparison is general guidance. The suitability and cost of a solution depend on local
+        conditions and professional assessment.</p>
+    </section>
+
+    <!-- FAQs -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">LEARN MORE</div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Some common questions about flood prevention and solutions.</p>
+        </div>
+
+        <div class="accordion" id="solutionsFAQ">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">Can
+                flooding be completely prevented?</button>
+            </h3>
+
+            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                Flooding cannot always be prevented, especially during extreme weather. However, good planning, suitable
+                infrastructure, early warnings and community preparedness can reduce its
+                impacts.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqTwo">Which flood solution is the most effective?</button>
+            </h3>
+
+            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                There is no single solution for every location. The best approach depends on the type of flooding, local
+                geography, available resources and the needs of the community.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqThree">How can communities help reduce flood risks?</button>
+            </h3>
+
+            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                Communities can keep drainage systems clear, protect natural areas, prepare emergency plans, follow
+                official warnings and support vulnerable neighbours.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqFour">Why are early warning systems important?</button>
+            </h3>
+
+            <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">Early warnings give people time to prepare, protect important belongings and
+                move to safer locations when authorities advise evacuation.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqFive">Are nature-based solutions enough on their own?</button>
+            </h3>
+
+            <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                Nature-based solutions are valuable, but they may not be enough for every flood risk. They often work
+                best alongside suitable drainage, infrastructure, planning and preparedness.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wavesafety-footer pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3">
+            <img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span>
+          </a>
+          <p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through
+            reliable information and practical safety guidance.</p>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">Explore</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="flood_risk.html">Flood Risks</a></li>
+            <li><a href="solutions.html" class="active" aria-current="page">Solutions</a></li>
+            <li><a href="preparedness_guide.html">Preparedness</a></li>
+            <li><a href="lastest_update.html">Updates</a></li>
+            <li><a href="challenges.html">Challenges</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">About Us</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="about-us.html">Our Mission</a></li>
+            <li><a href="about-us.html#members">Our Team</a></li>
+            <li><a href="about-us.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <div class="footer-safety-card p-4 rounded-4 h-100">
+            <i class="bi bi-shield-check safety-icon" aria-hidden="true"></i>
+            <h5 class="footer-heading mt-3">Be Ready Before the Flood</h5>
+            <p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for
+              emergencies.</p>
+            <a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2"
+                aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3">
+        <i class="bi bi-exclamation-triangle-fill reminder-icon" aria-hidden="true"></i>
+        <div>
+          <h6 class="mb-1">Flood Safety Reminder</h6>
+          <p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p>
+        </div>
+      </div>
+      <div
+        class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="about-us.html" class="bottom-link">About Us</a>
+          <a href="preparedness_guide.html" class="bottom-link">Safety Guide</a>
+          <a class="footer-reference-btn"
+            href="https://docs.google.com/document/d/1UxjZ6s8URkUBYP9iRUTLyLZkQuzrWnJSZlZiREyllhM/edit?usp=sharing"
+            target="_blank" rel="noopener noreferrer">References <i class="bi bi-box-arrow-up-right"
+              aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/solutions.js"></script>
+  <script src="js/back_to_top.js"></script>
+</body>
+
 </html>
