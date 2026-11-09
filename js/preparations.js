@@ -25,10 +25,8 @@ let selectedDay = date.getDate();
 
 
 const floodRisks = {
-    "2026-11-03": "low",
-    "2026-11-04": "moderate",
-    "2026-11-05": "high",
 };
+const forecastDetails = {};
 
 
 // flood risk descriptions
@@ -457,8 +455,177 @@ eventTitle.addEventListener("keydown", function (event) {
     }
 
 });
+// Myanmar region coordinates
+
+const regionCoordinates = {
+
+    ayeyarwady: {
+        latitude: 16.7792,
+        longitude: 94.7321
+    },
+
+    yangon: {
+        latitude: 16.8661,
+        longitude: 96.1951
+    },
+
+    rakhine: {
+        latitude: 20.1462,
+        longitude: 92.8984
+    },
+
+    tanintharyi: {
+        latitude: 14.0833,
+        longitude: 98.2000
+    },
+
+    mandalay: {
+        latitude: 21.9588,
+        longitude: 96.0891
+    },
+
+    bago: {
+        latitude: 17.3367,
+        longitude: 96.4797
+    },
+
+    sagaing: {
+        latitude: 21.8787,
+        longitude: 95.9797
+    },
+
+    kachin: {
+        latitude: 25.3833,
+        longitude: 97.4000
+    },
+
+    kayah: {
+        latitude: 19.6667,
+        longitude: 97.2167
+    },
+
+    kayin: {
+        latitude: 16.8500,
+        longitude: 97.6333
+    },
+
+    chin: {
+        latitude: 22.0000,
+        longitude: 93.5000
+    },
+
+    mon: {
+        latitude: 16.5000,
+        longitude: 97.6167
+    },
+
+    shan: {
+        latitude: 21.3000,
+        longitude: 98.0000
+    },
+
+    magway: {
+        latitude: 20.1500,
+        longitude: 94.9500
+    },
+
+    naypyidaw: {
+        latitude: 19.7633,
+        longitude: 96.0785
+    }
+
+};
 
 
+// region dropdown
+
+const regionSelect = document.querySelector("#region");
+
+// Create API endpoint and fetch weather data
+async function getWeatherData() {
+
+    const selectedRegion = regionSelect.value;
+    const coordinates = regionCoordinates[selectedRegion];
+
+    // Create the API URL
+    const API = `https://api.open-meteo.com/v1/forecast?latitude=${coordinates.latitude}&longitude=${coordinates.longitude}&daily=precipitation_sum%2Cprecipitation_probability_max%2Crain_sum%2Cshowers_sum%2Cweather_code%2Ctemperature_2m_max&forecast_days=16&timezone=Asia%2FYangon`;
+
+    // Fetch weather data
+    try {
+        const response = await fetch(API);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch weather data.");
+        }
+
+        const data = await response.json();
+
+        return data.daily;
+
+    } catch (error) {
+        console.log("Weather API error:", error);
+        return null;
+    }
+}
+// Calculate rainfall risk
+function calculateFloodRisk(rainfall, probability) {
+
+    if (rainfall >= 76.2) {
+        return "high";
+    } else if (rainfall >= 25 || (rainfall >= 5 && probability >= 60)) {
+        return "moderate";
+    } else {
+        return "low";
+    }
+
+}
+// Organize future weather data
+async function loadWeatherForecast() {
+
+    const daily = await getWeatherData();
+
+    if (!daily) return;
+
+    // Clear previous forecast data
+    Object.keys(floodRisks).forEach(function(key) {
+        delete floodRisks[key];
+    });
+
+    Object.keys(forecastDetails).forEach(function(key) {
+        delete forecastDetails[key];
+    });
+
+    // Organize weather data by date
+    daily.time.forEach(function(day, index) {
+
+        const rainfall = daily.precipitation_sum[index];
+        const probability = daily.precipitation_probability_max[index];
+
+        if (rainfall === null) return;
+
+        // Calculate rainfall risk
+        const risk = calculateFloodRisk(rainfall, probability || 0);
+
+        floodRisks[day] = risk;
+
+        // Store additional weather information
+        forecastDetails[day] = {
+            rainfall: rainfall,
+            probability: probability,
+            rain: daily.rain_sum[index],
+            showers: daily.showers_sum[index],
+            weatherCode: daily.weather_code[index],
+            temperature: daily.temperature_2m_max[index]
+        };
+
+    });
+
+    // Refresh the calendar
+    updateCalendar();
+}
+regionSelect.addEventListener("change", function() {
+    loadWeatherForecast();
+});
 // display upcoming flood alerts
 
 function renderUpcomingAlerts() {
@@ -1009,3 +1176,4 @@ function initializePage() {
 }
 
 initializePage();
+loadWeatherForecast();
