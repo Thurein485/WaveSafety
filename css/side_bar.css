@@ -24,6 +24,13 @@ body {
     padding: 25px 18px;
     transition: transform 0.3s ease;
     overflow-y: auto;
+    overflow: auto; 
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 /* logo */
