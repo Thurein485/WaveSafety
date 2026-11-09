@@ -550,6 +550,7 @@ body {
 }
 
 .warning-reminder,
+.warning-note,
 .delta-note {
     display: flex;
     align-items: flex-start;
@@ -562,6 +563,7 @@ body {
 }
 
 .warning-reminder > i,
+.warning-note > i,
 .delta-note > i {
     flex-shrink: 0;
     color: #d78a20;
@@ -569,6 +571,20 @@ body {
 }
 
 .warning-reminder p {
+    margin: 0;
+    color: #675638;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.warning-note h4 {
+    margin: 0 0 8px;
+    color: var(--dark-green);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.warning-note p {
     margin: 0;
     color: #675638;
     font-size: 14px;
@@ -707,32 +723,32 @@ body {
     font-size: 25px;
 }
 
-.impact-red {
+.impact-card > i.impact-red {
     background: #ffebeb;
     color: #c84b4b;
 }
 
-.impact-orange {
+.impact-card > i.impact-orange {
     background: #fff0dd;
     color: #d9851c;
 }
 
-.impact-blue {
+.impact-card > i.impact-blue {
     background: #e5f1ff;
     color: #3678b8;
 }
 
-.impact-yellow {
+.impact-card > i.impact-yellow {
     background: #fff7d9;
     color: #b68b0a;
 }
 
-.impact-purple {
+.impact-card > i.impact-purple {
     background: #f0eaff;
     color: #7855ad;
 }
 
-.impact-green {
+.impact-card > i.impact-green {
     background: #e8f3df;
     color: #4d791e;
 }
@@ -799,10 +815,12 @@ body {
     font-size: 23px;
 }
 
-.vulnerable-card > i {
-    flex-shrink: 0;
+.vulnerable-icon > i {
     color: #d9851c;
-    font-size: 25px;
+}
+
+.vulnerable-content {
+    min-width: 0;
 }
 
 .vulnerable-card h3 {

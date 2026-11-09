@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/flood_risk.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/back_to_top.css">
+  <link rel="stylesheet" href="css/back_to_top.css">
 </head>
 
 <body>
@@ -88,11 +88,13 @@
                 <small id="dropdownEmail">user@example.com</small>
               </span>
             </li>
-            <li><hr class="dropdown-divider"></li>
             <li>
-              <button class="dropdown-item" type="button" id="myProfileButton">
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item" href="my_proflie.html">
                 <i class="bi bi-person me-2"></i> My Profile
-              </button>
+              </a>
             </li>
             <li>
               <a class="dropdown-item" href="lastest_update.html">
@@ -100,8 +102,8 @@
               </a>
             </li>
             <li>
-              <button class="dropdown-item" type="button" id="switch_account_button"
-                data-bs-toggle="modal" data-bs-target="#switch_account_modal">
+              <button class="dropdown-item" type="button" id="switch_account_button" data-bs-toggle="modal"
+                data-bs-target="#switch_account_modal">
                 <i class="bi bi-arrow-left-right me-2"></i> Switch Account
               </button>
             </li>
@@ -178,15 +180,17 @@
               <small id="mobileDropdownEmail">user@example.com</small>
             </span>
           </li>
-          <li><hr class="dropdown-divider"></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
           <li>
             <button class="dropdown-item" type="button" id="mobileMyProfileButton">
               <i class="bi bi-person me-2"></i> My Profile
             </button>
           </li>
           <li>
-            <button class="dropdown-item" type="button" id="mobile_switch_account_button"
-              data-bs-toggle="modal" data-bs-target="#switch_account_modal">
+            <button class="dropdown-item" type="button" id="mobile_switch_account_button" data-bs-toggle="modal"
+              data-bs-target="#switch_account_modal">
               <i class="bi bi-arrow-left-right me-2"></i> Switch Account
             </button>
           </li>
@@ -1138,7 +1142,7 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up">
           <article class="impact-card">
-            <i class="bi bi-house-exclamation-fill"></i>
+            <i class="bi bi-house-exclamation-fill impact-red"></i>
             <h3>Damage to Homes</h3>
             <p>
               Floodwater can damage walls, floors, furniture,
@@ -1151,7 +1155,7 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
           <article class="impact-card">
-            <i class="bi bi-heart-pulse"></i>
+            <i class="bi bi-heart-pulse impact-orange"></i>
             <h3>Health Risks</h3>
             <p>
               Contaminated water can spread diseases and cause
@@ -1164,7 +1168,7 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
           <article class="impact-card">
-            <i class="bi bi-currency-exchange"></i>
+            <i class="bi bi-currency-exchange impact-yellow"></i>
             <h3>Economic Losses</h3>
             <p>
               Families and businesses may lose income when
@@ -1177,7 +1181,7 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up">
           <article class="impact-card">
-            <i class="bi bi-signpost-2"></i>
+            <i class="bi bi-signpost-2 impact-blue"></i>
             <h3>Infrastructure Damage</h3>
             <p>
               Floods can damage roads, bridges, drainage
@@ -1190,7 +1194,7 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
           <article class="impact-card">
-            <i class="bi bi-book"></i>
+            <i class="bi bi-book impact-purple"></i>
             <h3>Education Disruption</h3>
             <p>
               Schools may close because of damaged buildings,
@@ -1203,7 +1207,7 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
           <article class="impact-card">
-            <i class="bi bi-tree"></i>
+            <i class="bi bi-tree impact-green"></i>
             <h3>Environmental Damage</h3>
             <p>
               Floods can cause soil erosion, damage habitats,
@@ -1237,80 +1241,92 @@
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up">
           <article class="vulnerable-card">
-            <i class="bi bi-people"></i>
-            <h3>Low-Income Families</h3>
-            <p>
-              Families with limited financial resources may live
-              in flood-prone areas or houses that are difficult
-              to protect. They may also struggle to afford
-              repairs, temporary accommodation and replacement
-              belongings after a flood.
-            </p>
+            <span class="vulnerable-icon"><i class="bi bi-people"></i></span>
+            <div class="vulnerable-content">
+              <h3>Low-Income Families</h3>
+              <p>
+                Families with limited financial resources may live
+                in flood-prone areas or houses that are difficult
+                to protect. They may also struggle to afford
+                repairs, temporary accommodation and replacement
+                belongings after a flood.
+              </p>
+            </div>
           </article>
         </div>
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
           <article class="vulnerable-card">
-            <i class="bi bi-person-wheelchair"></i>
-            <h3>People with Disabilities</h3>
-            <p>
-              People with mobility, sensory or other disabilities
-              may face barriers when receiving warnings,
-              accessing transport or reaching evacuation
-              locations without suitable assistance.
-            </p>
+            <span class="vulnerable-icon"><i class="bi bi-person-wheelchair"></i></span>
+            <div class="vulnerable-content">
+              <h3>People with Disabilities</h3>
+              <p>
+                People with mobility, sensory or other disabilities
+                may face barriers when receiving warnings,
+                accessing transport or reaching evacuation
+                locations without suitable assistance.
+              </p>
+            </div>
           </article>
         </div>
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
           <article class="vulnerable-card">
-            <i class="bi bi-person-hearts"></i>
-            <h3>Older Adults</h3>
-            <p>
-              Older adults may have health or mobility challenges
-              that make it harder to move quickly, carry
-              emergency supplies or reach safe locations
-              during sudden flooding.
-            </p>
+            <span class="vulnerable-icon"><i class="bi bi-person-hearts"></i></span>
+            <div class="vulnerable-content">
+              <h3>Older Adults</h3>
+              <p>
+                Older adults may have health or mobility challenges
+                that make it harder to move quickly, carry
+                emergency supplies or reach safe locations
+                during sudden flooding.
+              </p>
+            </div>
           </article>
         </div>
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up">
           <article class="vulnerable-card">
-            <i class="bi bi-emoji-smile"></i>
-            <h3>Children</h3>
-            <p>
-              Children may not recognise flood dangers or know
-              how to respond to warnings. They depend on adults
-              for supervision, safe evacuation and access
-              to essential supplies.
-            </p>
+            <span class="vulnerable-icon"><i class="bi bi-emoji-smile"></i></span>
+            <div class="vulnerable-content">
+              <h3>Children</h3>
+              <p>
+                Children may not recognise flood dangers or know
+                how to respond to warnings. They depend on adults
+                for supervision, safe evacuation and access
+                to essential supplies.
+              </p>
+            </div>
           </article>
         </div>
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
           <article class="vulnerable-card">
-            <i class="bi bi-heart-pulse"></i>
-            <h3>People with Health Conditions</h3>
-            <p>
-              People who need regular medication, medical
-              equipment or ongoing treatment may experience
-              additional risks when healthcare facilities
-              and transportation are disrupted.
-            </p>
+            <span class="vulnerable-icon"><i class="bi bi-heart-pulse"></i></span>
+            <div class="vulnerable-content">
+              <h3>People with Health Conditions</h3>
+              <p>
+                People who need regular medication, medical
+                equipment or ongoing treatment may experience
+                additional risks when healthcare facilities
+                and transportation are disrupted.
+              </p>
+            </div>
           </article>
         </div>
 
         <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
           <article class="vulnerable-card">
-            <i class="bi bi-house"></i>
-            <h3>People in Flood-Prone Areas</h3>
-            <p>
-              Communities near rivers, coastlines and low-lying
-              land may face repeated flooding. Families may have
-              fewer options for evacuation, temporary shelter,
-              repairs and replacing damaged belongings.
-            </p>
+            <span class="vulnerable-icon"><i class="bi bi-house"></i></span>
+            <div class="vulnerable-content">
+              <h3>People in Flood-Prone Areas</h3>
+              <p>
+                Communities near rivers, coastlines and low-lying
+                land may face repeated flooding. Families may have
+                fewer options for evacuation, temporary shelter,
+                repairs and replacing damaged belongings.
+              </p>
+            </div>
           </article>
         </div>
 
@@ -1431,59 +1447,66 @@
       </div>
     </div>
   </section>
-  
-<footer class="wavesafety-footer pt-5">
-  <div class="container">
-    <div class="row g-4 pb-4">
-      <div class="col-lg-4 col-md-6">
-        <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3">
-          <img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span>
-        </a>
-        <p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through reliable information and practical safety guidance.</p>
+
+  <footer class="wavesafety-footer pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3">
+            <img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span>
+          </a>
+          <p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through
+            reliable information and practical safety guidance.</p>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">Explore</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="flood_risk.html" class="active" aria-current="page">Flood Risks</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="preparedness_guide.html">Preparedness</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">About Us</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="about-us.html">Our Mission</a></li>
+            <li><a href="about-us.html#members">Our Team</a></li>
+            <li><a href="about-us.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <div class="footer-safety-card p-4 rounded-4 h-100">
+            <i class="bi bi-shield-check safety-icon" aria-hidden="true"></i>
+            <h5 class="footer-heading mt-3">Be Ready Before the Flood</h5>
+            <p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for
+              emergencies.</p>
+            <a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2"
+                aria-hidden="true"></i></a>
+          </div>
+        </div>
       </div>
-      <div class="col-6 col-lg-2 col-md-3">
-        <h5 class="footer-heading">Explore</h5>
-        <ul class="list-unstyled footer-links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="flood_risk.html" class="active" aria-current="page">Flood Risks</a></li>
-              <li><a href="solutions.html">Solutions</a></li>
-              <li><a href="preparedness_guide.html">Preparedness</a></li>
-        </ul>
+      <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3">
+        <i class="bi bi-exclamation-triangle-fill reminder-icon" aria-hidden="true"></i>
+        <div>
+          <h6 class="mb-1">Flood Safety Reminder</h6>
+          <p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p>
+        </div>
       </div>
-      <div class="col-6 col-lg-2 col-md-3">
-        <h5 class="footer-heading">About Us</h5>
-        <ul class="list-unstyled footer-links">
-          <li><a href="about-us.html">Our Mission</a></li>
-          <li><a href="about-us.html#members">Our Team</a></li>
-          <li><a href="about-us.html#contact">Contact Us</a></li>
-        </ul>
-      </div>
-      <div class="col-lg-4 col-md-12">
-        <div class="footer-safety-card p-4 rounded-4 h-100">
-          <i class="bi bi-shield-check safety-icon" aria-hidden="true"></i>
-          <h5 class="footer-heading mt-3">Be Ready Before the Flood</h5>
-          <p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for emergencies.</p>
-          <a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+      <div
+        class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="about-us.html" class="bottom-link">About Us</a>
+          <a href="preparedness_guide.html" class="bottom-link">Safety Guide</a>
+          <a class="footer-reference-btn"
+            href="https://docs.google.com/document/d/1UxjZ6s8URkUBYP9iRUTLyLZkQuzrWnJSZlZiREyllhM/edit?usp=sharing"
+            target="_blank" rel="noopener noreferrer">References <i class="bi bi-box-arrow-up-right"
+              aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
-    <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3">
-      <i class="bi bi-exclamation-triangle-fill reminder-icon" aria-hidden="true"></i>
-      <div>
-        <h6 class="mb-1">Flood Safety Reminder</h6>
-        <p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p>
-      </div>
-    </div>
-    <div class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-      <p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p>
-      <div class="d-flex flex-wrap gap-3">
-        <a href="about-us.html" class="bottom-link">About Us</a>
-        <a href="preparedness_guide.html" class="bottom-link">Safety Guide</a>
-        <a class="footer-reference-btn" href="https://docs.google.com/document/d/1UxjZ6s8URkUBYP9iRUTLyLZkQuzrWnJSZlZiREyllhM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">References <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
-      </div>
-    </div>
-  </div>
-</footer>
+  </footer>
 
   <!-- Javascript -->
   <script src="js/navbar.js"></script>
@@ -1502,10 +1525,10 @@
   </script>
 
 
-    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
-        <i class="bi bi-arrow-up" aria-hidden="true"></i>
-    </button>
-    <script src="js/back_to_top.js"></script>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+  <script src="js/back_to_top.js"></script>
 </body>
 
 </html>
