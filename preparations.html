@@ -13,7 +13,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="css/side_bar.css">
     <link rel="stylesheet" href="css/preparations.css">
@@ -258,29 +259,36 @@
                 <div class="section-heading">
                     <div>
                         <span class="section-label">PLAN AHEAD</span>
-                        <h2>Flood Risk Calendar</h2>
+                        <h2>Rainfall Calendar</h2>
                         <p>Check the risk level and organize your upcoming activities.</p>
                     </div>
-                    <div class="region_picker">
-                        <label for="region">Select your region:</label>
+                    <div class="region-picker">
+                        <label for="region">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            Select your region
+                        </label>
 
-                        <select name="region" id="region">
-                            <option value="ayeyarwady">Ayeyarwady</option>
-                            <option value="yangon" selected>Yangon</option>
-                            <option value="rakhine">Rakhine</option>
-                            <option value="tanintharyi">Tanintharyi</option>
-                            <option value="mandalay">Mandalay</option>
-                            <option value="bago">Bago</option>
-                            <option value="sagaing">Sagaing</option>
-                            <option value="kachin">Kachin</option>
-                            <option value="kayah">Kayah</option>
-                            <option value="kayin">Kayin</option>
-                            <option value="chin">Chin</option>
-                            <option value="mon">Mon</option>
-                            <option value="shan">Shan</option>
-                            <option value="magway">Magway</option>
-                            <option value="naypyidaw">Naypyidaw</option>
-                        </select>
+                        <div class="region-select-wrapper">
+                            <select name="region" id="region">
+                                <option value="ayeyarwady">Ayeyarwady Region</option>
+                                <option value="yangon" selected>Yangon Region</option>
+                                <option value="rakhine">Rakhine State</option>
+                                <option value="tanintharyi">Tanintharyi Region</option>
+                                <option value="mandalay">Mandalay Region</option>
+                                <option value="bago">Bago Region</option>
+                                <option value="sagaing">Sagaing Region</option>
+                                <option value="kachin">Kachin State</option>
+                                <option value="kayah">Kayah State</option>
+                                <option value="kayin">Kayin State</option>
+                                <option value="chin">Chin State</option>
+                                <option value="mon">Mon State</option>
+                                <option value="shan">Shan State</option>
+                                <option value="magway">Magway Region</option>
+                                <option value="naypyidaw">Naypyidaw Union Territory</option>
+                            </select>
+
+                            <i class="bi bi-chevron-down select-arrow"></i>
+                        </div>
                     </div>
 
                     <span class="calendar-tag">

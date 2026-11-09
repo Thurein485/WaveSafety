@@ -275,6 +275,80 @@ button {
     margin-top: 60px;
 }
 
+/* region picker */
+.region-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+}
+
+.region-picker label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #536344;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.region-picker label i {
+    color: #e87500;
+    font-size: 14px;
+}
+
+.region-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.region-select-wrapper select {
+    width: 100%;
+    height: 43px;
+    padding: 0 40px 0 13px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #dce5d2;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #2a4700;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.region-select-wrapper select:hover {
+    border-color: #91a66d;
+    background: #fbfcf9;
+}
+
+.region-select-wrapper select:focus {
+    border-color: #64842e;
+    box-shadow: 0 0 0 3px rgba(100,132,46,0.12);
+}
+
+.region-select-wrapper select option {
+    padding: 10px;
+    background: #ffffff;
+    color: #34422a;
+    font-size: 12px;
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: #64842e;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+
+
 .calendar-tag,
 .notes-tag {
     padding: 10px 14px;
