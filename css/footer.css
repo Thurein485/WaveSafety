@@ -6,7 +6,7 @@
 }
 
 .wavesafety-footer {
-    background: var(--footer-dark-green);
+    background: linear-gradient(115deg, #1d3300 0%, #294700 65%, #365a08 100%);
     color: var(--footer-cream);
 }
 
@@ -55,6 +55,42 @@
 .footer-links a.active,
 .bottom-link.active {
     color: var(--footer-cream);
+}
+
+.footer-reference-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--footer-cream);
+    border-radius: 7px;
+    background: var(--footer-cream);
+    color: var(--footer-dark-green);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-bottom .d-flex.flex-wrap.gap-3 {
+    align-items: center;
+}
+
+.bottom-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    line-height: 1.4;
+}
+
+.footer-reference-btn:hover,
+.footer-reference-btn:focus-visible {
+    transform: translateY(-1px);
+    background: var(--footer-primary-green);
+    color: #fff;
 }
 
 .footer-links a.active,

@@ -389,12 +389,12 @@ a {
 
 .orange-icon {
     background: #fff0df;
-    color: #d87d18;
+    color: #a9580c;
 }
 
 .yellow-icon {
     background: #fff5c8;
-    color: #9b7900;
+    color: #806200;
 }
 
 .red-icon {
@@ -445,7 +445,7 @@ a {
 }
 
 .action-tag i {
-    color: #789c46;
+    color: #526d2c;
 }
 
 
@@ -520,7 +520,7 @@ a {
 
 .safety-detail-list li i {
     margin-top: 5px;
-    color: #77964d;
+    color: #526d2c;
     font-size: 12px;
 }
 
@@ -540,7 +540,7 @@ a {
 
 .extra-card-tip i {
     margin-top: 3px;
-    color: #d58a24;
+    color: #a85b0c;
 }
 
 
@@ -611,7 +611,7 @@ a {
     flex-shrink: 0;
     border-radius: 11px;
     background: #fff1dc;
-    color: #ce851f;
+    color: #a8640d;
     font-size: 18px;
 }
 
@@ -656,7 +656,7 @@ a {
     flex-shrink: 0;
     border-radius: 14px;
     background: #fff0d3;
-    color: #c77b12;
+    color: #9b5b08;
     font-size: 24px;
 }
 
@@ -816,7 +816,7 @@ a {
 
 .food-supply {
     background: #fff0df;
-    color: #d88b20;
+    color: #a9580c;
 }
 
 .medical-supply {
@@ -1172,7 +1172,7 @@ a {
     margin-bottom: 19px;
     border-radius: 13px;
     background: #fff0d9;
-    color: #d58a24;
+    color: #a85b0c;
     font-size: 21px;
 }
 
@@ -1236,7 +1236,7 @@ a {
 
 .quiz-info-tip i {
     margin-top: 2px;
-    color: #719b43;
+    color: #526d2c;
 }
 
 
@@ -1281,7 +1281,7 @@ a {
     flex-shrink: 0;
     border-radius: 16px;
     background: #fff0df;
-    color: #d87d18;
+    color: #a9580c;
     font-size: 25px;
 }
 
@@ -1345,7 +1345,7 @@ a {
 }
 
 .timeline-arrow {
-    color: #a2b18b;
+    color: #617a39;
     font-size: 16px;
     text-align: center;
 }
@@ -1364,7 +1364,7 @@ a {
 }
 
 .trapped-bottom i {
-    color: #d98b20;
+    color: #9b5b08;
 }
 
 

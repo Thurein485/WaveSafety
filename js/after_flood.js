@@ -37,22 +37,22 @@ function updateChecklist() {
     if (completed === 0) {
 
         checklistMessage.innerHTML =
-            '<i class="fa-solid fa-leaf"></i> Every safe step brings you closer to recovery.';
+            '<i class="bi bi-leaf-fill"></i> Every safe step brings you closer to recovery.';
 
     } else if (completed < 4) {
 
         checklistMessage.innerHTML =
-            '<i class="fa-solid fa-seedling"></i> Good start! Keep taking recovery one step at a time.';
+            '<i class="bi bi-flower1"></i> Good start! Keep taking recovery one step at a time.';
 
     } else if (completed < totalTasks) {
 
         checklistMessage.innerHTML =
-            '<i class="fa-solid fa-circle-check"></i> Great progress! You are completing important safety tasks.';
+            '<i class="bi bi-check-circle-fill"></i> Great progress! You are completing important safety tasks.';
 
     } else {
 
         checklistMessage.innerHTML =
-            '<i class="fa-solid fa-trophy"></i> All tasks completed! Great job prioritizing safety.';
+            '<i class="bi bi-trophy-fill"></i> All tasks completed! Great job prioritizing safety.';
     }
 
     localStorage.setItem(

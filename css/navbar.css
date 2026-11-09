@@ -22,9 +22,8 @@
     margin-bottom: 8px;
     border: 1px solid #ffffff20;
     border-radius: 20px;
-    background: linear-gradient(115deg, #1d3300e5 0%, #294700e5 65%, #365a08da 100%);
+    background: linear-gradient(115deg, #1d3300 0%, #294700 65%, #365a08 100%);
     box-shadow: 0 9px 25px #1d330025;
-    backdrop-filter: blur(7px);
 }
 
 .flood-navbar .container-fluid {
@@ -181,6 +180,7 @@
     border-radius: 13px;
     background: #ffffff12;
     color: var(--nav-white);
+    font-family: Arial, sans-serif;
     transition: 0.25s;
 }
 
@@ -223,6 +223,7 @@
     border: 1px solid var(--nav-border-color);
     border-radius: 16px;
     box-shadow: 0 12px 30px #26342120;
+    font-family: Arial, sans-serif;
 }
 
 .account-dropdown-heading {

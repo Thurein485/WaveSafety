@@ -232,7 +232,7 @@ button {
     height: 65px;
     border-radius: 50%;
     background: #f6d65b;
-    color: #e99a32;
+    color: #8f4e0a;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -408,7 +408,7 @@ button {
     justify-content: center;
     background: #eef3e5;
     border-radius: 10px;
-    color: #e99a32;
+    color: #a9580c;
     font-size: 19px;
 }
 
@@ -470,12 +470,12 @@ button {
 }
 
 .orange-icon {
-    color: #df8a23;
+    color: #a9580c;
     background: #fff0dd;
 }
 
 .yellow-icon {
-    color: #b18b0c;
+    color: #806200;
     background: #fff8d9;
 }
 
@@ -558,7 +558,7 @@ button {
     align-items: center;
     justify-content: center;
     background: #fdf0df;
-    color: #e99a32;
+    color: #a9580c;
     border-radius: 12px;
     font-size: 20px;
 }
@@ -612,7 +612,7 @@ button {
     justify-content: center;
     border-radius: 50%;
     background: #ffe6d9;
-    color: #d85a3a;
+    color: #b83b2e;
     font-size: 21px;
 }
 
@@ -823,7 +823,7 @@ button {
     align-items: center;
     justify-content: center;
     background: #fff1df;
-    color: #e99a32;
+    color: #a9580c;
     border-radius: 13px;
     font-size: 21px;
     margin-bottom: 20px;
@@ -864,7 +864,7 @@ button {
 }
 
 .health-warning > i {
-    color: #d88928;
+    color: #9b5b08;
     font-size: 23px;
     margin-top: 2px;
 }
