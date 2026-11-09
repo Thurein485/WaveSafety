@@ -23,7 +23,7 @@ body {
     margin: 0;
     background: #ffffff;
     color: var(--text-dark);
-    font-family: Georgia, serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Hero */
