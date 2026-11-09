@@ -320,3 +320,59 @@ backToTop.addEventListener("click", () => {
     });
 
 });
+
+
+// Animate the sourced flood exposure statistics when they enter the viewport.
+const floodStatCounters = document.querySelectorAll("[data-count-to]");
+const floodStatNumberFormat = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 0
+});
+
+function formatFloodStat(value, element) {
+    const suffix = element.dataset.countSuffix || "";
+
+    if (element.dataset.countFormat === "millions") {
+        return `${(value / 1000000).toFixed(1)}M`;
+    }
+
+    return `${floodStatNumberFormat.format(Math.round(value))}${suffix}`;
+}
+
+function animateFloodStat(element) {
+    const target = Number(element.dataset.countTo);
+
+    if (!Number.isFinite(target) || target < 0) return;
+
+    const duration = 1300;
+    const startTime = performance.now();
+
+    function updateCounter(currentTime) {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+        element.textContent = formatFloodStat(target * easedProgress, element);
+
+        if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+        }
+    }
+
+    requestAnimationFrame(updateCounter);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if ("IntersectionObserver" in window) {
+        const floodStatObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateFloodStat(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.35 });
+
+        floodStatCounters.forEach(counter => floodStatObserver.observe(counter));
+    } else {
+        floodStatCounters.forEach(animateFloodStat);
+    }
+}
