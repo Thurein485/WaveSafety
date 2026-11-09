@@ -284,44 +284,6 @@ function updateComparison() {
 }
 
 
-// Scroll Progress
-
-const scrollProgress = document.getElementById("scrollProgress");
-const backToTop = document.getElementById("backToTop");
-
-window.addEventListener("scroll", () => {
-
-    const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-    const scrollPercentage =
-        scrollableHeight > 0
-            ? (window.scrollY / scrollableHeight) * 100
-            : 0;
-
-    scrollProgress.style.width = scrollPercentage + "%";
-
-    if (window.scrollY > 400) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
-    }
-
-});
-
-
-// Back to Top
-
-backToTop.addEventListener("click", () => {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
-
 // Animate the sourced flood exposure statistics when they enter the viewport.
 const floodStatCounters = document.querySelectorAll("[data-count-to]");
 const floodStatNumberFormat = new Intl.NumberFormat("en-US", {
