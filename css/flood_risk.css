@@ -89,18 +89,6 @@ body {
     color: var(--text-dark);
 }
 
-.risk-hero::after {
-    position: absolute;
-    right: -110px;
-    bottom: -240px;
-    width: 500px;
-    height: 500px;
-    border: 1px solid #2a470012;
-    border-radius: 50%;
-    content: "";
-    pointer-events: none;
-}
-
 .hero-label {
     display: inline-flex;
     align-items: center;
