@@ -1,74 +1,6 @@
 
 /* ==========================================
-   1. REGION COORDINATES
-========================================== */
-
-const regions = {
-    ayeyarwady: {
-        latitude: 16.7792,
-        longitude: 94.7321
-    },
-    yangon: {
-        latitude: 16.8661,
-        longitude: 96.1951
-    },
-    rakhine: {
-        latitude: 20.1462,
-        longitude: 92.8984
-    },
-    tanintharyi: {
-        latitude: 14.0833,
-        longitude: 98.2000
-    },
-    mandalay: {
-        latitude: 21.9588,
-        longitude: 96.0891
-    },
-    bago: {
-        latitude: 17.3367,
-        longitude: 96.4797
-    },
-    sagaing: {
-        latitude: 21.8787,
-        longitude: 95.9797
-    },
-    magway: {
-        latitude: 20.1496,
-        longitude: 94.9325
-    },
-    kachin: {
-        latitude: 25.3833,
-        longitude: 97.4000
-    },
-    kayah: {
-        latitude: 19.6742,
-        longitude: 97.2094
-    },
-    kayin: {
-        latitude: 16.8906,
-        longitude: 97.6333
-    },
-    chin: {
-        latitude: 22.6445,
-        longitude: 93.6167
-    },
-    mon: {
-        latitude: 16.4905,
-        longitude: 97.6283
-    },
-    shan: {
-        latitude: 20.7806,
-        longitude: 97.0372
-    },
-    naypyitaw: {
-        latitude: 19.7450,
-        longitude: 96.1297
-    }
-};
-
-
-/* ==========================================
-   2. HTML ELEMENTS
+    HTML ELEMENTS
 ========================================== */
 
 const regionSelect = document.getElementById("region");
@@ -89,202 +21,157 @@ const rainfallMeterText = document.getElementById("rainfall_meter_text");
    REGION SETTINGS AND LOADING STATE
 ========================================== */
 
-const centralRegions = ["sagaing", "magway"];
-
-let isLoading = false;
+const centralRegions = ["sagaing", "magway", "mandalay","naypyitaw"];
 
 
+const rainfallDataForAllStatesAndRegion = {
+    "yangon": { 
+        "rainfall_24h": 10.499999999999998, 
+        "current_rainfall": 0.1, 
+        "saved_at": "2026-11-11T03:27:05.816Z" 
+    }, 
+    "sagaing": { 
+        "rainfall_24h": 21.2, 
+        "current_rainfall": 0, 
+        "saved_at": "2026-11-11T03:27:07.096Z" 
+    }, "bago": { 
+        "rainfall_24h": 14.799999999999999, 
+        "current_rainfall": 0.2, 
+        "saved_at": "2026-11-11T03:27:06.900Z" 
+
+    }, "magway": { 
+        "rainfall_24h": 33.800000000000004, "current_rainfall": 0.9, "saved_at": "2026-11-11T03:27:07.313Z" 
+    }, "mandalay": { "rainfall_24h": 25.399999999999995, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:06.690Z" 
+
+    }, "tanintharyi": { "rainfall_24h": 0, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:06.304Z" 
+
+    }, "ayeyarwady": { "rainfall_24h": 20.899999999999995, "current_rainfall": 0.1, "saved_at": "2026-11-11T03:27:05.382Z" 
+
+    }, "kachin": { "rainfall_24h": 0, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:07.511Z" 
+
+    }, "kayah": { "rainfall_24h": 52.400000000000006, "current_rainfall": 1.2, "saved_at": "2026-11-11T03:27:07.709Z" 
+
+    }, "kayin": { "rainfall_24h": 1.7, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:07.918Z" 
+
+    }, "chin": { "rainfall_24h": 0.4, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:08.119Z" 
+
+    }, "mon": { "rainfall_24h": 1.2999999999999998, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:08.327Z" 
+
+    }, "rakhine": { "rainfall_24h": 68.6, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:06.080Z" 
+
+    }, "naypyitaw": { "rainfall_24h": 42.099999999999994, "current_rainfall": 0.6, "saved_at": "2026-11-11T03:27:08.728Z" 
+
+    }, "shan": { "rainfall_24h": 75.19999999999999, "current_rainfall": 0.4, "saved_at": "2026-11-11T03:27:08.522Z" } 
+}
 /* ==========================================
    GET RAINFALL DATA
 ========================================== */
 
-async function getRainfallData() {
 
-    // Prevent multiple requests from running at once
-    if (isLoading) {
+function getRainfallData() {
+
+    const selectedRegion = regionSelect.value;
+
+    const rainfallData = rainfallDataForAllStatesAndRegion[selectedRegion];
+
+    if (!rainfallData) {
+        precipitationElement.textContent = "No data available";
+        rainfall24H.textContent = "No data available";
         return;
     }
 
-    isLoading = true;
+    const currentRainfall = rainfallData.current_rainfall;
+    const totalRainfall = rainfallData.rainfall_24h;
+
+    /* ==========================================
+        DISPLAY TOTAL 24-HOUR RAINFALL
+    ========================================== */
+
+    rainfall24H.textContent = totalRainfall.toFixed(1) + " mm";
 
 
-    // Get the selected region's coordinates
-    const selectedRegion = regions[regionSelect.value];
+    /* ==========================================
+        SET THE HEAVY-RAINFALL THRESHOLD
+    ========================================== */
 
-    if (!selectedRegion) {
-        precipitationElement.textContent = "Region not found";
-        refreshButton.disabled = false;
-        isLoading = false;
-        return;
+    let heavyRainfallThreshold;
+
+    if (centralRegions.includes(selectedRegion)) {
+        heavyRainfallThreshold = 1.50 * 25.4;
+    } else {
+        heavyRainfallThreshold = 3.00 * 25.4;
+    }
+
+    rainfallThresholdElement.textContent = (heavyRainfallThreshold / 25.4).toFixed(2) + " inches (" + heavyRainfallThreshold.toFixed(1) + " mm)";
+
+
+    /* ==========================================
+        CALCULATE THE RAINFALL PERCENTAGE
+    ========================================== */
+
+    const percentage = (totalRainfall / heavyRainfallThreshold) * 100;
+
+    const meterPercentage = Math.max(0, Math.min(percentage, 100));
+
+    rainfallMeterFill.style.width = meterPercentage + "%";
+
+    rainfallMeter.setAttribute("aria-valuenow", meterPercentage.toFixed(0));
+
+    rainfallMeterText.textContent =  percentage.toFixed(0) + "% of threshold";
+
+
+    /* ==========================================
+        UPDATE THE FLOOD-RISK STATUS DISPLAY
+    ========================================== */
+
+    const statusCard = document.querySelector(".alert_panel");
+    const statusIcon = statusCard.querySelector(".alert_symbol i");
+
+    if (totalRainfall >= heavyRainfallThreshold) {
+
+        floodRiskDisplay.textContent = "Heavy-rainfall threshold reached";
+
+        riskStatusNote.textContent = "The past 24-hour rainfall has reached or exceeded the regional threshold. Stay informed about official weather warnings.";
+
+        statusCard.classList.remove("below-threshold");
+        statusCard.classList.add("threshold-reached");
+
+        statusIcon.className = "bi bi-exclamation-triangle-fill";
+
+    } else {
+
+        floodRiskDisplay.textContent = "Below heavy-rainfall threshold";
+
+        riskStatusNote.textContent =
+            "This indicator compares past 24-hour rainfall with the heavy-rainfall threshold for the selected region. Reaching the threshold does not necessarily mean flooding will occur.";
+
+        statusCard.classList.remove("threshold-reached");
+        statusCard.classList.add("below-threshold");
+
+        statusIcon.className = "bi bi-shield-check";
+
     }
 
 
-    // Display loading messages
-    precipitationElement.textContent = "Loading...";
-    rainfall24H.textContent = "Loading...";
-    refreshButton.disabled = true;
-
-
     /* ==========================================
-       FETCH WEATHER DATA FROM THE API
+        DISPLAY CURRENT PRECIPITATION AND TIME
     ========================================== */
 
-    try {
-        const apiUrl = "https://api.open-meteo.com/v1/forecast" +
-            `?latitude=${selectedRegion.latitude}` +
-            `&longitude=${selectedRegion.longitude}` +
-            `&current=precipitation` +
-            `&hourly=precipitation` +
-            `&past_days=1` +
-            `&forecast_days=1` +
-            `&timezone=Asia%2FYangon`;
+    precipitationElement.textContent = currentRainfall + " mm";
 
-        const response = await fetch(apiUrl);
+    updatedTimeElement.textContent = new Date(rainfallData.saved_at).toLocaleString();
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch rainfall data");
-        }
-
-        const data = await response.json();
-
-
-        /* ==========================================
-         FIND THE MOST RECENT 24 HOURS OF RAINFALL
-        ========================================== */
-
-        const currentTime = data.current.time;
-
-        const nextHourIndex = data.hourly.time.findIndex(time => time > currentTime);
-
-        if (nextHourIndex < 24) {
-            throw new Error("Not enough hourly rainfall data");
-        }
-
-        const recentRainfall = data.hourly.precipitation.slice(nextHourIndex - 24, nextHourIndex);
-
-        if (recentRainfall.length !== 24) {
-            throw new Error("Unable to calculate 24-hour rainfall");
-        }
-
-
-        /* ==========================================
-           CALCULATE TOTAL 24-HOUR RAINFALL
-        ========================================== */
-
-        const totalRainfall = recentRainfall.reduce((total, value) => total + value, 0);
-
-        rainfall24H.textContent = totalRainfall.toFixed(1) + " mm";
-
-
-        /* ==========================================
-           SET THE HEAVY-RAINFALL THRESHOLD
-        ========================================== */
-
-        let heavyRainfallThreshold;
-
-        if (centralRegions.includes(regionSelect.value)) {
-            heavyRainfallThreshold = 1.50 * 25.4;
-        } else {
-            heavyRainfallThreshold = 3.00 * 25.4;
-        }
-
-        rainfallThresholdElement.textContent = (heavyRainfallThreshold / 25.4).toFixed(2) + " inches (" + heavyRainfallThreshold.toFixed(1) + " mm)";
-
-
-        /* ==========================================
-           CALCULATE THE RAINFALL PERCENTAGE
-        ========================================== */
-
-        const percentage = (totalRainfall / heavyRainfallThreshold) * 100;
-
-        const meterPercentage = Math.max(
-            0,
-            Math.min(percentage, 100)
-        );
-
-        rainfallMeterFill.style.width = meterPercentage + "%";
-        rainfallMeter.setAttribute("aria-valuenow", meterPercentage.toFixed(0));
-
-        rainfallMeterText.textContent = percentage.toFixed(0) + "% of threshold";
-
-
-        /* ==========================================
-           UPDATE THE FLOOD-RISK STATUS DISPLAY
-        ========================================== */
-
-        const statusCard = document.querySelector(".alert_panel");
-        const statusIcon = statusCard.querySelector(".alert_symbol i");
-
-        if (totalRainfall >= heavyRainfallThreshold) {
-            floodRiskDisplay.textContent = "Heavy-rainfall threshold reached";
-
-            riskStatusNote.textContent = "The past 24-hour rainfall has reached or exceeded the regional threshold. Stay informed about official weather warnings.";
-
-            statusCard.classList.remove("below-threshold");
-            statusCard.classList.add("threshold-reached");
-            statusIcon.className = "bi bi-exclamation-triangle-fill";
-
-        } else {
-            floodRiskDisplay.textContent = "Below heavy-rainfall threshold";
-
-            riskStatusNote.textContent = "This indicator compares past 24-hour rainfall with the heavy-rainfall threshold for the selected region. Reaching the threshold does not necessarily mean flooding will occur.";
-
-            statusCard.classList.remove("threshold-reached");
-            statusCard.classList.add("below-threshold");
-            statusIcon.className = "bi bi-shield-check";
-        }
-
-
-        /* ==========================================
-           DISPLAY CURRENT PRECIPITATION AND TIME
-        ========================================== */
-
-        const precipitation = data.current.precipitation;
-        precipitationElement.textContent = precipitation + " mm";
-
-        updatedTimeElement.textContent =
-            new Date().toLocaleString();
-
-
-    /* ==========================================
-        HANDLE ERRORS
-    ========================================== */
-
-    } catch (error) {
-        console.error(error);
-        precipitationElement.textContent = "Unable to load rainfall data";
-        rainfall24H.textContent = "Unavailable";
-        rainfallMeterText.textContent = "Data unavailable";
-        rainfallThresholdElement.textContent = "Unavailable";
-
-
-    /* ==========================================
-        RESET LOADING STATE
-    ========================================== */
-
-    } finally {
-        refreshButton.disabled = false;
-        isLoading = false;
-    }
 }
 
 
 
 
-// Load rainfall data when the page opens
+
 getRainfallData();
 
-
-// Refresh data when the refresh button is clicked
 refreshButton.addEventListener("click", getRainfallData);
 
-
-// Fetch new data when a different region is selected
 regionSelect.addEventListener("change", getRainfallData);
-
-
-// Automatically refresh data every 10 minutes
-setInterval(getRainfallData, 10 * 60 * 1000);
 
 
 // Flood map
@@ -333,77 +220,6 @@ const region_code_by_name = {
     magway: "MM-03"
 };
 
-async function getRainfallDataForMap(regionName) {
-
-
-
-    // Get the selected region's coordinates
-    const selectedRegion = regions[regionName.toLowerCase().replaceAll(" ", "")];
-
-    if (!selectedRegion) {
-        return;
-    }
-
-    /* ==========================================
-       FETCH WEATHER DATA FROM THE API
-    ========================================== */
-
-    try {
-        const apiUrl = "https://api.open-meteo.com/v1/forecast" +
-            `?latitude=${selectedRegion.latitude}` +
-            `&longitude=${selectedRegion.longitude}` +
-            `&current=precipitation` +
-            `&hourly=precipitation` +
-            `&past_days=1` +
-            `&forecast_days=1` +
-            `&timezone=Asia%2FYangon`;
-
-        const response = await fetch(apiUrl);
-
-        if (!response.ok) {
-            throw new Error("Unable to fetch rainfall data.");
-        }
-
-        const data = await response.json();
-
-        const hourlyTime = data.hourly.time;
-        const hourlyRainfall = data.hourly.precipitation;
-
-        let currentIndex = -1;
-        for (let i = 0; i < hourlyTime.length; i++) {
-
-            if (hourlyTime[i] <= data.current.time) {
-                currentIndex = i;
-            }
-
-
-        }
-
-        if (currentIndex === -1) {
-            return console.log("index error");
-        }
-
-        let startIndex = Math.max(0, currentIndex - 23);
-
-        let totalRainfall = 0;
-
-        for (let i = startIndex; i <= currentIndex; i++) {
-            totalRainfall += hourlyRainfall[i];
-        }
-
-    
-
-        return {
-            region: regionName,
-            rainfall_24h: totalRainfall,
-            current_rainfall: data.current.precipitation
-        };
-
-
-    } catch(error ) {
-        console.log(error)
-    }
-};
 
 function getRainfallStage(rainfall) {
 
@@ -434,14 +250,16 @@ fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
         }
 
         // Click a region
-        region.addEventListener("click", async function () {
+        region.addEventListener("click", function () {
 
             regionName.textContent = region_codes[code];
 
             regionRisk.textContent = "Loading rainfall data...";
             regionRainfall.textContent = "";
 
-            const rainfallData = await getRainfallDataForMap(region_codes[code]);
+            const regionKey = region_codes[code].toLowerCase().replaceAll(" ", "");
+
+            const rainfallData = rainfallDataForAllStatesAndRegion[regionKey];
 
             if (rainfallData) {
 
@@ -466,6 +284,8 @@ fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
 
                 regionRisk.textContent = "Rainfall stage: " + rainfallStage;
 
+                region.classList.remove("low", "moderate", "high", "very_high");
+
                 region.classList.add(rainfallStage.toLowerCase().replace(" ", "_"));
 
             } else {
@@ -478,11 +298,11 @@ fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
         });
 
         // Automatically load rainfall and colour the region
-        getRainfallDataForMap(region_codes[code]).then(rainfallData => {
+        const regionKey = region_codes[code].toLowerCase().replaceAll(" ", "");
 
-            if (!rainfallData) {
-                return;
-            }
+        const rainfallData = rainfallDataForAllStatesAndRegion[regionKey];
+
+        if (rainfallData) {
 
             const rainfallStage = getRainfallStage(rainfallData.rainfall_24h);
 
@@ -490,10 +310,9 @@ fetch("image/myanmar.svg").then(response => response.text()).then(svg_text => {
 
             region.classList.add(rainfallStage);
 
-        });
+        }
 
     }
 
-}).catch(error => {
-    console.log("Unable to load Myanmar map:", error);
 });
+ 
