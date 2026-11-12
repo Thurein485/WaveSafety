@@ -600,8 +600,8 @@
 }
 
 .mobile-nav-item.active {
-    background: #ffffff17;
-    color: white;
+    background: var(--nav-orange);
+    color: var(--nav-dark-green);
 }
 
 .mobile-nav-item:active {
@@ -609,8 +609,8 @@
 }
 
 .mobile-nav-item.active .mobile-icon-circle {
-    background: var(--nav-orange);
-    color: var(--nav-dark-green);
+    background: transparent;
+    color: inherit;
 }
 
 .mobile-icon-circle {
@@ -643,10 +643,6 @@
 
 .mobile-bottom-nav .active-label {
     display: none;
-}
-
-.mobile-bottom-nav .mobile-nav-item.active .active-label {
-    display: block;
 }
 
 /* mobile sidebar - unchanged */

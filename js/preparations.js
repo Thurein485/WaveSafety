@@ -15,6 +15,7 @@ const riskDescription = document.querySelector("#riskDescription");
 const eventTitle = document.querySelector("#eventTitle");
 const addEvent = document.querySelector("#addEvent");
 const eventList = document.querySelector("#eventList");
+const regionSelect = document.getElementById("region");
 
 let date = new Date();
 let month = date.getMonth();
@@ -34,22 +35,26 @@ const forecastDetails = {};
 const riskInformation = {
     low: {
         title: "Low Risk",
-        badge: "low-badge"
+        badge: "low-badge",
+        description: "Low rainfall is expected. Continue monitoring weather updates."
     },
 
     moderate: {
         title: "Moderate Risk",
-        badge: "moderate-badge"
+        badge: "moderate-badge",
+        description: "Moderate rainfall is expected. Stay alert and prepare for possible flooding."
     },
 
     high: {
         title: "High Risk",
-        badge: "high-badge"
+        badge: "high-badge",
+        description: "Heavy rainfall is expected. Follow safety updates and prepare for possible flooding."
     },
 
     none: {
         title: "No Forecast Data",
-        badge: "no-data-badge"
+        badge: "no-data-badge",
+        description: "No weather forecast is available for this date."
     }
 };
 
@@ -455,118 +460,7 @@ eventTitle.addEventListener("keydown", function (event) {
     }
 
 });
-// Myanmar region coordinates
 
-const regionCoordinates = {
-
-    ayeyarwady: {
-        latitude: 16.7792,
-        longitude: 94.7321
-    },
-
-    yangon: {
-        latitude: 16.8661,
-        longitude: 96.1951
-    },
-
-    rakhine: {
-        latitude: 20.1462,
-        longitude: 92.8984
-    },
-
-    tanintharyi: {
-        latitude: 14.0833,
-        longitude: 98.2000
-    },
-
-    mandalay: {
-        latitude: 21.9588,
-        longitude: 96.0891
-    },
-
-    bago: {
-        latitude: 17.3367,
-        longitude: 96.4797
-    },
-
-    sagaing: {
-        latitude: 21.8787,
-        longitude: 95.9797
-    },
-
-    kachin: {
-        latitude: 25.3833,
-        longitude: 97.4000
-    },
-
-    kayah: {
-        latitude: 19.6667,
-        longitude: 97.2167
-    },
-
-    kayin: {
-        latitude: 16.8500,
-        longitude: 97.6333
-    },
-
-    chin: {
-        latitude: 22.0000,
-        longitude: 93.5000
-    },
-
-    mon: {
-        latitude: 16.5000,
-        longitude: 97.6167
-    },
-
-    shan: {
-        latitude: 21.3000,
-        longitude: 98.0000
-    },
-
-    magway: {
-        latitude: 20.1500,
-        longitude: 94.9500
-    },
-
-    naypyidaw: {
-        latitude: 19.7633,
-        longitude: 96.0785
-    }
-
-};
-
-
-// region dropdown
-
-const regionSelect = document.querySelector("#region");
-
-// Create API endpoint and fetch weather data
-async function getWeatherData() {
-
-    const selectedRegion = regionSelect.value;
-    const coordinates = regionCoordinates[selectedRegion];
-
-    // Create the API URL
-    const API = `https://api.open-meteo.com/v1/forecast?latitude=${coordinates.latitude}&longitude=${coordinates.longitude}&daily=precipitation_sum%2Cprecipitation_probability_max%2Crain_sum%2Cshowers_sum%2Cweather_code%2Ctemperature_2m_max&forecast_days=16&timezone=Asia%2FYangon`;
-
-    // Fetch weather data
-    try {
-        const response = await fetch(API);
-
-        if (!response.ok) {
-            throw new Error("Failed to fetch weather data.");
-        }
-
-        const data = await response.json();
-
-        return data.daily;
-
-    } catch (error) {
-        console.log("Weather API error:", error);
-        return null;
-    }
-}
 // Calculate rainfall risk
 function calculateFloodRisk(rainfall, probability) {
 
@@ -577,14 +471,36 @@ function calculateFloodRisk(rainfall, probability) {
     } else {
         return "low";
     }
-
 }
+const savedCalendarData = {
+    "yangon":{
+        "time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],
+        "precipitation_sum":[0.3,0.1,0.4,0.3,0.9,11.5,2.2,0.7,0.6,0,0,0,0,0,0,0],"precipitation_probability_max":[81,6,24,27,44,65,61,43,29,31,25,12,6,16,12,19],"rain_sum":[0.3,0.1,0.4,0.3,0.3,3.1,0.8,0.6,0.6,0,0,0,0,0,0,0],
+        "showers_sum":[0,0,0,0,0.6,8.4,1.4,0.1,0,0,0,0,0,0,0,0],"weather_code":[51,51,51,51,51,95,51,51,51,0,3,3,3,3,3,3],"temperature_2m_max":[30.3,30.8,31.4,31.4,31,30.9,31.1,31.9,32.2,32.4,32.3,33.2,32.7,33,32.9,27.9],
+        "saved_at":"2026-11-12T13:20:50.691Z"
+    },
+    "ayeyarwady":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[0.2,0,0,0,4.2,15.6,4.2,2.4,0.6,0,0,0,0,0,0,0],"precipitation_probability_max":[61,8,0,10,49,73,63,57,51,27,16,20,14,10,8,19],"rain_sum":[0.2,0,0,0,4.2,1.5,4.2,0.6,0.6,0,0,0,0,0,0,0],"showers_sum":[0,0,0,0,0,14.1,0,1.8,0,0,0,0,0,0,0,0],"weather_code":[51,3,3,3,55,96,53,51,51,1,3,2,3,3,3,3],"temperature_2m_max":[29.6,30.4,30.6,31.2,30.7,30.6,29.9,31.3,31.5,31.5,31.4,31.6,31.6,31.1,30.7,25.9],"saved_at":"2026-11-12T13:20:50.432Z"},
+    "rakhine":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[2.7,0,0,0,0,0.3,0.9,0,0,0,0,0,0,0,0,0.6],"precipitation_probability_max":[80,0,0,0,6,29,35,22,47,27,11,8,0,0,0,9],"rain_sum":[2.1,0,0,0,0,0,0.9,0,0,0,0,0,0,0,0,0],"showers_sum":[0.6,0,0,0,0,0.3,0,0,0,0,0,0,0,0,0,0.6],"weather_code":[53,0,0,3,3,51,51,3,3,3,0,0,3,3,3,51],"temperature_2m_max":[26.8,29.6,29.6,29.9,29,28.3,26.7,29.5,31.1,30.9,30.5,30.5,29.4,29.1,27.5,28.4],"saved_at":"2026-11-12T13:20:50.932Z"},
+    "tanintharyi":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[0,0,6.4,10.5,10.3,14.4,4.2,0,0,0,0,3.5,12.1,3.6,2.9,0.1],"precipitation_probability_max":[6,49,96,91,88,92,98,43,25,16,12,33,51,61,63,39],"rain_sum":[0,0,3.9,4.3,2.1,2.4,1.2,0,0,0,0,1.1,3.7,1.8,1.7,0.1],"showers_sum":[0,0,2.5,6.2,8.2,12,3,0,0,0,0,2.4,8.4,1.8,1.2,0],"weather_code":[3,3,80,95,80,96,53,0,0,3,3,53,95,53,51,51],"temperature_2m_max":[31.8,33.1,32.2,30.9,30.9,32.6,32.5,32.2,33.1,33.1,33.2,33.5,30.9,31.4,31.5,29.5],"saved_at":"2026-11-12T13:20:51.170Z"},
+    "mandalay":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[3.7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.2],"precipitation_probability_max":[55,0,0,0,2,14,21,19,12,14,8,6,9,8,2,13],"rain_sum":[0.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"showers_sum":[2.8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.2],"weather_code":[80,45,45,2,3,3,3,3,3,3,3,0,0,2,2,51],"temperature_2m_max":[25.4,27.7,27.8,28.1,28.6,25.7,26,27.9,28.5,27.7,30,29.9,30,29.6,29.3,27.8],"saved_at":"2026-11-12T13:20:51.400Z"},
+    "bago":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[0.1,0,0,0.3,0.3,6.6,1.2,2.8,0.2,0,0,0,0,0,0,0.15],"precipitation_probability_max":[83,0,2,12,32,53,51,51,24,16,6,10,2,2,10,19],"rain_sum":[0.1,0,0,0.3,0.3,3.3,0.6,1.6,0.2,0,0,0,0,0,0,0.15],"showers_sum":[0,0,0,0,0,3.3,0.6,1.2,0,0,0,0,0,0,0,0],"weather_code":[51,2,3,51,51,95,51,51,51,0,3,3,3,3,3,3],"temperature_2m_max":[30.2,31,31.7,31.8,32.1,32.2,31.9,32.6,32.5,32.7,32.6,33.3,32.7,32.5,32.4,29.6],"saved_at":"2026-11-12T13:20:51.630Z"},
+    "sagaing":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[2.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"precipitation_probability_max":[55,0,0,0,2,14,21,19,12,14,8,6,9,8,2,13],"rain_sum":[1.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"showers_sum":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"weather_code":[53,3,3,45,3,3,3,45,3,3,3,1,0,1,1,45],"temperature_2m_max":[25.7,27.6,27.7,28.3,28.8,26,26.3,28,28.8,27.9,29.9,29.9,29.7,29.6,29.4,27.6],"saved_at":"2026-11-12T13:20:51.861Z"},
+    "kachin":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[7.8,0,0,0,0,0,0,0,0,0,0,8.4,0,0.6,2.7,0.3],"precipitation_probability_max":[92,2,0,2,2,4,11,12,24,27,14,25,11,6,4,2],"rain_sum":[1.4,0,0,0,0,0,0,0,0,0,0,2.4,0,0,2.2,0.2],"showers_sum":[6.4,0,0,0,0,0,0,0,0,0,0,6,0,0.6,0.5,0.1],"weather_code":[95,45,0,0,45,3,3,45,45,3,3,55,45,51,51,51],"temperature_2m_max":[23.6,25.1,25.7,25.9,26.1,26.6,27.4,27.1,26.2,27.1,27.4,26.4,26.9,26.5,26.4,28.1],"saved_at":"2026-11-12T13:20:52.098Z"},
+    "kayah":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[10.4,1.2,0.7,0,0,0,0,1.2,3.6,0.6,0,0,0,0,0,6.8],"precipitation_probability_max":[100,35,37,6,6,26,35,69,71,35,27,18,12,4,12,40],"rain_sum":[1,1.1,0.6,0,0,0,0,0.6,0.6,0.6,0,0,0,0,0,0],"showers_sum":[9.4,0.1,0.1,0,0,0,0,0.6,3,0,0,0,0,0,0,6.8],"weather_code":[81,53,51,45,45,45,3,51,53,51,45,45,2,1,45,55],"temperature_2m_max":[20.6,23.7,25.5,27.2,26,26.1,25.6,27,26.1,26.1,27.3,27.7,27.6,27.4,27.5,23.5],"saved_at":"2026-11-12T13:20:52.375Z"},
+    "kayin":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[1.9,0,0,0.8,2.1,9.9,10.3,3.5,0,0,0,0,0,0,0,0],"precipitation_probability_max":[35,0,6,39,33,38,71,37,14,14,4,4,5,10,14,26],"rain_sum":[1.9,0,0,0.8,1.8,3.9,3.2,0.4,0,0,0,0,0,0,0,0],"showers_sum":[0,0,0,0,0.3,6,7.1,3.1,0,0,0,0,0,0,0,0],"weather_code":[53,3,3,51,53,95,55,55,45,1,3,3,3,3,3,45],"temperature_2m_max":[31.5,31.9,32.8,32.5,32.1,33,32.8,33.1,33,33.1,33.3,33.5,33.4,33,32.8,28.7],"saved_at":"2026-11-12T13:20:52.605Z"},
+    "chin":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[3.3,0,0,0,0,0,5.6,3.4,2.1,1.7,2.5,0,0,0,0,0],"precipitation_probability_max":[86,4,0,0,4,31,69,55,68,47,24,10,0,0,0,26],"rain_sum":[1.4,0,0,0,0,0,5.6,3.4,0.9,1.7,1.3,0,0,0,0,0],"showers_sum":[1.9,0,0,0,0,0,0,0,1.2,0,1.2,0,0,0,0,0],"weather_code":[53,45,45,3,3,45,53,51,51,51,51,0,0,45,1,0],"temperature_2m_max":[17.3,19.3,18.7,19.6,20.6,19.9,16,18.3,19.5,19.8,19.5,20.4,19.7,19.9,20.8,19.8],"saved_at":"2026-11-12T13:20:52.833Z"},
+    "mon":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[0,0,0.1,2.2,6.9,15.1,6.5,0.6,0,0,0,0,0,1.2,0,1.8],"precipitation_probability_max":[41,0,20,50,59,59,63,39,18,22,18,12,18,12,22,38],"rain_sum":[0,0,0.1,1.8,2.4,4.3,2.7,0.2,0,0,0,0,0,1.2,0,0],"showers_sum":[0,0,0,0.4,4.5,10.8,3.8,0.4,0,0,0,0,0,0,0,1.8],"weather_code":[3,3,51,53,95,95,53,53,0,2,3,2,45,51,0,53],"temperature_2m_max":[31.2,32.3,32.8,31.9,31.1,32.6,33.2,33,33.2,32.8,33.4,33.7,33.2,32.7,33.3,29.3],"saved_at":"2026-11-12T13:20:53.070Z"},
+    "shan":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[14.5,0.5,0.1,0,0,0,0,0,3,0.6,0,0,0,0,0,0.9],"precipitation_probability_max":[100,25,24,0,1,19,29,67,73,49,25,16,16,7,16,36],"rain_sum":[6.7,0.1,0.1,0,0,0,0,0,0.6,0.6,0,0,0,0,0,0],"showers_sum":[7.8,0.4,0,0,0,0,0,0,2.4,0,0,0,0,0,0,0.9],"weather_code":[80,51,51,45,45,3,3,3,53,51,45,0,45,45,2,51],"temperature_2m_max":[16.8,21.8,22.8,24.4,24.2,24.1,24.3,24.8,24.5,24.7,25.3,25.8,25.4,25,24.4,19.8],"saved_at":"2026-11-12T13:20:53.313Z"},
+    "magway":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[25.8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.2],"precipitation_probability_max":[100,0,0,2,2,23,24,14,14,6,6,4,4,2,2,10],"rain_sum":[4.8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"showers_sum":[21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.2],"weather_code":[82,3,0,45,45,3,3,3,3,3,1,45,45,45,3,51],"temperature_2m_max":[25,28.3,28.2,29.2,29.2,29.4,27.8,29.6,29.4,29.1,30,30.6,29.8,29.5,28.8,26.8],"saved_at":"2026-11-12T13:20:53.551Z"},
+    "naypyidaw":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[5.7,0,0,0,0,0,0,0,1.2,0,0,0,0,0,0,7.2],"precipitation_probability_max":[86,14,0,0,8,16,20,20,24,29,14,12,2,0,2,19],"rain_sum":[1.8,0,0,0,0,0,0,0,0.6,0,0,0,0,0,0,0],"showers_sum":[3.9,0,0,0,0,0,0,0,0.6,0,0,0,0,0,0,7.2],"weather_code":[80,2,0,45,45,3,3,3,51,3,0,0,0,1,2,55],"temperature_2m_max":[25.4,28.3,29.1,29.3,30.1,29.7,29.1,30.5,30.7,29.7,30.8,31.2,30.8,30.2,29.8,27.1],"saved_at":"2026-11-12T13:20:53.780Z"}
+};
 // Organize future weather data
-async function loadWeatherForecast() {
+function loadWeatherForecast() {
 
-    const daily = await getWeatherData();
+    // Get selected region's data from the object
+    const selectedRegion = regionSelect.value.toLowerCase();
 
-    if (!daily) return;
+    const daily = savedCalendarData[selectedRegion];
 
     // Clear previous forecast data
     Object.keys(floodRisks).forEach(function(key) {
@@ -594,6 +510,13 @@ async function loadWeatherForecast() {
     Object.keys(forecastDetails).forEach(function(key) {
         delete forecastDetails[key];
     });
+
+    // Check whether forecast data exists
+    if (!daily) {
+        console.log("No saved forecast for:", selectedRegion);
+        updateCalendar();
+        return;
+    }
 
     // Organize weather data by date
     daily.time.forEach(function(day, index) {
