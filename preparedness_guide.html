@@ -621,84 +621,112 @@
 
 
 
-    <!-- JavaScript -->
-
-
-    <!-- hero -->
+       <!-- hero -->
     <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <p class="hero-label">
-                    <i class="bi bi-shield-lock-fill"></i>
-                    WAVESAFETY PREPAREDNESS GUIDE
+
+        <div class="hero-inner">
+
+            <!-- top label -->
+            <div class="hero-top">
+                <div class="hero-label">
+                    <i class="bi bi-shield-check"></i>
+                    FLOOD PREPAREDNESS GUIDE
+                </div>
+
+                <span class="hero-brand">WAVESAFETY</span>
+            </div>
+
+            <!-- main heading -->
+            <div class="hero-main">
+
+                <p class="hero-overline">
+                    PREPARATION STARTS WITH YOU
                 </p>
 
-                <h1>Be prepared.<br>Stay <span>safe.</span></h1>
+                <h1>
+                    Floods don't wait.<br>
+                    Neither should <span>you.</span>
+                </h1>
 
                 <p class="hero-description">
-                    Floods can happen quickly. Prepare your home, pack
-                    essential supplies, and make a plan with your family
-                    before flooding begins.
+                    Prepare your home, gather essential supplies,
+                    and create a family emergency plan before
+                    flooding begins.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#preparation" class="hero-button">
+                    <a href="#preparation" class="hero-primary">
                         Start preparing
-                        <i class="bi bi-arrow-right"></i>
+                        <i class="bi bi-arrow-up-right"></i>
                     </a>
-                    <a href="#checklist" class="hero-link">View checklist</a>
+
+                    <a href="#checklist" class="hero-secondary">
+                        <i class="bi bi-list-check"></i>
+                        View checklist
+                    </a>
                 </div>
 
-                <div class="hero-note">
-                    <i class="bi bi-check-circle-fill"></i>
-                    A little preparation can make a big difference.
-                </div>
             </div>
 
-            <!-- live preparedness dashboard -->
-            <div class="live-dashboard">
-                <div class="live-dashboard-header">
-                    <div class="live-dashboard-icon">
-                        <i class="bi bi-clock-fill"></i>
+            <!-- horizontal information strip -->
+            <div class="hero-info">
+
+                <!-- live clock -->
+                <div class="hero-clock">
+                    <div class="info-icon">
+                        <i class="bi bi-clock"></i>
                     </div>
+
                     <div>
-                        <p class="dashboard-label">WAVESAFETY • LIVE DASHBOARD</p>
-                        <h2>Your safety, at a glance.</h2>
+                        <span class="info-label">LOCAL TIME</span>
+                        <h3 id="live-time">00:00:00</h3>
+                        <p id="live-date">Loading date...</p>
                     </div>
-                    <span class="live-badge">
-                        <span class="live-dot"></span> LIVE
-                    </span>
                 </div>
 
-                <div class="dashboard-clock">
-                    <p>CURRENT TIME</p>
-                    <div id="live-time">00:00:00</div>
-                    <div id="live-date">Loading date...</div>
-                </div>
+                <div class="info-divider"></div>
 
-                <div class="dashboard-tip">
-                    <div class="tip-heading">
-                        <i class="bi bi-shield-check"></i>
-                        <span id="tip-number">SAFETY TIP</span>
+                <!-- safety tip -->
+                <div class="hero-tip">
+
+                    <div class="info-icon tip-icon">
+                        <i class="bi bi-lightbulb"></i>
                     </div>
 
-                    <h3 id="tip-title">Keep important documents dry.</h3>
-                    <p id="tip-description">
-                        Store important documents in waterproof bags before flooding begins.
-                    </p>
+                    <div class="tip-text">
+                        <span id="tip-number">SAFETY TIPS</span>
 
-                    <button type="button" id="next-tip">
-                        Next safety tip
+                        <h3 id="tip-title">
+                            Keep important documents dry.
+                        </h3>
+
+                        <p id="tip-description">
+                            Store important documents in waterproof bags.
+                        </p>
+                    </div>
+
+                    <button type="button" id="next-tip" aria-label="Next safety tip">
                         <i class="bi bi-arrow-right"></i>
                     </button>
+
                 </div>
 
-                <div class="dashboard-footer">
-                    <i class="bi bi-lightbulb-fill"></i>
-                    Small steps today. Better safety tomorrow.
-                </div>
             </div>
+
+            <!-- bottom message -->
+            <div class="hero-bottom">
+                <span>
+                    <i class="bi bi-shield-fill-check"></i>
+                    A little preparation can make a big difference.
+                </span>
+
+                <span class="hero-bottom-right">
+                    PREPARE TODAY. STAY SAFE TOMORROW.
+                </span>
+            </div>
+
         </div>
+
     </section>
 
     <!-- tab nav bar -->
