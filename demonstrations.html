@@ -622,226 +622,242 @@
 
                             <div class="medicine-cabinet" id="medicine_cabinet">
 
-                                <!-- Cabinet cover -->
-                                <button class="cabinet-cover" id="cabinet_toggle" type="button" aria-expanded="false"
-                                    aria-controls="medicine_inventory">
+                                <!-- Click the white latch to flip open the first-aid case. -->
+                                <div class="medkit-stage">
+                                    <div class="medkit-case" aria-label="Red first-aid case">
+                                        <div class="medkit-base">
+                                            <!-- Opening inventory -->
+                                            <div class="cabinet-content" id="medicine_inventory" aria-hidden="true">
 
-                                    <div class="cabinet-symbol">
-                                        <i class="bi bi-plus-lg"></i>
+                                                <div class="inventory-top">
+                                                    <div>
+                                                        <span>INVENTORY RECORD</span>
+                                                        <h3>Available Medicines</h3>
+                                                    </div>
+
+                                                    <span class="inventory-total">
+                                                        20 ITEMS
+                                                    </span>
+                                                </div>
+
+                                                <!-- Scrollable medicine list -->
+                                                <div class="medicine-scroll">
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">01</span>
+                                                        <div>
+                                                            <h4>Amnacloxa</h4>
+                                                            <p>Used to treat certain bacterial infections.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">02</span>
+                                                        <div>
+                                                            <h4>Cetirizine Tablets</h4>
+                                                            <p>Relieves allergy symptoms, including sneezing, runny nose, itchy eyes
+                                                                and hives.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">03</span>
+                                                        <div>
+                                                            <h4>Metformin Denk 500</h4>
+                                                            <p>Helps manage blood sugar levels in people with type 2 diabetes.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">04</span>
+                                                        <div>
+                                                            <h4>Diclogel (Diclofenac)</h4>
+                                                            <p>Used to relieve muscle and joint pain, sprains and inflammation.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">05</span>
+                                                        <div>
+                                                            <h4>Silverkant</h4>
+                                                            <p>Used to help prevent or treat bacterial infections in certain burns
+                                                                and wounds.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">06</span>
+                                                        <div>
+                                                            <h4>Pai Neo</h4>
+                                                            <p>Used for certain bacterial skin infections, including infected cuts
+                                                                and minor wounds.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">07</span>
+                                                        <div>
+                                                            <h4>Septidine Solution</h4>
+                                                            <p>Used to disinfect skin and help prevent infection in minor wounds.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">08</span>
+                                                        <div>
+                                                            <h4>Amiper-5</h4>
+                                                            <p>Used to treat high blood pressure.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">09</span>
+                                                        <div>
+                                                            <h4>Fungiderm</h4>
+                                                            <p>Used to treat fungal skin infections.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">10</span>
+                                                        <div>
+                                                            <h4>Rhinoplast</h4>
+                                                            <p>Used to support and secure dressings or bandages.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">11</span>
+                                                        <div>
+                                                            <h4>Medicated Cotton</h4>
+                                                            <p>Used for wound care and dressing purposes, depending on its
+                                                                ingredients.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">12</span>
+                                                        <div>
+                                                            <h4>Burplex Tablet</h4>
+                                                            <p>Helps prevent or treat vitamin B deficiencies and supports nerve
+                                                                function and energy metabolism.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">13</span>
+                                                        <div>
+                                                            <h4>Scissors</h4>
+                                                            <p>Used for cutting bandages, gauze and dressing materials.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">14</span>
+                                                        <div>
+                                                            <h4>Cevit Tablet</h4>
+                                                            <p>Vitamin C supplement used to prevent or treat vitamin C deficiency.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">15</span>
+                                                        <div>
+                                                            <h4>Presco</h4>
+                                                            <p>Reportedly contains dextromethorphan, a cough suppressant for dry
+                                                                cough. Verify the ingredient on the packaging.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">16</span>
+                                                        <div>
+                                                            <h4>SKY Spirit</h4>
+                                                            <p>Alcohol-based antiseptic used to clean skin before injections or
+                                                                medical procedures.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">17</span>
+                                                        <div>
+                                                            <h4>Bandages</h4>
+                                                            <p>Used to cover wounds, absorb blood and protect injured areas.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">18</span>
+                                                        <div>
+                                                            <h4>EMPARA Tablet (Paracetamol 500 mg)</h4>
+                                                            <p>Used to relieve mild to moderate pain and reduce fever.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">19</span>
+                                                        <div>
+                                                            <h4>ORS</h4>
+                                                            <p>Oral Rehydration Salts used to replace fluids and electrolytes lost
+                                                                through dehydration.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">20</span>
+                                                        <div>
+                                                            <h4>Royal-D</h4>
+                                                            <p>Check the product packaging to confirm its ingredients and intended
+                                                                use.</p>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- Inventory footer -->
+                                                <div class="inventory-footer">
+                                                    <i class="bi bi-info-circle"></i>
+                                                    <p>
+                                                        Check medicine labels and expiry dates
+                                                        before use. Follow appropriate medical guidance.
+                                                    </p>
+                                                </div>
+
+                                            </div>
+                                            <div class="medkit-front">
+                                                <span>EMERGENCY</span>
+                                                <strong>FIRST AID</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="medkit-lid" id="medkit_lid" aria-hidden="true">
+                                            <div class="medkit-lid-face">
+                                                <span class="medkit-handle" aria-hidden="true"><i></i></span>
+                                                <span class="medkit-cross"><i class="bi bi-plus-lg"></i></span>
+                                                <span class="medkit-lid-label">FIRST AID</span>
+                                                <span class="medkit-lid-subtitle">EMERGENCY KIT</span>
+                                            </div>
+                                            <div class="medkit-lid-inner">
+                                                <span class="inner-gauze"></span>
+                                                <span class="inner-supplies">STERILE SUPPLIES</span>
+                                            </div>
+                                        </div>
+
+                                        <span class="medkit-hinge" aria-hidden="true"></span>
+
+                                        <button class="medkit-latch" id="cabinet_toggle" type="button"
+                                            aria-expanded="false" aria-controls="medicine_inventory"
+                                            aria-label="Open first-aid kit">
+                                            <span class="latch-indicator"></span>
+                                        </button>
                                     </div>
-
-                                    <div class="cabinet-cover-text">
-                                        <span>EMERGENCY FIRST AID</span>
-                                        <h3>Medicine Cabinet</h3>
-                                        <p>20 medical supplies available</p>
-                                    </div>
-
-                                    <div class="cabinet-toggle-icon">
-                                        <i class="bi bi-chevron-down"></i>
-                                    </div>
-
-                                </button>
-
-                                <!-- Opening inventory -->
-                                <div class="cabinet-content" id="medicine_inventory" aria-hidden="true">
-
-                                    <div class="inventory-top">
-                                        <div>
-                                            <span>INVENTORY RECORD</span>
-                                            <h3>Available Medicines</h3>
-                                        </div>
-
-                                        <span class="inventory-total">
-                                            20 ITEMS
-                                        </span>
-                                    </div>
-
-                                    <!-- Scrollable medicine list -->
-                                    <div class="medicine-scroll">
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">01</span>
-                                            <div>
-                                                <h4>Amnacloxa</h4>
-                                                <p>Used to treat certain bacterial infections.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">02</span>
-                                            <div>
-                                                <h4>Cetirizine Tablets</h4>
-                                                <p>Relieves allergy symptoms, including sneezing, runny nose, itchy eyes
-                                                    and hives.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">03</span>
-                                            <div>
-                                                <h4>Metformin Denk 500</h4>
-                                                <p>Helps manage blood sugar levels in people with type 2 diabetes.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">04</span>
-                                            <div>
-                                                <h4>Diclogel (Diclofenac)</h4>
-                                                <p>Used to relieve muscle and joint pain, sprains and inflammation.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">05</span>
-                                            <div>
-                                                <h4>Silverkant</h4>
-                                                <p>Used to help prevent or treat bacterial infections in certain burns
-                                                    and wounds.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">06</span>
-                                            <div>
-                                                <h4>Pai Neo</h4>
-                                                <p>Used for certain bacterial skin infections, including infected cuts
-                                                    and minor wounds.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">07</span>
-                                            <div>
-                                                <h4>Septidine Solution</h4>
-                                                <p>Used to disinfect skin and help prevent infection in minor wounds.
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">08</span>
-                                            <div>
-                                                <h4>Amiper-5</h4>
-                                                <p>Used to treat high blood pressure.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">09</span>
-                                            <div>
-                                                <h4>Fungiderm</h4>
-                                                <p>Used to treat fungal skin infections.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">10</span>
-                                            <div>
-                                                <h4>Rhinoplast</h4>
-                                                <p>Used to support and secure dressings or bandages.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">11</span>
-                                            <div>
-                                                <h4>Medicated Cotton</h4>
-                                                <p>Used for wound care and dressing purposes, depending on its
-                                                    ingredients.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">12</span>
-                                            <div>
-                                                <h4>Burplex Tablet</h4>
-                                                <p>Helps prevent or treat vitamin B deficiencies and supports nerve
-                                                    function and energy metabolism.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">13</span>
-                                            <div>
-                                                <h4>Scissors</h4>
-                                                <p>Used for cutting bandages, gauze and dressing materials.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">14</span>
-                                            <div>
-                                                <h4>Cevit Tablet</h4>
-                                                <p>Vitamin C supplement used to prevent or treat vitamin C deficiency.
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">15</span>
-                                            <div>
-                                                <h4>Presco</h4>
-                                                <p>Reportedly contains dextromethorphan, a cough suppressant for dry
-                                                    cough. Verify the ingredient on the packaging.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">16</span>
-                                            <div>
-                                                <h4>SKY Spirit</h4>
-                                                <p>Alcohol-based antiseptic used to clean skin before injections or
-                                                    medical procedures.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">17</span>
-                                            <div>
-                                                <h4>Bandages</h4>
-                                                <p>Used to cover wounds, absorb blood and protect injured areas.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">18</span>
-                                            <div>
-                                                <h4>EMPARA Tablet (Paracetamol 500 mg)</h4>
-                                                <p>Used to relieve mild to moderate pain and reduce fever.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">19</span>
-                                            <div>
-                                                <h4>ORS</h4>
-                                                <p>Oral Rehydration Salts used to replace fluids and electrolytes lost
-                                                    through dehydration.</p>
-                                            </div>
-                                        </div>
-
-                                        <div class="medicine-item">
-                                            <span class="medicine-number">20</span>
-                                            <div>
-                                                <h4>Royal-D</h4>
-                                                <p>Check the product packaging to confirm its ingredients and intended
-                                                    use.</p>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                    <!-- Inventory footer -->
-                                    <div class="inventory-footer">
-                                        <i class="bi bi-info-circle"></i>
-                                        <p>
-                                            Check medicine labels and expiry dates
-                                            before use. Follow appropriate medical guidance.
-                                        </p>
-                                    </div>
-
+                                    <p class="medkit-instruction" id="medkit_instruction">Press the white latch to open
+                                        the kit</p>
                                 </div>
+
+
 
                             </div>
 
