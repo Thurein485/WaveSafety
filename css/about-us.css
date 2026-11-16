@@ -324,22 +324,6 @@ body {
 }
 
 
-/* WHO WE ARE */
-
-.text-link {
-    display: inline-flex;
-    gap: 10px;
-    margin-top: 10px;
-    color: #385e00;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.text-link:hover {
-    color: #f77f00;
-}
-
-
 /* MEMBERS */
 
 .members-section {
