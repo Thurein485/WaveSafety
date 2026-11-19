@@ -18,7 +18,7 @@
     position: sticky;
     top: 0;
     z-index: 1030;
-    margin: 8px 24px 0;
+    margin: 0 24px 0;
     margin-bottom: 8px;
     border: 1px solid #ffffff20;
     border-radius: 20px;
@@ -806,7 +806,7 @@
 /* tablet layout */
 @media (max-width: 1199.98px) {
     .flood-navbar {
-        margin: 10px 15px 0;
+        margin: 0 15px 0;
         padding: 10px 17px;
         border-radius: 18px;
     }

@@ -467,6 +467,38 @@ section {
 }
 
 
+/* Animations */
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(233, 155, 50, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(233, 155, 50, 0.05);
+    }
+}
+
+@keyframes waveMove {
+    from {
+        transform: translateX(-10px);
+    }
+
+    to {
+        transform: translateX(10px);
+    }
+}
+
 
 /* Responsive */
 
