@@ -8,6 +8,52 @@
 .wavesafety-footer {
     background: linear-gradient(115deg, #1d3300 0%, #294700 65%, #365a08 100%);
     color: var(--footer-cream);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Keep the shared footer container consistent when a page has global
+   section-level rules that also target Bootstrap's .container class. */
+.wavesafety-footer > .container {
+    max-width: none;
+}
+
+@media (min-width: 576px) {
+    .wavesafety-footer > .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .wavesafety-footer > .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .wavesafety-footer > .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .wavesafety-footer > .container {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .wavesafety-footer > .container {
+        max-width: 1320px;
+    }
+}
+
+.wavesafety-footer h1,
+.wavesafety-footer h2,
+.wavesafety-footer h3,
+.wavesafety-footer h4,
+.wavesafety-footer h5,
+.wavesafety-footer h6 {
+    font-family: inherit;
 }
 
 .footer-logo {
