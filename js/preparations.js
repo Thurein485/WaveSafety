@@ -1,4 +1,4 @@
-
+​
 // ==============================
 // flood risk calendar
 // ==============================
@@ -25,30 +25,28 @@ let selectedDay = date.getDate();
 
 
 
-const floodRisks = {
-};
-const forecastDetails = {};
+const floodRisks = {};
 
 
 // flood risk descriptions
 
 const riskInformation = {
     low: {
-        title: "Low Risk",
+        title: "Low",
         badge: "low-badge",
-        description: "Low rainfall is expected. Continue monitoring weather updates."
+        description: "Flooding is currently unlikely based on the available rainfall forecast. Continue to monitor weather updates and stay informed."
     },
 
     moderate: {
-        title: "Moderate Risk",
+        title: "Moderate",
         badge: "moderate-badge",
-        description: "Moderate rainfall is expected. Stay alert and prepare for possible flooding."
+        description: "Flooding is possible under current conditions. Stay alert and prepare for potential flooding."
     },
 
     high: {
-        title: "High Risk",
+        title: "High",
         badge: "high-badge",
-        description: "Heavy rainfall is expected. Follow safety updates and prepare for possible flooding."
+        description: "There is an increased possibility of flooding under current conditions. Stay alert, follow local warnings, and be prepared to move to a safer area if advised."
     },
 
     none: {
@@ -460,18 +458,42 @@ eventTitle.addEventListener("keydown", function (event) {
     }
 
 });
+// Get the heavy rainfall threshold for each region
+function getHeavyRainThreshold(region) {
 
-// Calculate rainfall risk
-function calculateFloodRisk(rainfall, probability) {
+    if (region === "magway" || region === "lower sagaing") {
+        return 38.1;
+        
+    }
+    else {
+        return 76.2;
+    }
+    
+}
 
-    if (rainfall >= 76.2) {
+// Calculate weekly rainfall risk
+function calculateFloodRisk(rainfallData, region) {
+
+    let heavyRainDays = 0;
+    const heavyRainThreshold = getHeavyRainThreshold(region);
+
+    rainfallData.forEach(function(rainfall) {
+
+        if (rainfall !== null && rainfall >= heavyRainThreshold) {
+            heavyRainDays++;
+        }
+
+    });
+
+    if (heavyRainDays >= 3) {
         return "high";
-    } else if (rainfall >= 25 || (rainfall >= 5 && probability >= 60)) {
+    } else if (heavyRainDays >= 1) {
         return "moderate";
     } else {
         return "low";
     }
 }
+
 const savedCalendarData = {
     "yangon":{
         "time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],
@@ -494,58 +516,50 @@ const savedCalendarData = {
     "magway":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[25.8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.2],"precipitation_probability_max":[100,0,0,2,2,23,24,14,14,6,6,4,4,2,2,10],"rain_sum":[4.8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"showers_sum":[21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.2],"weather_code":[82,3,0,45,45,3,3,3,3,3,1,45,45,45,3,51],"temperature_2m_max":[25,28.3,28.2,29.2,29.2,29.4,27.8,29.6,29.4,29.1,30,30.6,29.8,29.5,28.8,26.8],"saved_at":"2026-11-12T13:20:53.551Z"},
     "naypyidaw":{"time":["2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"precipitation_sum":[5.7,0,0,0,0,0,0,0,1.2,0,0,0,0,0,0,7.2],"precipitation_probability_max":[86,14,0,0,8,16,20,20,24,29,14,12,2,0,2,19],"rain_sum":[1.8,0,0,0,0,0,0,0,0.6,0,0,0,0,0,0,0],"showers_sum":[3.9,0,0,0,0,0,0,0,0.6,0,0,0,0,0,0,7.2],"weather_code":[80,2,0,45,45,3,3,3,51,3,0,0,0,1,2,55],"temperature_2m_max":[25.4,28.3,29.1,29.3,30.1,29.7,29.1,30.5,30.7,29.7,30.8,31.2,30.8,30.2,29.8,27.1],"saved_at":"2026-11-12T13:20:53.780Z"}
 };
+
+
 // Organize future weather data
 function loadWeatherForecast() {
 
-    // Get selected region's data from the object
     const selectedRegion = regionSelect.value.toLowerCase();
-
     const daily = savedCalendarData[selectedRegion];
 
-    // Clear previous forecast data
+    // Clear previous data
     Object.keys(floodRisks).forEach(function(key) {
         delete floodRisks[key];
     });
 
-    Object.keys(forecastDetails).forEach(function(key) {
-        delete forecastDetails[key];
-    });
-
-    // Check whether forecast data exists
     if (!daily) {
-        console.log("No saved forecast for:", selectedRegion);
+        console.log("No forecast data available.");
         updateCalendar();
         return;
     }
 
-    // Organize weather data by date
-    daily.time.forEach(function(day, index) {
+    const rainfallData = daily.precipitation_sum;
 
-        const rainfall = daily.precipitation_sum[index];
-        const probability = daily.precipitation_probability_max[index];
+    // Calculate risk separately for each week
+    for (let start = 0; start < daily.time.length; start += 7) {
 
-        if (rainfall === null) return;
+        const end = Math.min(start + 7, daily.time.length);
 
-        // Calculate rainfall risk
-        const risk = calculateFloodRisk(rainfall, probability || 0);
+        const weeklyRainfall = rainfallData.slice(start, end);
 
-        floodRisks[day] = risk;
+        // Calculate this week's rainfall risk
+        const weeklyRisk = calculateFloodRisk(weeklyRainfall, selectedRegion);
 
-        // Store additional weather information
-        forecastDetails[day] = {
-            rainfall: rainfall,
-            probability: probability,
-            rain: daily.rain_sum[index],
-            showers: daily.showers_sum[index],
-            weatherCode: daily.weather_code[index],
-            temperature: daily.temperature_2m_max[index]
-        };
+        // Apply the same risk to every day in this week
+        for (let i = start; i < end; i++) {
 
-    });
+            const day = daily.time[i];
 
-    // Refresh the calendar
+            floodRisks[day] = weeklyRisk;
+        }
+    }
+
     updateCalendar();
 }
+
+
 regionSelect.addEventListener("change", function() {
     loadWeatherForecast();
 });
