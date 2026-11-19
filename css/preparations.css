@@ -1258,11 +1258,7 @@ button {
         display: none;
     }
 }
-day {
-    position: relative;
-}
- 
-.weather-icon {
+weather-icon {
     position: absolute;
     top: 5px;
     right: 5px;
