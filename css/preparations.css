@@ -1258,6 +1258,17 @@ button {
         display: none;
     }
 }
+day {
+    position: relative;
+}
+ 
+.weather-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 16px;
+    color: #d98a26;
+}
 
 @media (max-width: 400px) {
     .calendar-legend {

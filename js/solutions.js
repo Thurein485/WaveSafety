@@ -1,144 +1,99 @@
-// Solution Filtering
-
-const filterButtons = document.querySelectorAll(".filter-btn");
-const solutionCards = document.querySelectorAll(".solution-card");
-
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-
-        const filter = button.dataset.filter;
-
-        filterButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
-
-        solutionCards.forEach(card => {
-
-            if (filter === "all" || card.dataset.category === filter) {
-                card.classList.remove("hide");
-            } else {
-                card.classList.add("hide");
-            }
-
-        });
-
-    });
-});
-
-
-// Flood Solution Finder
-
-const floodProblem = document.getElementById("floodProblem");
+// Region-based solution finder
+const floodRegion = document.getElementById("floodRegion");
 const findSolutionBtn = document.getElementById("findSolutionBtn");
 const finderResults = document.getElementById("finderResults");
+const comparisonRegionContext = document.getElementById("comparisonRegionContext");
 
-const solutionSuggestions = {
+if (floodRegion && findSolutionBtn && finderResults) {
+    findSolutionBtn.addEventListener("click", () => {
+        finderResults.replaceChildren();
 
-    drainage: [
-        {
-            title: "Drainage & Infrastructure",
-            description: "Improve drainage systems, clear blocked drains and maintain canals."
-        },
-        {
-            title: "Early Warning & Preparedness",
-            description: "Prepare emergency plans and monitor local flood warnings."
+        if (!floodRegion.value) {
+            finderResults.textContent = "Choose a region to see its recommended strategies.";
+            return;
         }
-    ],
 
-    coastal: [
-        {
-            title: "Nature-Based Solutions",
-            description: "Protect mangroves, wetlands and natural coastal barriers."
-        },
-        {
-            title: "Dam Safety & Flood Control",
-            description: "Use suitable flood-control planning and water-management systems."
+        const region = document.querySelector(`.regional-entry[data-region="${floodRegion.value}"]`);
+        if (!region) {
+            finderResults.textContent = "Regional strategies are not available for this selection yet.";
+            return;
         }
-    ],
 
-    homes: [
-        {
-            title: "Flood-Resilient Homes",
-            description: "Consider elevated floors, suitable materials and safer electrical systems."
-        },
-        {
-            title: "Early Warning & Preparedness",
-            description: "Prepare evacuation routes and emergency supplies before flooding occurs."
-        }
-    ],
+        const regionName = region.querySelector(".regional-side h3").innerText.replace(/\s+/g, " ").trim();
+        const priority = region.querySelector(".regional-priority").innerText.trim();
+        const strategies = Array.from(region.querySelectorAll(".regional-action strong"))
+            .map(item => item.innerText.trim());
+        const recommendations = (region.dataset.recommendations || "").split(",").filter(Boolean);
 
-    erosion: [
-        {
-            title: "Nature-Based Solutions",
-            description: "Restore vegetation and protect riverbanks to help reduce erosion."
-        },
-        {
-            title: "Drainage & Infrastructure",
-            description: "Improve water management and maintain suitable drainage systems."
-        }
-    ],
+        const heading = document.createElement("h3");
+        heading.textContent = `Recommended approach for ${regionName}`;
+        finderResults.appendChild(heading);
 
-    warning: [
-        {
-            title: "Early Warning & Preparedness",
-            description: "Improve access to alerts, evacuation plans and emergency supplies."
-        },
-        {
-            title: "Community Preparedness",
-            description: "Organise community awareness activities and emergency planning."
-        }
-    ],
+        const priorityCard = document.createElement("div");
+        priorityCard.className = "regional-priority-result";
+        const priorityLabel = document.createElement("span");
+        priorityLabel.textContent = "REGIONAL PRIORITY";
+        const priorityText = document.createElement("p");
+        priorityText.textContent = priority;
+        priorityCard.append(priorityLabel, priorityText);
+        finderResults.appendChild(priorityCard);
 
-    dam: [
-        {
-            title: "Dam Safety & Flood Control",
-            description: "Support regular inspections, water-level monitoring and emergency planning."
-        },
-        {
-            title: "Early Warning & Preparedness",
-            description: "Ensure communities understand official warnings and evacuation procedures."
-        }
-    ]
+        const strategyHeading = document.createElement("h4");
+        strategyHeading.className = "finder-subheading";
+        strategyHeading.textContent = "Strategies in this regional plan";
+        finderResults.appendChild(strategyHeading);
 
-};
+        const strategyList = document.createElement("ul");
+        strategyList.className = "finder-strategy-list";
+        strategies.forEach(strategy => {
+            const item = document.createElement("li");
+            item.textContent = strategy;
+            strategyList.appendChild(item);
+        });
+        finderResults.appendChild(strategyList);
 
-findSolutionBtn.addEventListener("click", () => {
+        const approachHeading = document.createElement("h4");
+        approachHeading.className = "finder-subheading";
+        approachHeading.textContent = "Approaches available to compare";
+        finderResults.appendChild(approachHeading);
 
-    const selectedProblem = floodProblem.value;
+        recommendations.forEach(id => {
+            const info = comparisonData[id];
+            if (!info) return;
+            const card = document.createElement("div");
+            card.className = "result-card";
+            const name = document.createElement("h4");
+            name.textContent = info.name;
+            const detail = document.createElement("p");
+            detail.textContent = info.benefit;
+            card.append(name, detail);
+            finderResults.appendChild(card);
+        });
 
-    finderResults.innerHTML = "";
+        const compareButton = document.createElement("button");
+        compareButton.type = "button";
+        compareButton.className = "btn primary-btn mt-3";
+        compareButton.innerHTML = 'Compare recommended approaches <i class="bi bi-arrow-right"></i>';
+        compareButton.addEventListener("click", () => {
+            const preferred = recommendations.slice(0, 2);
+            document.querySelectorAll(".compare-check").forEach(checkbox => {
+                checkbox.checked = preferred.includes(checkbox.value);
+            });
+            if (comparisonRegionContext) {
+                comparisonRegionContext.textContent = `Approaches recommended for ${regionName}`;
+            }
+            updateComparison();
+            document.getElementById("compare").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        finderResults.appendChild(compareButton);
 
-    if (selectedProblem === "") {
-        finderResults.textContent = "Please select a flood-related problem first.";
-        return;
-    }
-
-    const suggestions = solutionSuggestions[selectedProblem];
-
-    const heading = document.createElement("h3");
-    heading.className = "mt-3";
-    heading.textContent = "Recommended Solutions";
-
-    finderResults.appendChild(heading);
-
-    suggestions.forEach(solution => {
-
-        const card = document.createElement("div");
-        card.className = "result-card";
-
-        const title = document.createElement("h4");
-        title.textContent = solution.title;
-
-        const description = document.createElement("p");
-        description.textContent = solution.description;
-
-        card.appendChild(title);
-        card.appendChild(description);
-
-        finderResults.appendChild(card);
-
+        const regionLink = document.createElement("a");
+        regionLink.className = "finder-region-link";
+        regionLink.href = `#${region.id}`;
+        regionLink.textContent = `Review the full ${regionName} strategy`;
+        finderResults.appendChild(regionLink);
     });
-
-});
+}
 
 
 // Compare Solutions

@@ -130,24 +130,17 @@ todayBtn.addEventListener("click", function () {
 
 function updateCalendar() {
 
-    const longMonth = new Date(year, month).toLocaleString("default", {
-        month: "long"
-    });
+    const longMonth = new Date(year, month).toLocaleString("default", {month: "long"});
 
-    document.getElementById("monthYear").textContent =
-        longMonth + " " + year;
+    document.getElementById("monthYear").textContent = longMonth + " " + year;
 
     showCalendar();
-
     renderSelectedDate();
-
     renderEvents();
-
     updateNoteDate();
-
     renderUpcomingAlerts();
-
     updateStatistics();
+
 }
 
 
@@ -203,7 +196,7 @@ function showCalendar() {
             number.textContent = dayNumber;
 
             day.appendChild(number);
-
+            displayWeatherIcon(day, dateKey);
 
             // display flood risk label
 
@@ -270,11 +263,8 @@ function showCalendar() {
                 selectedDay = dayNumber;
 
                 showCalendar();
-
                 renderSelectedDate();
-
                 renderEvents();
-
                 updateNoteDate();
 
             });
@@ -289,6 +279,56 @@ function showCalendar() {
 
 }
 
+function displayWeatherIcon(day, dateKey) {
+
+    const selectedRegion = regionSelect.value.toLowerCase();
+
+    // Get forecast data from your JavaScript object
+    const daily = savedCalendarData[selectedRegion];
+
+    if (!daily || !daily.weather_code) {
+        return;
+    }
+
+    // Find the weather code for this date
+    const index = daily.time.indexOf(dateKey);
+
+    if (index === -1) {
+        return;
+    }
+
+    const weatherCode = daily.weather_code[index];
+
+    let iconClass = "bi-cloud";
+
+    if (weatherCode === 0) {
+        iconClass = "bi-sun";
+    } else if (weatherCode === 1) {
+        iconClass = "bi-cloud-sun";
+    } else if (weatherCode === 2 || weatherCode === 3) {
+        iconClass = "bi-cloud";
+    } else if (weatherCode === 45 || weatherCode === 48) {
+        iconClass = "bi-cloud-fog";
+    } else if (weatherCode >= 51 && weatherCode <= 57) {
+        iconClass = "bi-cloud-drizzle";
+    } else if (weatherCode >= 61 && weatherCode <= 67) {
+        iconClass = "bi-cloud-rain";
+    } else if (weatherCode >= 71 && weatherCode <= 77) {
+        iconClass = "bi-cloud-snow";
+    } else if (weatherCode >= 80 && weatherCode <= 82) {
+        iconClass = "bi-cloud-rain";
+    } else if (weatherCode >= 85 && weatherCode <= 86) {
+        iconClass = "bi-cloud-snow";
+    } else if (weatherCode >= 95 && weatherCode <= 99) {
+        iconClass = "bi-cloud-lightning";
+    }
+
+    const icon = document.createElement("i");
+
+    icon.className = `bi ${iconClass} weather-icon`;
+
+    day.appendChild(icon);
+}
 
 // display selected date
 
@@ -584,9 +624,7 @@ function renderUpcomingAlerts() {
 
             return key >= todayKey && floodRisks[key] !== "low";
 
-        })
-        .sort()
-        .slice(0, 4);
+        }).sort().slice(0, 4);
 
 
     if (upcomingDates.length === 0) {
@@ -615,10 +653,7 @@ function renderUpcomingAlerts() {
 
         const displayDate = new Date(key + "T12:00:00");
 
-        dateText.textContent = displayDate.toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric"
-        });
+        dateText.textContent = displayDate.toLocaleDateString("en-US", {month: "short",day: "numeric"});
 
         const description = document.createElement("small");
 
