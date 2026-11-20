@@ -1288,7 +1288,7 @@ weather-icon {
         padding: 17px;
     }
 }
-day {
+.day {
     position: relative;
 }
  
