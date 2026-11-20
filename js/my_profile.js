@@ -1,19 +1,20 @@
-
-
-
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-document.getElementById("profileDisplayName").textContent = currentUser.name;
+if (currentUser) {
+    const userName = currentUser.name || "WaveSafety Member";
+    const userEmail = currentUser.email || "—";
 
-document.getElementById("profileDisplayEmail").textContent = currentUser.email;
-
-document.getElementById("profileEmail").value = currentUser.email;
-const profileAvatar = document.getElementById("profileAvatar")
-profileAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
-
-document.getElementById("profileName").value = currentUser.name;
+    document.getElementById("profileDisplayName").textContent = userName;
+    document.getElementById("profileDisplayEmail").textContent = userEmail;
+    document.getElementById("profileCardEmail").textContent = userEmail;
+    document.getElementById("accountInfoEmail").textContent = userEmail;
+    document.getElementById("profileEmail").value = userEmail === "—" ? "" : userEmail;
+    document.getElementById("profileAvatar").textContent = userName.charAt(0).toUpperCase();
+    document.getElementById("profileName").value = userName;
+}
 const profileForm = document.getElementById("profileForm");
 const nameInput = document.getElementById("profileName");
+const profileAvatar = document.getElementById("profileAvatar");
 
 profileForm.addEventListener("submit", function (event) {
 
@@ -75,6 +76,8 @@ profileForm.addEventListener("submit", function (event) {
     // Update displayed information
     document.getElementById("profileDisplayName").textContent = name;
     document.getElementById("profileDisplayEmail").textContent = currentUser.email;
+    document.getElementById("profileCardEmail").textContent = currentUser.email;
+    document.getElementById("accountInfoEmail").textContent = currentUser.email;
     profileAvatar.textContent = name.charAt(0).toUpperCase();
 
     alert("Profile updated successfully!");
