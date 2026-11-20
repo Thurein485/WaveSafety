@@ -1288,3 +1288,15 @@ weather-icon {
         padding: 17px;
     }
 }
+day {
+    position: relative;
+}
+ 
+.weather-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 16px;
+    color: #d98a26;
+}
+has context menu
