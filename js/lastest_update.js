@@ -21,47 +21,85 @@ const rainfallMeterText = document.getElementById("rainfall_meter_text");
    REGION SETTINGS AND LOADING STATE
 ========================================== */
 
-const centralRegions = ["sagaing", "magway", "mandalay","naypyitaw"];
+const centralRegions = ["sagaing", "magway"];
 
 
 const rainfallDataForAllStatesAndRegion = {
-    "yangon": { 
-        "rainfall_24h": 10.499999999999998, 
-        "current_rainfall": 0.1, 
-        "saved_at": "2026-11-11T03:27:05.816Z" 
-    }, 
-    "sagaing": { 
-        "rainfall_24h": 21.2, 
-        "current_rainfall": 0, 
-        "saved_at": "2026-11-11T03:27:07.096Z" 
-    }, "bago": { 
-        "rainfall_24h": 14.799999999999999, 
-        "current_rainfall": 0.2, 
-        "saved_at": "2026-11-11T03:27:06.900Z" 
-
-    }, "magway": { 
-        "rainfall_24h": 33.800000000000004, "current_rainfall": 0.9, "saved_at": "2026-11-11T03:27:07.313Z" 
-    }, "mandalay": { "rainfall_24h": 25.399999999999995, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:06.690Z" 
-
-    }, "tanintharyi": { "rainfall_24h": 0, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:06.304Z" 
-
-    }, "ayeyarwady": { "rainfall_24h": 20.899999999999995, "current_rainfall": 0.1, "saved_at": "2026-11-11T03:27:05.382Z" 
-
-    }, "kachin": { "rainfall_24h": 0, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:07.511Z" 
-
-    }, "kayah": { "rainfall_24h": 52.400000000000006, "current_rainfall": 1.2, "saved_at": "2026-11-11T03:27:07.709Z" 
-
-    }, "kayin": { "rainfall_24h": 1.7, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:07.918Z" 
-
-    }, "chin": { "rainfall_24h": 0.4, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:08.119Z" 
-
-    }, "mon": { "rainfall_24h": 1.2999999999999998, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:08.327Z" 
-
-    }, "rakhine": { "rainfall_24h": 68.6, "current_rainfall": 0, "saved_at": "2026-11-11T03:27:06.080Z" 
-
-    }, "naypyitaw": { "rainfall_24h": 42.099999999999994, "current_rainfall": 0.6, "saved_at": "2026-11-11T03:27:08.728Z" 
-
-    }, "shan": { "rainfall_24h": 75.19999999999999, "current_rainfall": 0.4, "saved_at": "2026-11-11T03:27:08.522Z" } 
+    "ayeyarwady":{
+        "rainfall_24h":0,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:43.442Z"
+    },
+    "yangon":{
+        "rainfall_24h":0.8,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:43.702Z"
+    },
+    "rakhine":{
+        "rainfall_24h":0,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:43.922Z"
+    },
+    "tanintharyi":{
+        "rainfall_24h":0.30000000000000004,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:44.157Z"
+    },
+    "mandalay":{
+        "rainfall_24h":3.8000000000000007,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:44.382Z"
+    },
+    "bago":{
+        "rainfall_24h":0.4,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:44.606Z"
+    },
+    "sagaing":{
+        "rainfall_24h":8.6,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:44.967Z"
+    },
+    "magway":{
+        "rainfall_24h":0,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:45.363Z"
+    },
+    "kachin":{
+        "rainfall_24h":0.1,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:45.641Z"
+    },
+    "kayah":{
+        "rainfall_24h":1.4000000000000001,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:46.010Z"
+    },
+    "kayin":{
+        "rainfall_24h":0.2,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:46.277Z"
+    },
+    "chin":{
+        "rainfall_24h":8.7,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:46.511Z"
+    },
+    "mon":{
+        "rainfall_24h":0.2,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:46.765Z"
+    },
+    "shan":{
+        "rainfall_24h":4.8,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:47.000Z"
+    },
+    "naypyitaw":{
+        "rainfall_24h":0,
+        "current_rainfall":0,
+        "saved_at":"2026-11-20T00:38:47.303Z"
+    }
 }
 /* ==========================================
    GET RAINFALL DATA
