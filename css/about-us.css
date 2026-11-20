@@ -542,6 +542,48 @@ textarea.form-control {
     font-size: 13px;
 }
 
+.contact-success-modal .modal-content {
+    overflow: hidden;
+    border: 1px solid #e2e9d9;
+    border-radius: 20px;
+    box-shadow: 0 22px 60px #17270030;
+}
+
+.contact-success-modal .modal-body {
+    position: relative;
+    padding: 42px 34px 34px;
+}
+
+.contact-success-modal .btn-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+.contact-success-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #e8f3df;
+    color: #2a4700;
+    font-size: 32px;
+}
+
+.contact-success-modal h2 {
+    margin-bottom: 10px;
+    color: #2a4700;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.contact-success-modal #contactSuccessDescription {
+    margin-bottom: 10px;
+    color: #526b36;
+}
+
 .reviews-list-header {
     display: flex;
     align-items: center;

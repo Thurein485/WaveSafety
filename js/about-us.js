@@ -198,6 +198,9 @@ renderReviews();
 
 const contactForm = document.getElementById("contactForm");
 const contactStatus = document.getElementById("contactStatus");
+const contactSuccessModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("contactSuccessModal")
+);
 
 contactForm.addEventListener("submit", (event) => {
 
@@ -213,7 +216,8 @@ contactForm.addEventListener("submit", (event) => {
         return;
     }
 
-    contactStatus.textContent =
-        "The form is ready, but email sending has not been connected yet.";
+    contactStatus.textContent = "";
+    contactSuccessModal.show();
+    contactForm.reset();
 
 });
