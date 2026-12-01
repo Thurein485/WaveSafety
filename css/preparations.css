@@ -1292,3 +1292,198 @@ button {
     font-size: 16px;
     color: #d98a26;
 }
+
+/* ==========================================
+   TABLET LAYOUT FIX (sidebar + page content)
+   ========================================== */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .preparation-page {
+        padding: 30px 3.5%;
+    }
+
+    /* Keep the hero balanced beside the fixed sidebar */
+    .prep-hero {
+        min-height: 270px;
+        padding: 35px 32px;
+    }
+
+    .hero-content {
+        width: 62%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(30px, 3.5vw, 40px);
+    }
+
+    .hero-visual {
+        width: 34%;
+        min-height: 190px;
+    }
+
+    .hero-icon {
+        width: 125px;
+        height: 125px;
+        right: 8px;
+    }
+
+    .hero-icon i {
+        font-size: 58px;
+    }
+
+    .hero-message {
+        width: 190px;
+        right: -5px;
+        padding: 13px;
+    }
+
+    /* Overview: two spacious columns instead of three cramped cards */
+    .overview-section {
+        margin-top: 38px;
+    }
+
+    .overview-heading {
+        align-items: flex-start;
+        gap: 12px 24px;
+        margin-bottom: 22px;
+    }
+
+    .overview-heading h2 {
+        font-size: clamp(23px, 2.6vw, 29px);
+        line-height: 1.2;
+    }
+
+    .overview-heading p {
+        max-width: 260px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .overview-section > .row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0;
+    }
+
+    .overview-section > .row > [class*="col-"] {
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+
+    .overview-card {
+        min-height: 132px;
+        height: 100%;
+        padding: 18px;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .overview-icon {
+        width: 54px;
+        height: 54px;
+        flex: 0 0 54px;
+    }
+
+    .overview-card > div:last-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .overview-card span {
+        display: block;
+        font-size: 13px;
+        line-height: 1.4;
+        overflow-wrap: normal;
+    }
+
+    .overview-card h3 {
+        margin: 5px 0;
+        font-size: 29px;
+        line-height: 1.1;
+    }
+
+    .overview-card small {
+        display: block;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    /* Give the third overview card a balanced half-width position */
+    .overview-section > .row > [class*="col-"]:last-child {
+        grid-column: 1 / 2;
+    }
+
+    /* Calendar and notes spacing */
+    .calendar-section,
+    .notes-section {
+        margin-top: 48px;
+    }
+
+    .calendar-card {
+        padding: 18px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 5px;
+    }
+
+    .day {
+        padding: 7px 5px;
+    }
+
+    .day .day-risk {
+        font-size: 7px;
+    }
+
+    .selected-card,
+    .note-form-card,
+    .saved-notes-card {
+        padding: 19px;
+    }
+
+    .note-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Narrow tablets: stack the hero artwork and keep cards readable */
+@media (min-width: 769px) and (max-width: 850px) {
+    .prep-hero {
+        padding: 30px 25px;
+    }
+
+    .hero-content {
+        width: 68%;
+    }
+
+    .hero-visual {
+        width: 28%;
+    }
+
+    .hero-message {
+        width: 165px;
+        right: -8px;
+    }
+
+    .overview-heading {
+        flex-direction: column;
+    }
+
+    .overview-heading p {
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .overview-card {
+        padding: 14px;
+        gap: 11px;
+    }
+
+    .overview-icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+}
