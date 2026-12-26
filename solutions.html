@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>WaveSafety | Solutions</title>
+  <link rel="icon" type="image/x-icon" href="image/favicon.png" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/solution.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/back_to_top.css">
+</head>
+
+<body>
+  <!-- Desktop navbar -->
+  <nav class="navbar navbar-expand-xl flood-navbar" aria-label="Main navigation">
+    <div class="container-fluid">
+
+      <!-- Website logo -->
+      <a class="navbar-brand flood-brand" href="index.html">
+        <img src="image/favicon.png" alt="WaveSafety Logo" class="brand-logo">
+        <span class="brand-name">WaveSafety</span>
+      </a>
+
+      <!-- Mobile toggler for tablet/desktop-width navigation -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Desktop navigation links and account buttons -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+
+        <ul class="navbar-nav mx-auto align-items-xl-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="flood_risk.html">Flood Risks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="solutions.html">Solutions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="preparedness_guide.html">Preparedness</a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="about-us.html">About Us</a>
+          </li>
+        </ul>
+
+        <!-- Desktop account buttons -->
+
+        <!-- Shown when the user is logged out -->
+        <div class="auth-buttons d-flex flex-column flex-xl-row gap-2" id="loggedOutControls">
+
+          <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#loginModal">
+            Log In
+          </button>
+
+          <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+            data-bs-target="#signupModal">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Shown when the user is logged in -->
+        <div class="dropdown account_menu" id="loggedInControls">
+
+          <button class="btn account-trigger dropdown-toggle" type="button" id="account_dropdown"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="account-avatar" id="navbarAvatar">U</span>
+
+            <span class="account-trigger-text">
+              <span class="account-username" id="navbarUsername">User</span>
+            </span>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end account-dropdown" aria-labelledby="accountDropdown">
+
+            <li class="account-dropdown-heading text-center">
+
+              <span>
+                <strong id="dropdownUsername">User</strong>
+                <small id="dropdownEmail">user@example.com</small>
+              </span>
+            </li>
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="my_proflie.html">
+                <i class="bi bi-person me-2"></i> My Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="lastest_update.html">
+                <i class="bi bi-ui-checks me-2"></i> Safety Portal
+              </a>
+            </li>
+
+            <li>
+              <button class="dropdown-item" type="button" id="switch_account_button" data-bs-toggle="modal"
+                data-bs-target="#switch_account_modal">
+                <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+              </button>
+            </li>
+
+            <li>
+              <button class="dropdown-item account-logout" type="button" id="logoutButton">
+                <i class="bi bi-box-arrow-right me-2"></i> Log Out
+              </button>
+            </li>
+          </ul>
+        </div>
+
+
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Mobile navbar  -->
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
+
+    <!-- Flood risks shortcut -->
+    <a href="flood_risk.html" class="mobile-nav-item" aria-label="Flood Risks">
+      <span class="active-label" id="mobile_flood_risk">Flood Risks</span>
+      <i class="bi bi-exclamation-triangle"></i>
+    </a>
+
+    <!-- Solutions shortcut -->
+    <a href="solutions.html" class="mobile-nav-item active" aria-current="page" aria-label="Solutions">
+      <span class="active-label" id="mobile_solution">Solutions</span>
+      <i class="bi bi-lightbulb"></i>
+    </a>
+
+    <!-- Home shortcut -->
+    <a href="index.html" class="mobile-nav-item" aria-label="Home">
+      <span class="active-label" id="mobile_home">Home</span>
+      <span class="mobile-icon-circle">
+        <i class="bi bi-house-door-fill"></i>
+      </span>
+    </a>
+
+    <!-- Updates shortcut -->
+    <a href="preparedness_guide.html" class="mobile-nav-item" aria-label="Preparedness">
+      <span class="active-label" id="mobile_updates">Preparedness</span>
+      <i class="bi bi-shield-check"></i>
+    </a>
+
+    <!-- Three dots open the sidebar -->
+
+    <button class="mobile-nav-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
+      aria-controls="mobileSidebar" aria-label="Open menu">
+      <span class="active-label" id="mobile_more">More</span>
+      <i class="bi bi-three-dots-vertical"></i>
+    </button>
+
+  </nav>
+
+
+  <!-- mobile sidebar -->
+  <div class="offcanvas offcanvas-end mobile-sidebar" tabindex="-1" id="mobileSidebar"
+    aria-labelledby="mobileSidebarTitle">
+
+    <!-- Sidebar header -->
+    <div class="offcanvas-header">
+      <a href="index.html" class="sidebar-brand">
+        <img src="image/favicon.png" alt="WaveSafety Logo">
+        <span id="mobileSidebarTitle">WaveSafety</span>
+      </a>
+
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <!-- Sidebar links and account options -->
+    <div class="offcanvas-body">
+
+      <p class="sidebar-label text-center">YOUR ACCOUNT</p>
+      <!-- Shown when the user is logged in -->
+      <div class="dropdown account_menu d-flex justify-content-center w-100" id="mobileLoggedInControls">
+
+        <button class="btn account-trigger dropdown-toggle ms-5" type="button" id="mobile_account_dropdown"
+          data-bs-toggle="dropdown" aria-expanded="false">
+
+          <span class="account-avatar" id="mobileNavbarAvatar">U</span>
+
+          <span class="account-trigger-text">
+            <span class="account-username" id="mobileNavbarUsername">User</span>
+          </span>
+
+        </button>
+
+        <ul class="dropdown-menu start-50 top-100 translate-middle-x account-dropdown "
+          aria-labelledby="mobile_account_dropdown">
+
+          <li class="account-dropdown-heading">
+
+
+
+            <span>
+              <strong id="mobileDropdownUsername">User</strong>
+              <small id="mobileDropdownEmail">user@example.com</small>
+            </span>
+
+          </li>
+
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <button class="dropdown-item" type="button" id="mobileMyProfileButton">
+              <i class="bi bi-person me-2"></i> My Profile
+            </button>
+          </li>
+
+          <li>
+            <a class="dropdown-item" href="lastest_update.html">
+              <i class="bi bi-ui-checks me-2"></i> Safety Portal
+            </a>
+          </li>
+
+          <li>
+            <button class="dropdown-item" type="button" id="mobile_switch_account_button" data-bs-toggle="modal"
+              data-bs-target="#switch_account_modal">
+              <i class="bi bi-arrow-left-right me-2"></i> Switch Account
+            </button>
+          </li>
+
+          <li>
+            <button class="dropdown-item account-logout" type="button" id="mobileLogoutButton">
+              <i class="bi bi-box-arrow-right me-2"></i> Log Out
+            </button>
+          </li>
+
+        </ul>
+      </div>
+
+      <hr class="sidebar-divider">
+
+      <p class="sidebar-label">NAVIGATION</p>
+
+      <a href="index.html" class="sidebar-link">
+        <i class="bi bi-house-door"></i> Home
+      </a>
+
+      <a href="flood_risk.html" class="sidebar-link">
+        <i class="bi bi-exclamation-triangle"></i> Flood Risks
+      </a>
+
+      <a href="solutions.html" class="sidebar-link active" aria-current="page">
+        <i class="bi bi-lightbulb"></i> Solutions
+      </a>
+
+      <a href="preparedness_guide.html" class="sidebar-link">
+        <i class="bi bi-shield-check"></i> Preparedness
+      </a>
+
+      <a href="lastest_update.html" class="sidebar-link">
+        <i class="bi bi-ui-checks"></i> Safety Portal
+      </a>
+
+      <a href="about-us.html" class="sidebar-link">
+        <i class="bi bi-info-circle"></i> About Us
+      </a>
+
+      <hr class="sidebar-divider">
+
+      <p class="sidebar-label">YOUR ACCOUNT</p>
+
+      <button class="sidebar-signup authentication_button" type="button" data-bs-dismiss="offcanvas"
+        data-bs-toggle="modal" data-bs-target="#signupModal">
+        <i class="bi bi-person-plus me-2"></i> Sign Up
+      </button>
+
+      <button class="sidebar-login authentication_button" type="button" data-bs-dismiss="offcanvas"
+        data-bs-toggle="modal" data-bs-target="#loginModal">
+        Log In
+      </button>
+
+
+
+      <!-- Preparedness information card -->
+      <div class="sidebar-tip">
+        <i class="bi bi-shield-check"></i>
+        <h5>Stay flood-ready</h5>
+        <p>Learn how to prepare before a flood happens.</p>
+        <a href="preparedness_guide.html">View safety guide →</a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Sign up modal -->
+  <div class="modal fade auth-modal" id="signupModal" tabindex="-1" aria-labelledby="signupTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-plus"></i>
+            </div>
+
+            <h2 class="modal-title" id="signupTitle">Join WaveSafety</h2>
+            <p>Create an account to stay informed and prepared.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="signup_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <form id="signupForm">
+
+            <div class="mb-3">
+              <label for="signupName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="signupName" name="name" placeholder="Enter your full name"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="signupEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="signupPassword" name="password"
+                placeholder="Create a password" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                placeholder="Enter your password again" required>
+            </div>
+
+            <div id="signupMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit" id="create_button">
+              Create Account <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the login modal -->
+            <p class="auth-switch">
+              Already have an account?
+              <button type="button" class="text-button" data-bs-target="#loginModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Log in
+              </button>
+            </p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remaining authentication modals -->
+
+  <!-- Log in modal-->
+  <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="loginTitle">Welcome Back</h2>
+            <p>Log in to continue with WaveSafety.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="login_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="loginForm">
+
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="loginMessage" class="mb-3"></div>
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- Switch to the sign-up modal -->
+            <p class="auth-switch">
+              Don't have an account?
+              <button type="button" class="text-button" data-bs-target="#signupModal" data-bs-toggle="modal"
+                data-bs-dismiss="modal">
+                Sign up
+              </button>
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign in require MODAL -->
+  <div class="modal fade auth-modal" id="sign_in_require" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sign_req_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Sign-up form -->
+        <div class="modal-body">
+          <h2>Sign in require to access this page</h2>
+        </div>
+
+        <div class="modal-footer">
+          <div class="auth-buttons d-flex flex-column flex-xl-row justify-content-center gap-2 w-100"
+            id="logged_out_controls">
+
+            <button class="btn btn-login authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#loginModal">
+              Log In
+            </button>
+
+            <button class="btn btn-signup authentication_button" type="button" data-bs-toggle="modal"
+              data-bs-target="#signupModal">
+              Sign Up
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--Switch Account MODAL-->
+  <div class="modal fade auth-modal" id="switch_account_modal" tabindex="-1" aria-labelledby="signupTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+
+        <div class="modal-header auth-modal-header">
+          <h3>Switch Account</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="switch_acc_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+
+        <div class="modal-body">
+          <ul id="acc_list_container" class="list-group list-unstyled">
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+
+
+          <button class="btn add_acc_button" type="button" data-bs-toggle="modal" data-bs-target="#swLoginModal">
+            Log In
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Switch Acc LOG-IN MODAL -->
+  <div class="modal fade auth-modal" id="swLoginModal" tabindex="-1" aria-labelledby="swLoginTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Modal header -->
+        <div class="modal-header auth-modal-header">
+          <div>
+            <div class="modal-icon">
+              <i class="bi bi-person-check"></i>
+            </div>
+
+            <h2 class="modal-title" id="swLoginTitle">Welcome Back</h2>
+            <p>Log in to add another account.</p>
+          </div>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" id="sw_login_close_btn"
+            aria-label="Close"></button>
+        </div>
+
+        <!-- Login form -->
+        <div class="modal-body">
+          <form id="swLoginForm">
+
+            <div class="mb-3">
+              <label for="swLoginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="swLoginEmail" name="email" placeholder="name@example.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="swLoginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="swLoginPassword" name="password"
+                placeholder="Enter your password" required>
+            </div>
+
+            <div id="swLoginMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!--REPLACE ACCOUNT MODAL -->
+  <div class="modal fade auth-modal" id="replaceAccountModal" tabindex="-1" aria-labelledby="replaceAccountTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="replaceAccountTitle">
+            Replace an Account
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <p>
+            Your switch account list is full.
+            Choose an account to replace with the new one.
+          </p>
+
+          <form id="replaceAccountForm">
+
+            <div class="mb-3">
+              <label for="replaceAccountSelect" class="form-label">
+                Select an account
+              </label>
+
+              <select id="replaceAccountSelect" class="form-select" required>
+                <option value="">Choose an account</option>
+              </select>
+            </div>
+
+            <div id="replaceAccountMessage" class="mb-3"></div>
+
+            <button type="submit" class="auth-submit">
+              Replace Account
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Hero -->
+  <header class="solutions-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span>PREVENTION • PROTECTION • PREPAREDNESS</span>
+      <h1>Building Safer Communities Together</h1>
+      <p>Discover practical ways to reduce flood risks, protect homes and create more resilient communities.</p>
+      <a href="#regional-solutions" class="btn primary-btn">Explore Solutions</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Why Solutions Matter -->
+    <section class="container intro-section">
+      <div class="section-label">SOLUTIONS FOR FLOOD RISK REDUCTION</div>
+
+      <h2>Stronger communities begin with <span>smarter solutions.</span></h2>
+
+      <p class="section-description">
+        Floods cannot always be prevented, but their impacts can be reduced. The right combination of prevention,
+        infrastructure and preparedness can help protect people, homes and the environment.
+      </p>
+
+      <div class="row g-3 mt-4">
+        <div class="col-lg-5">
+          <div class="why-card">
+            <div class="why-heading">
+              <i class="bi bi-lightbulb"></i>
+              <h3>Why Solutions Matter</h3>
+            </div>
+
+            <p>Flooding can damage homes, crops, roads and access to clean water. Effective flood solutions help
+              communities reduce these risks and recover more safely.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="statistics-card">
+            <div class="stat-item">
+              <i class="bi bi-people-fill"></i>
+              <h3 data-count-to="2378957" data-count-format="millions">2.4M</h3>
+              <p>People exposed to flooding in Myanmar.</p>
+            </div>
+
+            <div class="stat-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <h3 data-count-to="192" data-count-suffix="/330">192/330</h3>
+              <p>Townships with flooding detected.</p>
+            </div>
+
+            <div class="stat-item">
+              <i class="bi bi-tree-fill"></i>
+              <h3 data-count-to="432127" data-count-suffix=" ha">432,127 ha</h3>
+              <p>Of cropland exposed to flooding.</p>
+            </div>
+          </div>
+          <p class="stat-note mb-0">
+            World Bank satellite analysis, 6–26 September 2024. “Exposed” means located in a mapped flood area; it does
+            not mean confirmed damage.
+            <a href="https://documents1.worldbank.org/curated/en/099061125060524995/pdf/P507337-0e233021-6a0c-45ba-a171-8641c52ae0f2.pdf"
+              target="_blank" rel="noopener noreferrer">Read the analysis</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- REGIONAL FLOOD REDUCTION STRATEGIES -->
+
+    <section class="regional-strategies" id="regional-solutions">
+      <div class="container">
+
+        <!-- Section Introduction -->
+        <div class="regional-intro">
+          <span class="regional-eyebrow">A REGION-BY-REGION APPROACH</span>
+          <h2>One Country, <span>Different Flood Solutions.</span></h2>
+          <p>
+            Flood risks vary across Myanmar because of differences in
+            geography, rainfall, river systems and land use. A solution
+            that works for an urban area may not be suitable for a coastal
+            community or a mountainous river basin.
+          </p>
+          <p>
+            The following strategies identify practical ways to reduce
+            flood impacts in seven vulnerable regions, combining
+            environmental protection, infrastructure improvements,
+            better planning and community preparedness.
+          </p>
+        </div>
+
+
+
+        <!-- 01 AYeyarwady -->
+        <article class="regional-entry" id="region-ayeyarwady" data-region="ayeyarwady" data-recommendations="nature,drainage,warning,dam">
+
+          <div class="regional-side">
+            <span class="regional-number">01</span>
+            <span class="regional-category">DELTA & COASTAL FLOODING</span>
+            <h3>Ayeyarwady <span>Delta</span></h3>
+            <p class="regional-location">
+              Low-lying land · Branching waterways · Coastal exposure
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Mangrove restoration and stronger coastal protection
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                The Ayeyarwady Delta is exposed to several overlapping
+                flood hazards. Heavy monsoon rainfall can increase river
+                discharge, while high tides and cyclone-related storm
+                surges can push water into low-lying coastal communities.
+                Its network of rivers and creeks also makes drainage and
+                water management challenging.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Restore mangrove forests</strong>
+                  <p>
+                    Replant and protect suitable mangrove areas along
+                    the coastline and tidal waterways. Mangrove roots
+                    help stabilise sediment, reduce erosion and weaken
+                    wave energy before it reaches nearby settlements.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Strengthen river embankments</strong>
+                  <p>
+                    Inspect, repair and reinforce existing embankments
+                    in vulnerable locations. Properly designed
+                    embankments can reduce river overflow, but they
+                    require regular maintenance and safe drainage outlets.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Improve drainage and water outlets</strong>
+                  <p>
+                    Maintain canals, culverts and drainage channels
+                    so that excess rainwater can flow out more
+                    efficiently, especially when river and tidal
+                    water levels are low enough for discharge.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Expand cyclone preparedness</strong>
+                  <p>
+                    Provide accessible cyclone shelters, evacuation
+                    routes and warning systems. Communities should
+                    know where to move before storm surges and
+                    dangerous flooding occur.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Reduced coastal erosion, better water management
+                and improved protection for exposed communities
+                and agricultural land.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 02 YANGON -->
+        <article class="regional-entry reverse" id="region-yangon" data-region="yangon" data-recommendations="drainage,nature,warning">
+
+          <div class="regional-side">
+            <span class="regional-number">02</span>
+            <span class="regional-category">URBAN & RIVER FLOODING</span>
+            <h3>Yangon <span>Region</span></h3>
+            <p class="regional-location">
+              Dense development · Drainage congestion · High tides
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Modern drainage systems and better urban water management
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                Yangon experiences urban flooding when intense rainfall
+                exceeds the capacity of drainage systems. Blocked drains,
+                increased paved surfaces and development in low-lying
+                areas make it harder for rainwater to soak into the
+                ground or flow away. High tides can also restrict
+                drainage into nearby rivers and waterways.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Upgrade drainage infrastructure</strong>
+                  <p>
+                    Improve undersized drainage channels, culverts
+                    and pumping stations in frequently flooded
+                    neighbourhoods. Design improvements should
+                    consider heavy rainfall and high-tide conditions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Introduce regular drain maintenance</strong>
+                  <p>
+                    Organise routine inspections and remove rubbish,
+                    sediment and other blockages. Better waste collection
+                    also prevents solid waste from entering drainage
+                    channels.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Protect urban wetlands and green spaces</strong>
+                  <p>
+                    Preserve natural wetlands and introduce green spaces
+                    that can temporarily store rainwater. Permeable
+                    surfaces and rain gardens can also reduce the amount
+                    of runoff entering drainage networks.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Improve flood-sensitive urban planning</strong>
+                  <p>
+                    Avoid placing critical infrastructure in frequently
+                    flooded locations. Use local flood maps and
+                    drainage assessments when planning new developments.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Less urban waterlogging, reduced damage to roads
+                and buildings, and improved public health.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 03 BAGO -->
+        <article class="regional-entry" id="region-bago" data-region="bago" data-recommendations="nature,dam,homes">
+
+          <div class="regional-side">
+            <span class="regional-number">03</span>
+            <span class="regional-category">RIVER & FLOODPLAIN FLOODING</span>
+            <h3>Bago & <span>Sittaung Basin</span></h3>
+            <p class="regional-location">
+              River overflow · Agricultural floodplains · Heavy rainfall
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Catchment restoration and improved floodplain management
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                The Bago and Sittaung river systems can affect nearby
+                settlements and agricultural areas when heavy rainfall
+                increases river levels. Water may spread across
+                low-lying floodplains, damaging rice fields, roads
+                and homes. Changes in land cover can also influence
+                the amount and speed of surface runoff.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Increase forest and vegetation cover</strong>
+                  <p>
+                    Restore degraded vegetation in suitable river
+                    catchment areas. Trees and ground cover help
+                    intercept rainfall, improve soil structure and
+                    reduce erosion and surface runoff.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Maintain river channels and embankments</strong>
+                  <p>
+                    Inspect riverbanks and drainage connections,
+                    repair damaged embankments and address sediment
+                    accumulation where assessments show it is
+                    restricting water flow.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Manage floodplains responsibly</strong>
+                  <p>
+                    Protect natural areas that temporarily store
+                    floodwater. Avoid uncontrolled construction in
+                    exposed floodplains and use flood-risk information
+                    when deciding where to build.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Improve agricultural resilience</strong>
+                  <p>
+                    Encourage suitable flood-tolerant crop varieties,
+                    adjust planting schedules where possible and
+                    improve field drainage. Farmers should also
+                    receive timely flood forecasts.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Lower erosion, better management of floodwater
+                and improved protection of agricultural livelihoods.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 04 CHINDWIN -->
+        <article class="regional-entry reverse" id="region-chindwin" data-region="chindwin" data-recommendations="warning,nature,drainage">
+
+          <div class="regional-side">
+            <span class="regional-number">04</span>
+            <span class="regional-category">RIVER FLOODING</span>
+            <h3>Chindwin <span>River Basin</span></h3>
+            <p class="regional-location">
+              Upstream rainfall · Rising river levels · Riverbank settlements
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Upstream monitoring and downstream early warnings
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                Flooding along the Chindwin can occur when prolonged
+                rainfall across its large upstream catchment increases
+                river discharge. Floodwater moves downstream and may
+                affect riverside villages, agricultural land and
+                transportation routes. Communities need sufficient
+                time to prepare for changing river conditions.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Monitor rainfall and river levels upstream</strong>
+                  <p>
+                    Install and maintain rainfall gauges and river
+                    monitoring stations at strategic locations.
+                    Sharing information between upstream and
+                    downstream communities can improve flood
+                    forecasting and response times.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Establish community warning systems</strong>
+                  <p>
+                    Communicate warnings through mobile messages,
+                    radio, local announcements and community
+                    representatives. Alerts should explain the
+                    expected danger and actions residents should take.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Restore upstream vegetation</strong>
+                  <p>
+                    Protect forests and degraded riverbank vegetation
+                    to reduce soil erosion, improve infiltration
+                    and support healthier catchment conditions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Improve riverside settlement planning</strong>
+                  <p>
+                    Use flood hazard maps to identify exposed
+                    settlements and essential facilities. Where
+                    relocation is not possible, raise critical
+                    facilities and prepare safe evacuation routes.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Earlier flood detection, more time for evacuation
+                and reduced damage to riverside communities.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 05 THANLWIN -->
+        <article class="regional-entry" id="region-thanlwin" data-region="thanlwin" data-recommendations="nature,warning,drainage">
+
+          <div class="regional-side">
+            <span class="regional-number">05</span>
+            <span class="regional-category">RIVER & FLASH FLOODING</span>
+            <h3>Thanlwin Basin <span>& Kayin State</span></h3>
+            <p class="regional-location">
+              Mountainous terrain · River overflow · Heavy rainfall
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Catchment protection and rapid flood preparedness
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                The Thanlwin River basin includes mountainous
+                catchments and communities located near river channels.
+                Heavy rainfall can increase runoff from surrounding
+                hills and raise river levels. Low-lying areas,
+                including communities around Hpa-an, may experience
+                flooding when water levels rise.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Protect forests on surrounding hills</strong>
+                  <p>
+                    Prevent unnecessary forest clearing and restore
+                    degraded slopes with suitable vegetation.
+                    Healthy vegetation reduces soil erosion and
+                    helps regulate surface runoff.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Monitor river levels and heavy rainfall</strong>
+                  <p>
+                    Establish monitoring points near rivers and
+                    vulnerable communities. Use clear warning
+                    thresholds to notify residents when water
+                    levels become dangerous.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Improve drainage in low-lying settlements</strong>
+                  <p>
+                    Maintain local drainage channels and identify
+                    locations where rainwater becomes trapped.
+                    Suitable improvements can help remove excess
+                    water from residential areas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Prepare for rapid evacuation</strong>
+                  <p>
+                    Identify higher and safer locations, mark
+                    evacuation routes and conduct community
+                    preparedness activities before the monsoon
+                    season.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Reduced catchment erosion, faster emergency
+                responses and improved safety for river communities.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 06 RAKHINE -->
+        <article class="regional-entry reverse" id="region-rakhine" data-region="rakhine" data-recommendations="nature,warning,dam">
+
+          <div class="regional-side">
+            <span class="regional-number">06</span>
+            <span class="regional-category">COASTAL & CYCLONE FLOODING</span>
+            <h3>Rakhine <span>Coastal Region</span></h3>
+            <p class="regional-location">
+              Cyclones · Storm surges · Coastal exposure
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Coastal ecosystem restoration and cyclone preparedness
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                Rakhine's coastal communities are exposed to flooding
+                associated with cyclones, storm surges and heavy
+                monsoon rainfall. Strong coastal winds and waves
+                can damage homes and infrastructure, while rising
+                water levels can inundate low-lying settlements.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Restore mangroves and coastal vegetation</strong>
+                  <p>
+                    Protect existing mangrove forests and restore
+                    suitable degraded coastal areas. These ecosystems
+                    can reduce wave energy, limit erosion and provide
+                    an additional natural protective buffer.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Improve coastal protection</strong>
+                  <p>
+                    Assess vulnerable coastlines and maintain
+                    suitable protection structures where necessary.
+                    Coastal engineering should consider wave action,
+                    erosion patterns and environmental impacts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Strengthen cyclone shelters</strong>
+                  <p>
+                    Ensure shelters are accessible, structurally
+                    suitable and supplied with essential facilities.
+                    Plan evacuation routes for coastal communities,
+                    including people with limited mobility.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Improve storm-surge warning systems</strong>
+                  <p>
+                    Provide timely cyclone and coastal flood alerts
+                    through reliable communication channels.
+                    Communities should receive clear evacuation
+                    instructions before dangerous conditions arrive.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Better protection against coastal hazards,
+                reduced ecosystem damage and safer evacuation
+                during cyclones.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 07 MON AND TANINTHARYI -->
+        <article class="regional-entry" id="region-mon-tanintharyi" data-region="mon-tanintharyi" data-recommendations="nature,drainage,warning">
+
+          <div class="regional-side">
+            <span class="regional-number">07</span>
+            <span class="regional-category">HEAVY RAINFALL & FLASH FLOODING</span>
+            <h3>Mon & <span>Tanintharyi</span></h3>
+            <p class="regional-location">
+              Mountainous catchments · Heavy monsoon rain · Rapid runoff
+            </p>
+            <div class="regional-mini-line"></div>
+            <span class="regional-priority-label">MAIN PRIORITY</span>
+            <strong class="regional-priority">
+              Forest conservation and flash-flood monitoring
+            </strong>
+          </div>
+
+          <div class="regional-main">
+            <div class="regional-description">
+              <h4>Understanding the challenge</h4>
+              <p>
+                Mon and Tanintharyi experience heavy seasonal rainfall.
+                In areas with steep terrain and small river catchments,
+                water can flow rapidly downhill and cause streams
+                and rivers to rise. Deforestation and changes in
+                land cover may further increase runoff and soil
+                erosion in vulnerable catchments.
+              </p>
+            </div>
+
+            <div class="regional-action-group">
+              <h4>Recommended strategies</h4>
+
+              <div class="regional-action">
+                <span class="action-number">01</span>
+                <div>
+                  <strong>Protect mountain forests and watersheds</strong>
+                  <p>
+                    Reduce unnecessary forest clearing and restore
+                    degraded slopes using appropriate native
+                    vegetation. Protecting watersheds helps maintain
+                    soil stability and reduce erosion.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">02</span>
+                <div>
+                  <strong>Improve local drainage systems</strong>
+                  <p>
+                    Maintain drainage channels, culverts and
+                    stream crossings so that heavy rainfall can
+                    move through communities without creating
+                    unnecessary blockages.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">03</span>
+                <div>
+                  <strong>Monitor rainfall and rapidly rising streams</strong>
+                  <p>
+                    Use rainfall gauges and river-level monitoring
+                    in flood-prone catchments. Establish local
+                    warning procedures for sudden increases in
+                    water levels.
+                  </p>
+                </div>
+              </div>
+
+              <div class="regional-action">
+                <span class="action-number">04</span>
+                <div>
+                  <strong>Prepare community evacuation plans</strong>
+                  <p>
+                    Identify safe routes away from rivers and
+                    streams, establish communication systems
+                    and educate residents about the dangers
+                    of crossing fast-moving floodwater.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="regional-result">
+              <i class="bi bi-arrow-right-circle-fill"></i>
+              <p>
+                <strong>Expected outcome:</strong>
+                Better watershed protection, reduced erosion
+                and improved preparedness for sudden flooding.
+              </p>
+            </div>
+          </div>
+        </article>
+
+
+      </div>
+
+      <div class="regional-finder-prompt">
+        <div>
+          <span>PLAN FOR YOUR AREA</span>
+          <p>Use the regional strategies to find and compare approaches for your location.</p>
+        </div>
+        <a href="#solution-finder" class="btn primary-btn">Find regional solutions <i class="bi bi-arrow-down"></i></a>
+      </div>
+    </section>
+
+
+    <!-- Solution Finder -->
+    <section class="finder-section" id="solution-finder">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">FIND WHAT WORKS FOR YOUR AREA</div>
+          <h2>Find the Right Flood Solution</h2>
+          <p>Select a Myanmar region to see strategies shaped around its flood risks and compare the most relevant approaches.</p>
+        </div>
+
+        <div class="finder-box">
+          <label for="floodRegion">Which region best matches your area?</label>
+
+          <select class="form-select" id="floodRegion">
+            <option value="">Choose a region</option>
+            <option value="ayeyarwady">Ayeyarwady Delta</option>
+            <option value="yangon">Yangon Region</option>
+            <option value="bago">Bago & Sittaung Basin</option>
+            <option value="chindwin">Chindwin River Basin</option>
+            <option value="thanlwin">Thanlwin Basin & Kayin State</option>
+            <option value="rakhine">Rakhine Coastal Region</option>
+            <option value="mon-tanintharyi">Mon & Tanintharyi</option>
+          </select>
+
+          <button class="btn primary-btn mt-3" id="findSolutionBtn" type="button">Show Regional Approach <i
+              class="bi bi-arrow-right"></i></button>
+
+          <div id="finderResults" class="finder-results" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare Solutions -->
+    <section class="container comparison-section" id="compare">
+      <div class="section-heading">
+        <div class="section-label">MAKE AN INFORMED CHOICE</div>
+        <h2>Compare Flood Solutions</h2>
+        <p>Select up to two approaches. Use the regional finder above to preselect the approaches recommended for your area.</p>
+      </div>
+
+      <p class="comparison-region-context" id="comparisonRegionContext" aria-live="polite"></p>
+
+      <div class="compare-options">
+        <label>
+          <input type="checkbox" class="compare-check" value="nature" />
+          Nature-Based Solutions
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="drainage" />
+          Drainage & Infrastructure
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="homes" />
+          Flood-Resilient Homes
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="warning" />
+          Early Warning & Preparedness
+        </label>
+
+        <label>
+          <input type="checkbox" class="compare-check" value="dam" />
+          Dam Safety & Flood Control
+        </label>
+      </div>
+
+      <p class="compare-status" id="compareStatus" aria-live="polite">Select two solutions to compare.</p>
+
+      <div class="table-responsive">
+        <table class="table comparison-table">
+          <thead>
+            <tr>
+              <th>Comparison</th>
+              <th id="compareHeading1">Solution 1</th>
+              <th id="compareHeading2">Solution 2</th>
+            </tr>
+          </thead>
+
+          <tbody id="comparisonBody">
+            <tr>
+              <td>Key benefit</td>
+              <td colspan="2">Select two solutions above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="stat-note">This comparison is general guidance. The suitability and cost of a solution depend on local
+        conditions and professional assessment.</p>
+    </section>
+
+    <!-- FAQs -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">LEARN MORE</div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Some common questions about flood prevention and solutions.</p>
+        </div>
+
+        <div class="accordion" id="solutionsFAQ">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">Can
+                flooding be completely prevented?</button>
+            </h3>
+
+            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                Flooding cannot always be prevented, especially during extreme weather. However, good planning, suitable
+                infrastructure, early warnings and community preparedness can reduce its
+                impacts.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqTwo">Which flood solution is the most effective?</button>
+            </h3>
+
+            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                There is no single solution for every location. The best approach depends on the type of flooding, local
+                geography, available resources and the needs of the community.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqThree">How can communities help reduce flood risks?</button>
+            </h3>
+
+            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                Communities can keep drainage systems clear, protect natural areas, prepare emergency plans, follow
+                official warnings and support vulnerable neighbours.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqFour">Why are early warning systems important?</button>
+            </h3>
+
+            <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">Early warnings give people time to prepare, protect important belongings and
+                move to safer locations when authorities advise evacuation.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqFive">Are nature-based solutions enough on their own?</button>
+            </h3>
+
+            <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#solutionsFAQ">
+              <div class="accordion-body">
+                Nature-based solutions are valuable, but they may not be enough for every flood risk. They often work
+                best alongside suitable drainage, infrastructure, planning and preparedness.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wavesafety-footer pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="footer-logo d-inline-flex align-items-center gap-2 mb-3">
+            <img src="image/favicon.png" alt="WaveSafety logo"><span>WaveSafety</span>
+          </a>
+          <p class="footer-text pe-lg-4">Understanding floods, preparing communities, and protecting lives through
+            reliable information and practical safety guidance.</p>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">Explore</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="flood_risk.html">Flood Risks</a></li>
+            <li><a href="solutions.html" class="active" aria-current="page">Solutions</a></li>
+            <li><a href="preparedness_guide.html">Preparedness</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2 col-md-3">
+          <h5 class="footer-heading">About Us</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="about-us.html">Our Mission</a></li>
+            <li><a href="about-us.html#members">Our Team</a></li>
+            <li><a href="about-us.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <div class="footer-safety-card p-4 rounded-4 h-100">
+            <i class="bi bi-shield-check safety-icon" aria-hidden="true"></i>
+            <h5 class="footer-heading mt-3">Be Ready Before the Flood</h5>
+            <p class="footer-text">Learn to recognise flood warnings and prepare yourself and your family for
+              emergencies.</p>
+            <a href="preparedness_guide.html" class="btn safety-btn">Get Prepared <i class="bi bi-arrow-right ms-2"
+                aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="safety-reminder rounded-3 p-3 mb-4 d-flex align-items-center gap-3">
+        <i class="bi bi-exclamation-triangle-fill reminder-icon" aria-hidden="true"></i>
+        <div>
+          <h6 class="mb-1">Flood Safety Reminder</h6>
+          <p class="mb-0 footer-text">Follow official alerts and never walk or drive through floodwater.</p>
+        </div>
+      </div>
+      <div
+        class="footer-bottom border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <p class="mb-0 footer-text">&copy; 2026 WaveSafety. All rights reserved.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="about-us.html" class="bottom-link">About Us</a>
+          <a href="preparedness_guide.html" class="bottom-link">Safety Guide</a>
+          <a class="footer-reference-btn"
+            href="https://docs.google.com/document/d/18bwm3T41F8sNqlfgRAWOxwYtW_JprI17OoAFXNlXpRc/edit?usp=sharing"
+            target="_blank" rel="noopener noreferrer">References <i class="bi bi-box-arrow-up-right"
+              aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/solutions.js"></script>
+  <script src="js/back_to_top.js"></script>
+</body>
+
+</html>

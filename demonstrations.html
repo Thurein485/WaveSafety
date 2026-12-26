@@ -1,0 +1,915 @@
+​<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveSafety | Demonstration Videos</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/side_bar.css">
+    <link rel="stylesheet" href="css/demonstrations.css">
+    <link rel="stylesheet" href="css/medkit.css">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .page-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+        }
+
+        /* video */
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .video-frame iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .page-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <a href="index.html">
+                    <img src="image/favicon.png" alt="WaveSafety Logo" style="width: 50px; height: 50px;">
+                </a>
+            </div>
+
+            <div class="logo-text">
+                <h3>WaveSafety</h3>
+            </div>
+
+            <button class="close-sidebar" id="close-sidebar" type="button" aria-label="Close navigation">
+                ×
+            </button>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-navigation">
+
+            <p class="sidebar-heading">NAVIGATION</p>
+
+            <a href="lastest_update.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="news-icon"></span>
+                </span>
+                <span>Latest Updates</span>
+            </a>
+
+            <a href="preparations.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="prepare-icon">✓</span>
+                </span>
+                <span>Preparation</span>
+            </a>
+
+            <a href="demonstrations.html" class="sidebar-link active" aria-current="page">
+                <span class="sidebar-icon">
+                    <i class="bi bi-play-circle"></i>
+                </span>
+                <span>Demo Videos</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="quiz-icon">?</span>
+                </span>
+                <span>Quiz</span>
+            </a>
+
+            <a href="challenges.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="challenge-icon">★</span>
+                </span>
+                <span>Challenges</span>
+            </a>
+
+        </nav>
+
+        <!-- Bottom Message -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-message">
+
+                <div class="message-decoration">
+                    ♥
+                </div>
+
+                <h4>Stay Prepared!</h4>
+
+                <p>
+                    Stay informed, take action, and keep yourself and your community safe.
+                </p>
+
+            </div>
+
+            <p class="sidebar-footer">
+                © 2026 WaveSafety
+            </p>
+
+        </div>
+
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="page-content">
+
+        <div class="demo-page">
+
+            <!-- Hero -->
+            <section class="demo-hero">
+
+                <div class="container">
+
+                    <div class="row align-items-center g-4">
+
+                        <div class="col-lg-7">
+
+                            <span class="hero-label">
+                                <i class="bi bi-play-circle-fill"></i>
+                                WAVE SAFETY LEARNING HUB
+                            </span>
+
+                            <h1>
+                                Learn Through <br>
+                                <span>Demonstration.</span>
+                            </h1>
+
+                            <p>
+                                Learn essential flood safety skills through practical demonstrations. Discover how to
+                                prepare emergency supplies, protect yourself from electrical hazards, and provide basic
+                                first aid during emergencies.
+                            </p>
+
+                            <a href="#demonstrations" class="hero-btn">
+                                Explore Demonstrations
+                                <i class="bi bi-arrow-down"></i>
+                            </a>
+
+                        </div>
+
+                        <div class="col-lg-5">
+
+                            <div class="hero-visual">
+
+                                <div class="hero-circle">
+                                    <i class="bi bi-shield-check"></i>
+                                </div>
+
+                                <span>YOUR SAFETY MATTERS</span>
+
+                                <h3>
+                                    Know What to Do.<br>
+                                    Be Ready to Act.
+                                </h3>
+
+                                <p>
+                                    Practical knowledge can help protect
+                                    you and your family.
+                                </p>
+
+                                <div class="hero-decoration">
+                                    <i class="bi bi-water"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Introduction -->
+            <section class="demo-intro">
+
+                <div class="container">
+
+                    <div class="intro-heading">
+
+                        <span class="section-label">PRACTICAL LEARNING</span>
+
+                        <h2>See How It's Done</h2>
+
+                        <p>
+                            Understanding safety procedures is important, but seeing them in action makes them easier to
+                            learn. Explore our four demonstrations and discover practical ways to prepare for flood
+                            emergencies.
+                        </p>
+
+                    </div>
+
+                    <div class="demo-overview">
+
+                        <div class="overview-item">
+                            <i class="bi bi-lightning-charge"></i>
+                            <div>
+                                <strong>Electrical Safety</strong>
+                                <span>Prevent electrical hazards</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="bi bi-backpack"></i>
+                            <div>
+                                <strong>Emergency Supplies</strong>
+                                <span>Prepare essential items</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="bi bi-bandaid"></i>
+                            <div>
+                                <strong>First Aid</strong>
+                                <span>Learn basic injury care</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Demonstration Videos -->
+            <section class="videos-section" id="demonstrations">
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="section-label">WATCH AND LEARN</span>
+                            <h2>Our Demonstration Videos</h2>
+                            <p>
+                                Follow these practical demonstrations to build your flood preparedness knowledge.
+                            </p>
+                        </div>
+
+                        <span class="video-count">
+                            <i class="bi bi-collection-play"></i>
+                            04 Demonstrations
+                        </span>
+
+                    </div>
+
+                    <!-- Video 01 -->
+                    <div class="video-item">
+
+                        <div class="row align-items-center g-4">
+
+                            <div class="col-lg-6">
+
+                                <div class="video-frame">
+
+                                    <iframe src="https://www.youtube.com/embed/xoRVxzs4b9k"
+                                        title="Preparing Essential Emergency Supplies" loading="lazy"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                    </iframe>
+
+                                    <span class="video-number">01</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6">
+
+                                <div class="video-content">
+
+                                    <span class="video-category">
+                                        <i class="bi bi-lightning-charge-fill"></i>
+                                        ELECTRICAL SAFETY
+                                    </span>
+
+                                    <h3>Switching Off Electricity Before a Flood</h3>
+
+                                    <p>
+                                        Floodwater and electricity are a dangerous
+                                        combination. Learn why electrical power
+                                        should be disconnected before flooding
+                                        reaches your home.
+                                    </p>
+
+                                    <div class="learning-points">
+
+                                        <h4>What You'll Learn</h4>
+
+                                        <ul>
+                                            <li>Why electricity becomes dangerous during floods.</li>
+                                            <li>When power should be disconnected.</li>
+                                            <li>How to stay away from electrical hazards.</li>
+                                        </ul>
+
+                                    </div>
+
+                                    <div class="safety-note">
+                                        <i class="bi bi-exclamation-triangle-fill"></i>
+                                        <p>
+                                            Never touch switches or electrical
+                                            equipment while standing in water.
+                                            If flooding has already reached the
+                                            electrical area, stay away and contact
+                                            a qualified professional.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Video 02 -->
+                    <div class="video-item">
+
+                        <div class="row align-items-center g-4">
+
+                            <div class="col-lg-6 order-lg-2">
+
+                                <div class="video-frame">
+
+                                    <iframe src="https://www.youtube.com/embed/dBx1qZqhiLU"
+                                        title="Preparing Essential Emergency Supplies" loading="lazy"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                    </iframe>
+
+                                    <span class="video-number">02</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6 order-lg-1">
+
+                                <div class="video-content">
+
+                                    <span class="video-category">
+                                        <i class="bi bi-backpack-fill"></i>
+                                        EMERGENCY PREPARATION
+                                    </span>
+
+                                    <h3>Preparing Essential Emergency Supplies</h3>
+
+                                    <p>
+                                        Having essential supplies ready can help
+                                        families respond more quickly when a flood
+                                        warning is issued. Watch how to organize
+                                        an emergency bag.
+                                    </p>
+
+                                    <div class="learning-points">
+
+                                        <h4>What You'll Learn</h4>
+
+                                        <ul>
+                                            <li>Which essential items should be packed.</li>
+                                            <li>How to organize food, water and personal necessities.</li>
+                                            <li>How to protect important belongings from water.</li>
+                                        </ul>
+
+                                    </div>
+
+                                    <div class="safety-note">
+                                        <i class="bi bi-lightbulb-fill"></i>
+                                        <p>
+                                            Keep your emergency bag somewhere
+                                            accessible and prepare it before
+                                            flooding occurs.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Video 03 -->
+                    <div class="video-item">
+
+                        <div class="row align-items-center g-4">
+
+                            <div class="col-lg-6">
+
+                                <div class="video-frame">
+                                    <iframe src="https://www.youtube.com/embed/F7vuX9Xbkg8"
+                                        title="What's Inside a First-Aid Kit?" loading="lazy"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                    </iframe>
+
+                                    <span class="video-number">03</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6">
+
+                                <div class="video-content">
+
+                                    <span class="video-category">
+                                        <i class="bi bi-bandaid-fill"></i>
+                                        FIRST AID
+                                    </span>
+
+                                    <h3>What's Inside a First-Aid Kit?</h3>
+
+                                    <p>
+                                        A first-aid kit contains useful supplies
+                                        for responding to minor injuries.
+                                        Discover the basic items every household
+                                        should consider preparing.
+                                    </p>
+
+                                    <div class="learning-points">
+
+                                        <h4>What You'll Learn</h4>
+
+                                        <ul>
+                                            <li>Identify basic first-aid supplies.</li>
+                                            <li>Understand the purpose of bandages and gauze.</li>
+                                            <li>Learn about antiseptic wipes, gloves and medical tape.</li>
+                                        </ul>
+
+                                    </div>
+
+                                    <div class="safety-note">
+                                        <i class="bi bi-heart-pulse-fill"></i>
+                                        <p>
+                                            Regularly check your first-aid kit
+                                            and replace expired or damaged supplies.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Video 04 -->
+                    <div class="video-item">
+
+                        <div class="row align-items-center g-4">
+
+                            <div class="col-lg-6 order-lg-2">
+
+                                <div class="video-frame">
+
+                                    <iframe src="https://www.youtube.com/embed/p6GdGE7IXbo"
+                                        title="How to Treat Common Injuries" loading="lazy"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                    </iframe>
+
+                                    <span class="video-number">04</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6 order-lg-1">
+
+                                <div class="video-content">
+
+                                    <span class="video-category">
+                                        <i class="bi bi-heart-pulse-fill"></i>
+                                        INJURY CARE
+                                    </span>
+
+                                    <h3>How to Treat Common Injuries</h3>
+
+                                    <p>
+                                        Cuts, wounds and other injuries can occur
+                                        during emergencies. Learn basic first-aid
+                                        techniques and understand when professional
+                                        medical assistance is needed.
+                                    </p>
+
+                                    <div class="learning-points">
+
+                                        <h4>What You'll Learn</h4>
+
+                                        <ul>
+                                            <li>How to respond to minor cuts and wounds.</li>
+                                            <li>How to cover wounds with clean dressings.</li>
+                                        </ul>
+
+                                    </div>
+
+                                    <div class="safety-note">
+                                        <i class="bi bi-exclamation-triangle-fill"></i>
+                                        <p>
+                                            Severe bleeding, deep wounds and
+                                            suspected fractures require urgent
+                                            professional medical attention.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- medicine cabinet -->
+            <section class="medicine-section" id="medicine">
+
+                <div class="container">
+
+                    <div class="medicine-heading">
+                        <span class="medicine-label">MEDICAL SUPPLIES</span>
+                        <h2>Medicine & First Aid Inventory</h2>
+                        <p>
+                            Explore the medicines and medical supplies available
+                            in our emergency first aid kit.
+                        </p>
+                    </div>
+
+                    <div class="row justify-content-center">
+
+                        <div class="col-12 col-lg-6">
+
+                            <div class="medicine-cabinet" id="medicine_cabinet">
+
+                                <!-- Click the white latch to flip open the first-aid case. -->
+                                <div class="medkit-stage">
+                                    <div class="medkit-case" aria-label="Red first-aid case">
+                                        <div class="medkit-base">
+                                            <!-- Opening inventory -->
+                                            <div class="cabinet-content" id="medicine_inventory" aria-hidden="true">
+
+                                                <div class="inventory-top">
+                                                    <div>
+                                                        <span>INVENTORY RECORD</span>
+                                                        <h3>Available Medicines</h3>
+                                                    </div>
+
+                                                    <span class="inventory-total">
+                                                        20 ITEMS
+                                                    </span>
+                                                </div>
+
+                                                <!-- Scrollable medicine list -->
+                                                <div class="medicine-scroll">
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">01</span>
+                                                        <div>
+                                                            <h4>Amnacloxa</h4>
+                                                            <p>Used to treat certain bacterial infections.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">02</span>
+                                                        <div>
+                                                            <h4>Cetirizine Tablets</h4>
+                                                            <p>Relieves allergy symptoms, including sneezing, runny nose, itchy eyes
+                                                                and hives.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">03</span>
+                                                        <div>
+                                                            <h4>Metformin Denk 500</h4>
+                                                            <p>Helps manage blood sugar levels in people with type 2 diabetes.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">04</span>
+                                                        <div>
+                                                            <h4>Diclogel (Diclofenac)</h4>
+                                                            <p>Used to relieve muscle and joint pain, sprains and inflammation.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">05</span>
+                                                        <div>
+                                                            <h4>Silverkant</h4>
+                                                            <p>Used to help prevent or treat bacterial infections in certain burns
+                                                                and wounds.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">06</span>
+                                                        <div>
+                                                            <h4>Pai Neo</h4>
+                                                            <p>Used for certain bacterial skin infections, including infected cuts
+                                                                and minor wounds.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">07</span>
+                                                        <div>
+                                                            <h4>Septidine Solution</h4>
+                                                            <p>Used to disinfect skin and help prevent infection in minor wounds.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">08</span>
+                                                        <div>
+                                                            <h4>Amiper-5</h4>
+                                                            <p>Used to treat high blood pressure.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">09</span>
+                                                        <div>
+                                                            <h4>Fungiderm</h4>
+                                                            <p>Used to treat fungal skin infections.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">10</span>
+                                                        <div>
+                                                            <h4>Rhinoplast</h4>
+                                                            <p>Used to support and secure dressings or bandages.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">11</span>
+                                                        <div>
+                                                            <h4>Medicated Cotton</h4>
+                                                            <p>Used for wound care and dressing purposes, depending on its
+                                                                ingredients.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">12</span>
+                                                        <div>
+                                                            <h4>Burplex Tablet</h4>
+                                                            <p>Helps prevent or treat vitamin B deficiencies and supports nerve
+                                                                function and energy metabolism.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">13</span>
+                                                        <div>
+                                                            <h4>Scissors</h4>
+                                                            <p>Used for cutting bandages, gauze and dressing materials.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">14</span>
+                                                        <div>
+                                                            <h4>Cevit Tablet</h4>
+                                                            <p>Vitamin C supplement used to prevent or treat vitamin C deficiency.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">15</span>
+                                                        <div>
+                                                            <h4>Presco</h4>
+                                                            <p>Reportedly contains dextromethorphan, a cough suppressant for dry
+                                                                cough. Verify the ingredient on the packaging.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">16</span>
+                                                        <div>
+                                                            <h4>SKY Spirit</h4>
+                                                            <p>Alcohol-based antiseptic used to clean skin before injections or
+                                                                medical procedures.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">17</span>
+                                                        <div>
+                                                            <h4>Bandages</h4>
+                                                            <p>Used to cover wounds, absorb blood and protect injured areas.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">18</span>
+                                                        <div>
+                                                            <h4>EMPARA Tablet (Paracetamol 500 mg)</h4>
+                                                            <p>Used to relieve mild to moderate pain and reduce fever.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">19</span>
+                                                        <div>
+                                                            <h4>ORS</h4>
+                                                            <p>Oral Rehydration Salts used to replace fluids and electrolytes lost
+                                                                through dehydration.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="medicine-item">
+                                                        <span class="medicine-number">20</span>
+                                                        <div>
+                                                            <h4>Royal-D</h4>
+                                                            <p>Check the product packaging to confirm its ingredients and intended
+                                                                use.</p>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- Inventory footer -->
+                                                <div class="inventory-footer">
+                                                    <i class="bi bi-info-circle"></i>
+                                                    <p>
+                                                        Check medicine labels and expiry dates
+                                                        before use. Follow appropriate medical guidance.
+                                                    </p>
+                                                </div>
+
+                                            </div>
+                                            <div class="medkit-front">
+                                                <span>EMERGENCY</span>
+                                                <strong>FIRST AID</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="medkit-lid" id="medkit_lid" aria-hidden="true">
+                                            <div class="medkit-lid-face">
+                                                <span class="medkit-handle" aria-hidden="true"><i></i></span>
+                                                <span class="medkit-cross"><i class="bi bi-plus-lg"></i></span>
+                                                <span class="medkit-lid-label">FIRST AID</span>
+                                                <span class="medkit-lid-subtitle">EMERGENCY KIT</span>
+                                            </div>
+                                            <div class="medkit-lid-inner">
+                                                <span class="inner-gauze"></span>
+                                                <span class="inner-supplies">STERILE SUPPLIES</span>
+                                            </div>
+                                        </div>
+
+                                        <span class="medkit-hinge" aria-hidden="true"></span>
+
+                                        <button class="medkit-latch" id="cabinet_toggle" type="button"
+                                            aria-expanded="false" aria-controls="medicine_inventory"
+                                            aria-label="Open first-aid kit">
+                                            <span class="latch-indicator"></span>
+                                        </button>
+                                    </div>
+                                    <p class="medkit-instruction" id="medkit_instruction">Press the white latch to open
+                                        the kit</p>
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Final Reminder -->
+            <section class="demo-reminder">
+
+                <div class="container">
+
+                    <div class="reminder-content">
+
+                        <div class="reminder-icon">
+                            <i class="bi bi-shield-fill-check"></i>
+                        </div>
+
+                        <div>
+                            <span>BE READY. STAY SAFE.</span>
+
+                            <h2>Preparation Can Make a Difference.</h2>
+
+                            <p>
+                                Watch, learn and practise these essential
+                                safety skills before a flood occurs.
+                                Stay informed and always follow official
+                                emergency instructions.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/side_bar.js"></script>
+    <script src="js/medkit.js"></script>
+
+</body>
+
+</html>

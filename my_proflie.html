@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveSafety | My Profile</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/my_profile.css">
+
+</head>
+
+<body>
+
+    <!-- Main profile page -->
+    <div class="profile-page">
+
+        <div class="container">
+
+            
+            <!-- Breadcrumb -->
+            <div class="profile-breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>My Profile</span>
+            </div>
+
+
+            <!-- Page heading -->
+            <section class="profile-heading">
+
+                <div>
+                    <span class="profile-label">
+                        <i class="bi bi-person-circle"></i>
+                        YOUR ACCOUNT
+                    </span>
+
+                    <h1>My Profile</h1>
+
+                    <p>
+                        Manage your personal information and account details.
+                    </p>
+                </div>
+
+                <div class="profile-heading-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+            </section>
+
+
+            <!-- Profile content -->
+            <section class="profile-layout">
+
+                <div class="row g-4">
+
+                    <!-- Left profile card -->
+                    <div class="col-lg-4">
+
+                        <div class="profile-card">
+
+                            <div class="profile-card-top">
+                                <div class="profile-avatar" id="profileAvatar">
+                                    U
+                                </div>
+
+                                <span class="verified-label">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Active Account
+                                </span>
+
+                                <h2 id="profileDisplayName">User Name</h2>
+
+                                <p id="profileDisplayEmail">—</p>
+                            </div>
+
+                            <div class="profile-card-details">
+
+                                <div class="profile-detail">
+                                    <span class="detail-icon">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+
+                                    <div>
+                                        <small>Account Type</small>
+                                        <strong>WaveSafety Member</strong>
+                                    </div>
+                                </div>
+
+                                <div class="profile-detail">
+                                    <span class="detail-icon">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+
+                                    <div>
+                                        <small>Email Address</small>
+                                        <strong id="profileCardEmail">—</strong>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="profile-card-bottom">
+                                <i class="bi bi-shield-check"></i>
+                                <p>
+                                    Stay informed and prepared with WaveSafety.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Profile navigation -->
+                        <div class="profile-menu">
+
+                            <h4>Account Settings</h4>
+
+                            <a href="#personal-information" class="profile-menu-link active">
+                                <i class="bi bi-person"></i>
+                                Personal Information
+                                <i class="bi bi-chevron-right ms-auto"></i>
+                            </a>
+
+                            <a href="#account-information" class="profile-menu-link">
+                                <i class="bi bi-shield-lock"></i>
+                                Account Information
+                                <i class="bi bi-chevron-right ms-auto"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Right profile information -->
+                    <div class="col-lg-8">
+
+                        <!-- Personal information -->
+                        <div class="profile-section" id="personal-information">
+
+                            <div class="profile-section-heading">
+
+                                <div>
+                                    <span class="section-label">YOUR DETAILS</span>
+                                    <h3>Personal Information</h3>
+                                    <p>Update your name and email address.</p>
+                                </div>
+
+                                <div class="section-heading-icon">
+                                    <i class="bi bi-person-lines-fill"></i>
+                                </div>
+
+                            </div>
+
+
+                            <form id="profileForm">
+
+                                <div class="row g-3">
+
+                                    <div class="col-12">
+
+                                        <label for="profileName" class="form-label">
+                                            Full Name
+                                        </label>
+
+                                        <div class="profile-input">
+                                            <i class="bi bi-person"></i>
+
+                                            <input type="text" id="profileName"
+                                                class="form-control"
+                                                placeholder="Enter your full name"
+                                                required>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-12">
+
+                                        <label for="profileEmail" class="form-label">
+                                            Email Address
+                                        </label>
+
+                                        <div class="profile-input">
+                                            <i class="bi bi-envelope"></i>
+
+                                            <input type="email" id="profileEmail"
+                                                class="form-control"
+                                                placeholder="Enter your email address"
+                                                disabled>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div id="profileMessage" class="profile-message"></div>
+
+
+                                <div class="profile-form-actions">
+
+                                    <button type="reset" class="cancel-btn" id="cancelChanges">
+                                        Cancel
+                                    </button>
+
+                                    <button type="submit" class="save-btn">
+                                        <i class="bi bi-check-lg"></i>
+                                        Save Changes
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- Account information -->
+                        <div class="profile-section account-information" id="account-information">
+
+                            <div class="profile-section-heading">
+
+                                <div>
+                                    <span class="section-label">ACCOUNT OVERVIEW</span>
+                                    <h3>Account Information</h3>
+                                    <p>View your current account details.</p>
+                                </div>
+
+                                <div class="section-heading-icon">
+                                    <i class="bi bi-shield-lock"></i>
+                                </div>
+
+                            </div>
+
+
+                            <div class="account-info-row">
+
+                                <div class="account-info-icon">
+                                    <i class="bi bi-person-check"></i>
+                                </div>
+
+                                <div class="account-info-text">
+                                    <small>Account Status</small>
+                                    <strong>Active</strong>
+                                </div>
+
+                                <span class="status-badge">Active</span>
+
+                            </div>
+
+
+                            <div class="account-info-row">
+
+                                <div class="account-info-icon">
+                                    <i class="bi bi-envelope-check"></i>
+                                </div>
+
+                                <div class="account-info-text">
+                                    <small>Registered Email</small>
+                                    <strong id="accountInfoEmail">—</strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="account-info-row">
+
+                                <div class="account-info-icon">
+                                    <i class="bi bi-database"></i>
+                                </div>
+
+                                <div class="account-info-text">
+                                    <small>Account Storage</small>
+                                    <strong>Saved on this device</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="account-notice">
+                                <i class="bi bi-info-circle-fill"></i>
+                                <p>
+                                    Your profile information is stored in this browser.
+                                    Clearing your browser's local storage may remove
+                                    your saved account information.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Safety portal shortcut -->
+                        <div class="profile-portal">
+
+                            <div class="portal-icon">
+                                <i class="bi bi-shield-fill-check"></i>
+                            </div>
+
+                            <div class="portal-text">
+                                <h3>Continue Your Safety Journey</h3>
+
+                                <p>
+                                    Explore flood updates, preparedness guides,
+                                    demonstrations and safety activities.
+                                </p>
+
+                                <a href="../lastest_update.html">
+                                    Visit Safety Portal
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Profile JavaScript -->
+    <script src="../js/my_profile.js"></script>
+
+</body>
+</html>

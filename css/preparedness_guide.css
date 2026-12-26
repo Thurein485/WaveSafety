@@ -1,0 +1,604 @@
+/* hero */
+.hero {
+    position: relative;
+    padding: 30px 7% 22px;
+    color: #24301b;
+    overflow: hidden;
+}
+
+.hero-inner {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* top section */
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #476b20;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.hero-label i {
+    font-size: 15px;
+}
+
+.hero-brand {
+    color: #89927d;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* main heading */
+.hero-main {
+    text-align: center;
+    padding: 34px 0 29px;
+}
+
+.hero-overline {
+    margin-bottom: 12px;
+    color: #84916e;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+}
+
+.hero h1 {
+    margin: 0;
+    color: #2a4700;
+    font-size: clamp(43px, 5.5vw, 68px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -2.5px;
+}
+
+.hero h1 span {
+    color: #789b35;
+    position: relative;
+}
+
+.hero-description {
+    max-width: 530px;
+    margin: 15px auto 20px;
+    color: #737b67;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* buttons */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-radius: 7px;
+    background: #2a4700;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.hero-primary:hover {
+    background: #e99b32;
+    color: #263d13;
+    transform: translateY(-2px);
+}
+
+.hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid #a6b28f;
+    border-radius: 7px;
+    color: #365a08;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.hero-secondary:hover {
+    background: #e7eddc;
+    color: #2a4700;
+}
+
+/* information strip */
+.hero-info {
+    display: grid;
+    grid-template-columns: .75fr 1px 1.65fr;
+    align-items: center;
+    gap: 22px;
+    padding: 17px 23px;
+    background: #2a4700;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.hero-clock {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.info-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.12);
+    border-radius: 10px;
+    color: #f6d65b;
+    font-size: 18px;
+}
+
+.info-label {
+    color: #c7d5b8;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero-clock h3 {
+    margin: 2px 0;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-clock p {
+    margin: 0;
+    color: #c7d5b8;
+    font-size: 10px;
+}
+
+.info-divider {
+    width: 1px;
+    height: 55px;
+    background: rgba(255,255,255,.2);
+}
+
+/* safety tip */
+.hero-tip {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.tip-icon {
+    background: rgba(246,214,91,.15);
+}
+
+.tip-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.tip-text span {
+    color: #f6d65b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.tip-text h3 {
+    margin: 3px 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.tip-text p {
+    margin: 0;
+    color: #d5dfca;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+#next-tip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    background: transparent;
+    color: #f6d65b;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#next-tip:hover {
+    background: #f6d65b;
+    color: #2a4700;
+}
+
+/* bottom message */
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+    color: #7b856d;
+    font-size: 10px;
+}
+
+.hero-bottom i {
+    margin-right: 5px;
+    color: #6b9234;
+}
+
+.hero-bottom-right {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* responsive */
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 25px 5% 18px;
+    }
+
+    .hero-main {
+        padding: 35px 0 25px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 17px;
+    }
+
+    .info-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .hero-bottom-right {
+        display: none;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .hero-brand {
+        font-size: 8px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .hero-clock h3 {
+        font-size: 22px;
+    }
+
+    .hero-tip {
+        gap: 9px;
+    }
+
+    .hero-bottom {
+        font-size: 9px;
+    }
+
+}
+
+
+
+/* preparedness nav */
+
+.prep-tabs-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf0;
+    box-shadow: 0 5px 20px rgba(27, 52, 65, 0.06);
+}
+
+.prep-tabs-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    margin: 0;
+    list-style: none;
+    border-radius: 0;
+}
+
+.prep-tabs-nav .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 27px;
+    border-radius: 8px;
+    background: transparent;
+    color: #536d7b;
+    font-size: 14px;
+    font-weight: 750;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.prep-tabs-nav .nav-link i {
+    font-size: 17px;
+}
+
+.prep-tabs-nav .nav-link:hover {
+    background: #fff3e7;
+    color: #a9580c;
+}
+
+.prep-tabs-nav .nav-link.active {
+    background: #f4a43b;
+    color: white;
+    box-shadow: 0 5px 15px rgba(237, 135, 60, 0.2);
+}
+
+
+/* Responsive cards & font scaling */
+
+.action-grid {
+    gap: clamp(16px, 2.5vw, 28px);
+}
+
+.action-card {
+    padding: clamp(20px, 3vw, 32px);
+    min-height: 100%;
+}
+
+.action-card h3 {
+    font-size: clamp(18px, 2vw, 22px);
+    margin-bottom: 12px;
+}
+
+.action-card p {
+    font-size: clamp(13px, 1.2vw, 15px);
+    line-height: 1.75;
+}
+
+.action-icon {
+    width: clamp(48px, 5vw, 62px);
+    height: clamp(48px, 5vw, 62px);
+    font-size: clamp(22px, 2.5vw, 26px);
+    margin-bottom: 20px;
+}
+
+.action-link, .action-tag {
+    font-size: clamp(13px, 1.2vw, 15px);
+}
+
+.step-card {
+    padding: clamp(22px, 3vw, 32px) clamp(18px, 2.5vw, 26px);
+}
+
+.step-card h3 {
+    font-size: clamp(18px, 2vw, 21px);
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    font-size: clamp(13px, 1.2vw, 14px);
+    line-height: 1.75;
+}
+
+.step-icon {
+    width: clamp(48px, 4.5vw, 58px);
+    height: clamp(48px, 4.5vw, 58px);
+    font-size: clamp(22px, 2.2vw, 25px);
+}
+
+.home-safety-card {
+    padding: clamp(20px, 3vw, 30px);
+}
+
+.home-safety-card h3 {
+    font-size: clamp(18px, 2vw, 21px);
+}
+
+.home-safety-card p, 
+.home-safety-card li {
+    font-size: clamp(13px, 1.2vw, 14px);
+    line-height: 1.75;
+}
+
+.safety-card-icon {
+    width: clamp(48px, 4.5vw, 56px);
+    height: clamp(48px, 4.5vw, 56px);
+    font-size: clamp(20px, 2.2vw, 24px);
+}
+
+.health-card {
+    padding: clamp(20px, 3vw, 30px);
+}
+
+.health-card h3 {
+    font-size: clamp(17px, 1.8vw, 20px);
+}
+
+.health-card p {
+    font-size: clamp(13px, 1.2vw, 14px);
+    line-height: 1.75;
+}
+
+.health-icon {
+    width: clamp(46px, 4.5vw, 54px);
+    height: clamp(46px, 4.5vw, 54px);
+    font-size: clamp(20px, 2.2vw, 23px);
+}
+
+.safety-card {
+    padding: clamp(20px, 3vw, 28px);
+}
+
+.safety-card h3 {
+    font-size: clamp(17px, 1.8vw, 20px);
+}
+
+.safety-card p {
+    font-size: clamp(13px, 1.2vw, 14px);
+    line-height: 1.75;
+}
+
+.extra-safety-card {
+    padding: clamp(20px, 3vw, 30px);
+}
+
+.extra-card-heading h3 {
+    font-size: clamp(17px, 1.8vw, 20px);
+}
+
+.safety-detail-list li {
+    font-size: clamp(13px, 1.2vw, 14px);
+    line-height: 1.75;
+}
+
+.extra-card-icon {
+    width: clamp(48px, 4.5vw, 56px);
+    height: clamp(48px, 4.5vw, 56px);
+    font-size: clamp(20px, 2.2vw, 24px);
+}
+
+.supply-item {
+    min-height: 200px;
+    padding: clamp(16px, 2vw, 22px) clamp(10px, 1.5vw, 14px);
+}
+
+.supply-item h4 {
+    font-size: clamp(13px, 1.2vw, 14px);
+}
+
+.supply-item p {
+    font-size: clamp(11px, 1.1vw, 12px);
+    line-height: 1.6;
+}
+
+.supply-icon {
+    width: clamp(44px, 4vw, 52px);
+    height: clamp(44px, 4vw, 52px);
+    font-size: clamp(20px, 2vw, 24px);
+}
+
+.trapped-step {
+    padding: clamp(18px, 2.5vw, 24px) clamp(14px, 2vw, 18px);
+}
+
+.trapped-step h3 {
+    font-size: clamp(15px, 1.5vw, 17px);
+}
+
+.trapped-step p {
+    font-size: clamp(11px, 1.1vw, 12px);
+    line-height: 1.65;
+}
+
+.trapped-step-icon {
+    width: clamp(46px, 4.5vw, 54px);
+    height: clamp(46px, 4.5vw, 54px);
+    font-size: clamp(20px, 2.2vw, 24px);
+}
+
+
+/* Mobile & Tablet Breakpoint Overrides */
+
+@media (max-width: 991px) {
+    .hero {
+        padding: 75px 0 90px;
+    }
+
+    .hero-text {
+        text-align: center;
+        margin: auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-action-group,
+    .hero-safety-note {
+        justify-content: center;
+    }
+
+    .hero-visual-wrapper {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 65px 0 55px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(34px, 8vw, 48px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-action-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .prep-tabs-nav {
+        gap: 6px;
+        padding: 10px 8px;
+    }
+
+    .prep-tabs-nav .nav-link {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .prep-tabs-nav .nav-link i {
+        font-size: 16px;
+    }
+}
+ 

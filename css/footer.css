@@ -1,0 +1,206 @@
+
+:root {
+    --footer-primary-green: #2a4700;
+    --footer-dark-green: #1d3300;
+    --footer-cream: #f4edcf;
+}
+
+.wavesafety-footer {
+    background: linear-gradient(115deg, #1d3300 0%, #294700 65%, #365a08 100%);
+    color: var(--footer-cream);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Keep the shared footer container consistent when a page has global
+   section-level rules that also target Bootstrap's .container class. */
+.wavesafety-footer > .container {
+    max-width: none;
+}
+
+@media (min-width: 576px) {
+    .wavesafety-footer > .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .wavesafety-footer > .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .wavesafety-footer > .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .wavesafety-footer > .container {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .wavesafety-footer > .container {
+        max-width: 1320px;
+    }
+}
+
+.wavesafety-footer h1,
+.wavesafety-footer h2,
+.wavesafety-footer h3,
+.wavesafety-footer h4,
+.wavesafety-footer h5,
+.wavesafety-footer h6 {
+    font-family: inherit;
+}
+
+.footer-logo {
+    color: var(--footer-cream);
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.footer-logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.footer-logo:hover {
+    color: white;
+}
+
+.footer-text {
+    color: #c6d1bb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-heading {
+    color: var(--footer-cream);
+    font-weight: 700;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a,
+.bottom-link {
+    color: #c6d1bb;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover,
+.bottom-link:hover,
+.footer-links a.active,
+.bottom-link.active {
+    color: var(--footer-cream);
+}
+
+.footer-reference-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--footer-cream);
+    border-radius: 7px;
+    background: var(--footer-cream);
+    color: var(--footer-dark-green);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-bottom .d-flex.flex-wrap.gap-3 {
+    align-items: center;
+}
+
+.bottom-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    line-height: 1.4;
+}
+
+.footer-reference-btn:hover,
+.footer-reference-btn:focus-visible {
+    transform: translateY(-1px);
+    background: var(--footer-primary-green);
+    color: #fff;
+}
+
+.footer-links a.active,
+.bottom-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-social {
+    color: var(--footer-cream);
+    font-size: 19px;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-social:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-safety-card {
+    background: rgba(244, 237, 207, 0.08);
+    border: 1px solid rgba(244, 237, 207, 0.15);
+    transition: background 0.3s ease;
+}
+
+.footer-safety-card:hover {
+    background: rgba(244, 237, 207, 0.12);
+}
+
+.safety-icon {
+    color: var(--footer-cream);
+    font-size: 32px;
+}
+
+.safety-btn {
+    background: var(--footer-cream);
+    color: var(--footer-dark-green);
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.safety-btn:hover {
+    background: var(--footer-primary-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.safety-reminder {
+    background: rgba(244, 237, 207, 0.08);
+    border: 1px solid rgba(244, 237, 207, 0.15);
+}
+
+.reminder-icon {
+    color: var(--footer-cream);
+    font-size: 25px;
+}
+
+.footer-bottom {
+    border-color: rgba(244, 237, 207, 0.2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wavesafety-footer * {
+        transition: none !important;
+    }
+}

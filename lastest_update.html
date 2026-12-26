@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveSafety | Latest Updates</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+
+    <!-- Bootstrap CDN CSS Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <!-- Bootstrap CDN Icon Link -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <!-- AOS CSS Link -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Sidebar & Dashboard Styles -->
+    <link rel="stylesheet" href="css/side_bar.css">
+    <link rel="stylesheet" href="css/lastest_update.css">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .page-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .page-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/back_to_top.css">
+</head>
+
+<body>
+
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <a href="index.html"><img src="image/favicon.png" alt="Logo" style="width: 50px; height: 50px;"></a>
+            </div>
+
+            <div class="logo-text">
+                <h3>WaveSafety</h3>
+            </div>
+
+            <button class="close-sidebar" id="close-sidebar" type="button" aria-label="Close navigation">
+                ×
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-navigation">
+            <p class="sidebar-heading">NAVIGATION</p>
+
+            <a href="lastest_update.html" class="sidebar-link active">
+                <span class="sidebar-icon">
+                    <span class="news-icon"></span>
+                </span>
+                <span>Latest Updates</span>
+            </a>
+
+            <a href="preparations.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="prepare-icon">✓</span>
+                </span>
+                <span>Preparation</span>
+            </a>
+
+            <a href="demonstrations.html" class="sidebar-link" aria-current="page">
+                <span class="sidebar-icon">
+                    <i class="bi bi-play-circle"></i>
+                </span>
+                <span>Demo Videos</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="quiz-icon">?</span>
+                </span>
+                <span>Quiz</span>
+            </a>
+
+            <a href="challenges.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="challenge-icon">★</span>
+                </span>
+                <span>Challenges</span>
+            </a>
+        </nav>
+
+        <!-- Bottom Message -->
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <div class="message-decoration">♥</div>
+                <h4>Stay Prepared!</h4>
+                <p>Stay informed, take action, and keep yourself and your community safe.</p>
+            </div>
+            <p class="sidebar-footer">© 2026 WaveSafety</p>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Page Wrapper -->
+    <div class="page-content">
+
+        <div class="dashboard_header">
+            <div class="container px-4 py-5">
+                <p class="eyebrow">DISASTER PREPAREDNESS DASHBOARD</p>
+
+                <h1>Myanmar Rainfall <span>Watch.</span></h1>
+
+                <p class="header_description">
+                    Monitor rainfall conditions and understand when
+                    heavy-rainfall thresholds are reached.
+                </p>
+
+                <div class="region_picker">
+                    <label for="region">Select your region</label>
+
+                    <select name="region" id="region">
+                        <option value="ayeyarwady">Ayeyarwady</option>
+                        <option value="yangon" selected>Yangon</option>
+                        <option value="rakhine">Rakhine</option>
+                        <option value="tanintharyi">Tanintharyi</option>
+                        <option value="mandalay">Mandalay</option>
+                        <option value="bago">Bago</option>
+                        <option value="sagaing">Sagaing</option>
+                        <option value="kachin">Kachin</option>
+                        <option value="kayah">Kayah</option>
+                        <option value="kayin">Kayin</option>
+                        <option value="chin">Chin</option>
+                        <option value="mon">Mon</option>
+                        <option value="shan">Shan</option>
+                        <option value="magway">Magway</option>
+                        <option value="naypyidaw">Naypyidaw</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="container dashboard_main px-4 py-4">
+
+            <div class="section_heading">
+                <div>
+                    <p class="section_kicker">LIVE WEATHER DATA</p>
+                    <h2>Rainfall Overview</h2>
+                </div>
+
+                <button id="refresh_data" type="button" class="refresh_button">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-6">
+                    <div class="metric_card current_card">
+                        <div class="metric_top">
+                            <span class="metric_icon orange_icon">
+                                <i class="bi bi-cloud-rain-heavy"></i>
+                            </span>
+                            <span class="metric_tag">CURRENT</span>
+                        </div>
+
+                        <p class="metric_label">Current Precipitation</p>
+                        <h3 id="precipitation" class="metric_number">Loading...</h3>
+
+                        <p class="metric_note">
+                            Precipitation reported for the current time step.
+                        </p>
+
+                        <p class="metric_note mt-2">
+                            <i class="bi bi-clock"></i>
+                            Last updated: <span id="updated_time">—</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="metric_card total_card">
+                        <div class="metric_top">
+                            <span class="metric_icon red_icon">
+                                <i class="bi bi-droplet-half"></i>
+                            </span>
+                            <span class="metric_tag">24-HOUR TOTAL</span>
+                        </div>
+
+                        <p class="metric_label">Rainfall Accumulation</p>
+                        <h3 id="rainfall_24h" class="metric_number">--</h3>
+
+                        <p class="metric_note">
+                            Total precipitation over the past 24 hourly values.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert_panel mb-5">
+                <div class="alert_header">
+                    <div>
+                        <p class="section_kicker">THRESHOLD MONITOR</p>
+                        <h2>Heavy-Rainfall Indicator</h2>
+                    </div>
+
+                    <span class="alert_symbol">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </span>
+                </div>
+
+                <div class="alert_body">
+                    <p class="alert_caption">CURRENT INDICATOR STATUS</p>
+
+                    <h3 id="flood_risk_percentage" class="risk_status">
+                        Not available
+                    </h3>
+
+                    <p class="alert_explanation">
+                        This indicator compares past 24-hour rainfall with
+                        the heavy-rainfall threshold for the selected region.
+                        Reaching the threshold does not necessarily mean
+                        flooding will occur.
+                    </p>
+
+                    <div class="threshold_details">
+                        <div>
+                            <span class="detail_label">HEAVY-RAINFALL THRESHOLD</span>
+
+                            <strong id="rainfall_threshold">Not available</strong>
+
+                            <p class="threshold_note">
+                                The 24-hour rainfall level used to identify heavy rainfall
+                                for the selected region.
+                            </p>
+                        </div>
+
+                        <div class="threshold_icon">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                    </div>
+
+                    <div class="meter_heading">
+                        <span>Rainfall compared with threshold</span>
+                        <span id="rainfall_meter_text">Not available</span>
+                    </div>
+
+                    <div id="rainfall_meter" class="rainfall_meter" role="progressbar"
+                        aria-label="Rainfall compared with the heavy-rainfall threshold" aria-valuemin="0"
+                        aria-valuemax="100" aria-valuenow="0">
+
+                        <div id="rainfall_meter_fill" class="rainfall_meter_fill"></div>
+                    </div>
+
+                    <p class="meter_note">
+                        This meter shows rainfall as a percentage of the
+                        threshold, not the probability of flooding.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section_heading">
+                <div>
+                    <p class="section_kicker">BE PREPARED</p>
+                    <h2>What Can You Do?</h2>
+                </div>
+
+                <i class="bi bi-shield-fill-check preparedness_icon"></i>
+            </div>
+
+            <div class="row g-3 mb-5">
+                <div class="col-md-4">
+                    <div class="action_card">
+                        <span class="action_number">01</span>
+                        <h3>Stay Informed</h3>
+                        <p>
+                            Follow official DMH weather updates and local
+                            flood warnings.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="action_card">
+                        <span class="action_number">02</span>
+                        <h3>Prepare Essentials</h3>
+                        <p>
+                            Keep drinking water, a torch, essential medicines,
+                            and important documents ready.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="action_card">
+                        <span class="action_number">03</span>
+                        <h3>Plan Ahead</h3>
+                        <p>
+                            Know safer routes and follow local evacuation
+                            instructions if issued.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Flood Map Section Redesigned -->
+        <div class="flood_map_section">
+
+            <div class="flood_map_heading">
+                <p class="section_kicker">GEOGRAPHIC OVERVIEW</p>
+                <h2>Myanmar Flood Risk Map</h2>
+                <p>
+                    Explore flood risk across Myanmar's states and regions.
+                </p>
+            </div>
+
+            <div class="row flood_map_container justify-content-center align-items-center g-4">
+
+                <!-- Myanmar map -->
+                <div id="myanmar_map" class="col-md-5 text-center"></div>
+
+                <!-- Region information -->
+                <div class="region_information col-md-5">
+
+                    <h3 id="region_name">
+                        Select a Region
+                    </h3>
+
+                    <p id="region_risk">
+                        Click a region on the map to see its information.
+                    </p>
+
+                    <p id="region_rainfall"></p>
+                    <p id="region_rainfall_current"></p>
+
+                </div>
+
+            </div>
+
+            <!-- Map legend -->
+            <div class="map_legend">
+                <div>
+                    <span class="risk_colour low"></span>
+                    Low Risk
+                </div>
+                <div>
+                    <span class="risk_colour moderate"></span>
+                    Moderate Risk
+                </div>
+                <div>
+                    <span class="risk_colour high"></span>
+                    High Risk
+                </div>
+                <div>
+                    <span class="risk_colour very_high"></span>
+                    Very High Risk
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/lastest_update.js"></script>
+    <script src="js/side_bar.js"></script>
+
+    <!-- Bootstrap CDN js Link -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+
+    <!-- Aos js link -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Initiate AOS -->
+    <script>AOS.init();</script>
+
+
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+    <script src="js/back_to_top.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,560 @@
+
+/* GENERAL */
+
+body {
+    background-color: #ffffff;
+    color: #172700;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.dashboard_header {
+    color: #063200;
+    border-bottom: 5px solid #f77f00;
+}
+
+.eyebrow {
+    color: #ffb703;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.dashboard_header h1 {
+    font-size: clamp(2.1rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.dashboard_header h1 span {
+    color: #ffb703;
+}
+
+.header_description {
+    color: #054100;
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 26px;
+}
+
+.region_picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 330px;
+}
+
+.region_picker label {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.region_picker select {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    color: #172700;
+    border: 1px solid #385e00;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.region_picker select:focus {
+    outline: 2px solid #f77f00;
+}
+
+.dashboard_main {
+    max-width: 1120px;
+}
+
+.section_heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.section_heading h2,
+.alert_header h2 {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 850;
+    margin: 0;
+}
+
+.section_kicker {
+    color: #385e00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.refresh_button {
+    flex-shrink: 0;
+    background-color: #f77f00;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: 800;
+    transition: background-color 0.2s ease;
+}
+
+.refresh_button:hover {
+    background-color: #d66800;
+}
+
+.refresh_button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* METRIC CARDS */
+
+.metric_card {
+    height: 100%;
+    min-height: 245px;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(23, 39, 0, 0.1);
+}
+
+.total_card {
+    background-color: #2a4700;
+    color: #ffffff;
+
+}
+
+.metric_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.metric_icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 24px;
+}
+
+.orange_icon {
+    background-color: #ffb703;
+    color: #172700;
+}
+
+.red_icon {
+    background-color: #385e00;
+    color: #ffffff;
+}
+
+.metric_tag {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #385e00;
+}
+
+.total_card .metric_tag {
+    color: #ffffff;
+}
+
+.metric_label {
+    color: #385e00;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.total_card .metric_label {
+    color: #ffffff;
+}
+
+.metric_number {
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+    margin: 0 0 12px;
+}
+
+.metric_note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #385e00;
+    margin: 0;
+}
+
+.total_card .metric_note {
+    color: #ffffff;
+}
+
+.current_card {
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-top: 5px solid #f77f00;
+}
+
+
+/* ALERT PANEL */
+
+.alert_panel {
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(23, 39, 0, 0.08);
+}
+
+.alert_panel.below-threshold {
+    background-color: #ffffff;
+    border-color: #385e00;
+    color: #172700;
+}
+
+.alert_panel.threshold-reached {
+    background-color: #ffffff;
+    border-color: #f77f00;
+    color: #172700;
+}
+
+.alert_panel.below-threshold .risk_status {
+    color: #385e00;
+}
+
+.alert_panel.threshold-reached .risk_status {
+    color: #d66800;
+}
+
+.alert_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    background-color: #2a4700;
+    color: #ffffff;
+    padding: 24px 28px;
+    border-bottom: 4px solid #f77f00;
+}
+
+.alert_header .section_kicker {
+    color: #ffb703;
+}
+
+.alert_symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background-color: #385e00;
+    color: #ffb703;
+    font-size: 25px;
+}
+
+.alert_body {
+    padding: 28px;
+}
+
+.alert_caption {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #385e00;
+    margin-bottom: 10px;
+}
+
+.risk_status {
+    display: inline-block;
+    max-width: 100%;
+    color: #d66800;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    margin: 0 0 16px;
+}
+
+.alert_explanation {
+    max-width: 760px;
+    color: #385e00;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.risk_status_note {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 850px;
+    color: inherit;
+    opacity: 0.9;
+}
+
+
+/* THRESHOLD DETAILS */
+
+.threshold_details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 22px 0;
+}
+
+.detail_label {
+    display: block;
+    color: #385e00;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.threshold_details strong {
+    color: #172700;
+    font-size: 1.1rem;
+}
+
+.threshold_icon {
+    color: #f77f00;
+    font-size: 28px;
+}
+
+
+/* RAINFALL METER */
+
+.meter_heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.meter_heading span:last-child {
+    color: #385e00;
+    text-align: right;
+}
+
+.rainfall_meter {
+    width: 100%;
+    height: 14px;
+    background-color: #385e00;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rainfall_meter_fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ffb703, #f77f00, #d66800);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.meter_note {
+    margin: 10px 0 0;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #385e00;
+}
+
+
+/* PREPAREDNESS */
+
+.preparedness_icon {
+    font-size: 30px;
+    color: #385e00;
+}
+
+
+/* ACTION CARDS */
+
+.action_card {
+    height: 100%;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    border-radius: 15px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.action_card:hover {
+    transform: translateY(-3px);
+    border-color: #f77f00;
+}
+
+.action_number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    background-color: #ffb703;
+    color: #172700;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.action_card h3 {
+    font-size: 17px;
+    font-weight: 850;
+    margin-bottom: 10px;
+    color: #2a4700;
+}
+
+.action_card p {
+    color: #385e00;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+
+    .dashboard_header h1 {
+        letter-spacing: -1px;
+    }
+
+    .section_heading {
+        align-items: flex-start;
+    }
+
+    .metric_card {
+        padding: 22px;
+    }
+
+    .alert_header,
+    .alert_body {
+        padding: 22px;
+    }
+
+    .data_footer {
+        padding: 18px;
+    }
+}
+
+
+/* FLOOD MAP */
+
+.flood_map_section {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.flood_map_heading {
+    margin-bottom: 20px;
+}
+
+#myanmar_map {
+    min-width: 180px;
+    max-width: 300px;
+}
+
+#myanmar_map svg {
+    width: 100%;
+    height: auto;
+}
+
+
+/* MAP REGIONS */
+
+#myanmar_map path {
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#myanmar_map path:hover {
+    stroke: #18291f;
+    stroke-width: 2.5;
+}
+
+
+#myanmar_map .low {
+    fill: #476a43;
+}
+
+#myanmar_map .moderate {
+    fill: #ff9638;
+}
+
+#myanmar_map .high {
+    fill: #8f1d2c;
+}
+
+#myanmar_map .very_high {
+    fill: #2b1313;
+}
+
+
+/* INFORMATION PANEL */
+
+.region_information {
+    background-color: #ffffff;
+    border: 1px solid #385e00;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+
+/* LEGEND - KEEP ORIGINAL MAP COLOURS */
+
+.map_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.map_legend div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.risk_colour {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+.risk_colour.low {
+    background-color: #476a43;
+}
+
+.risk_colour.moderate {
+    background-color: #ff9638;
+}
+
+.risk_colour.high {
+    background-color: #8f1d2c;
+}
+
+.risk_colour.very_high {
+    background-color: #18291f;
+}

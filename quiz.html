@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveSafety | Quizzes</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/side_bar.css">
+    <link rel="stylesheet" href="css/quiz.css">
+
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .page-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .page-content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/back_to_top.css">
+</head>
+
+<body>
+
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <a href="index.html"><img src="image/favicon.png" alt="Logo" style="width: 50px; height: 50px;"></a>
+            </div>
+
+            <div class="logo-text">
+                <h3>WaveSafety</h3>
+            </div>
+
+            <button class="close-sidebar" id="close-sidebar" type="button" aria-label="Close navigation">
+                ×
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-navigation">
+            <p class="sidebar-heading">NAVIGATION</p>
+
+            <a href="lastest_update.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="news-icon"></span>
+                </span>
+                <span>Latest Updates</span>
+            </a>
+
+            <a href="preparations.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="prepare-icon">✓</span>
+                </span>
+                <span>Preparation</span>
+            </a>
+
+            <a href="demonstrations.html" class="sidebar-link" aria-current="page">
+                <span class="sidebar-icon">
+                    <i class="bi bi-play-circle"></i>
+                </span>
+                <span>Demo Videos</span>
+            </a>
+
+            <a href="quiz.html" class="sidebar-link active">
+                <span class="sidebar-icon">
+                    <span class="quiz-icon">?</span>
+                </span>
+                <span>Quiz</span>
+            </a>
+
+            <a href="challenges.html" class="sidebar-link">
+                <span class="sidebar-icon">
+                    <span class="challenge-icon">★</span>
+                </span>
+                <span>Challenges</span>
+            </a>
+        </nav>
+
+        <!-- Bottom Message -->
+        <div class="sidebar-bottom">
+            <div class="sidebar-message">
+                <div class="message-decoration">
+                    ♥
+                </div>
+
+                <h4>Stay Prepared!</h4>
+
+                <p>
+                    Stay informed, take action, and keep yourself and your community safe.
+                </p>
+            </div>
+
+            <p class="sidebar-footer">
+                © 2026 WaveSafety
+            </p>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Page Wrapper -->
+    <div class="page-content">
+
+        <!-- Header -->
+        <header class="quiz-header">
+            <div class="header-content">
+                <div>
+                    <span class="small-label">WAVESAFETY LEARNING CENTRE</span>
+                    <h1>Test Your Flood Safety Knowledge</h1>
+                    <p>Learn how to prepare, stay safe, and help others during floods in Myanmar.</p>
+                </div>
+
+                <div class="header-icon">
+                    <i class="bi bi-patch-question-fill"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Points Dashboard -->
+        <section class="points-section">
+            <div class="points-card">
+                <div class="points-icon">
+                    <i class="bi bi-star-fill"></i>
+                </div>
+
+                <div>
+                    <p>Total Points</p>
+                    <h2 id="total-points">0</h2>
+                </div>
+            </div>
+
+            <div class="points-card">
+                <div class="points-icon">
+                    <i class="bi bi-trophy-fill"></i>
+                </div>
+
+                <div>
+                    <p>Quizzes Completed</p>
+                    <h2 id="completed-count">0 / 5</h2>
+                </div>
+            </div>
+
+            <div class="points-card">
+                <div class="points-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <div>
+                    <p>Questions Answered</p>
+                    <h2 id="answered-count">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Points Information -->
+        <section class="points-guide">
+            <div>
+                <i class="bi bi-lightbulb-fill"></i>
+                <div>
+                    <h3>Earn Points as You Learn!</h3>
+                    <p>Answer questions correctly and complete quizzes to collect points.</p>
+                </div>
+            </div>
+
+            <div class="points-rules">
+                <span><strong>+10</strong> Correct answer</span>
+                <span><strong>+20</strong> Quiz completion</span>
+                <span><strong>+10</strong> Perfect score bonus</span>
+            </div>
+        </section>
+
+        <!-- Quiz Categories -->
+        <main class="quiz-container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-label">CHOOSE YOUR CHALLENGE</span>
+                    <h2>Flood Safety Quizzes</h2>
+                    <p>Choose a topic and see how much you know about flood safety.</p>
+                </div>
+            </div>
+
+            <div class="quiz-grid" id="quiz-list">
+
+                <div class="quiz-card">
+                    <div class="quiz-card-icon green">
+                        <i class="bi bi-house-check-fill"></i>
+                    </div>
+                    <span class="quiz-level">PREPARATION</span>
+                    <h3>Before a Flood</h3>
+                    <p>Learn how to prepare your home, emergency supplies, and evacuation plan.</p>
+                    <div class="quiz-card-bottom">
+                        <span><i class="bi bi-question-circle"></i> 5 Questions</span>
+                        <span><i class="bi bi-star-fill"></i> 80 Points</span>
+                    </div>
+                    <button class="start-quiz-btn" data-quiz="before">
+                        Start Quiz <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-card-icon orange">
+                        <i class="bi bi-water"></i>
+                    </div>
+                    <span class="quiz-level">EMERGENCY</span>
+                    <h3>During a Flood</h3>
+                    <p>Discover how to stay safe when floodwater begins to rise.</p>
+                    <div class="quiz-card-bottom">
+                        <span><i class="bi bi-question-circle"></i> 5 Questions</span>
+                        <span><i class="bi bi-star-fill"></i> 80 Points</span>
+                    </div>
+                    <button class="start-quiz-btn" data-quiz="during">
+                        Start Quiz <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-card-icon blue">
+                        <i class="bi bi-house-check"></i>
+                    </div>
+                    <span class="quiz-level">RECOVERY</span>
+                    <h3>After a Flood</h3>
+                    <p>Find out how to return home, clean up, and avoid hidden dangers.</p>
+                    <div class="quiz-card-bottom">
+                        <span><i class="bi bi-question-circle"></i> 5 Questions</span>
+                        <span><i class="bi bi-star-fill"></i> 80 Points</span>
+                    </div>
+                    <button class="start-quiz-btn" data-quiz="after">
+                        Start Quiz <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-card-icon purple">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <span class="quiz-level">COMMUNITY</span>
+                    <h3>Helping Others</h3>
+                    <p>Learn how to support neighbours and vulnerable people safely.</p>
+                    <div class="quiz-card-bottom">
+                        <span><i class="bi bi-question-circle"></i> 5 Questions</span>
+                        <span><i class="bi bi-star-fill"></i> 80 Points</span>
+                    </div>
+                    <button class="start-quiz-btn" data-quiz="help">
+                        Start Quiz <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-card-icon red">
+                        <i class="bi bi-shield-fill-check"></i>
+                    </div>
+                    <span class="quiz-level">REAL-LIFE SCENARIOS</span>
+                    <h3>Flood Safety Situations</h3>
+                    <p>Put your knowledge to the test with realistic flood emergency situations.</p>
+                    <div class="quiz-card-bottom">
+                        <span><i class="bi bi-question-circle"></i> 5 Questions</span>
+                        <span><i class="bi bi-star-fill"></i> 80 Points</span>
+                    </div>
+                    <button class="start-quiz-btn" data-quiz="situations">
+                        Start Quiz <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Quiz Area -->
+            <section class="quiz-area" id="quiz-area" hidden>
+                <div class="quiz-top">
+                    <button class="back-btn" id="back-btn">
+                        <i class="bi bi-arrow-left"></i> Back to Quizzes
+                    </button>
+
+                    <span class="quiz-topic" id="quiz-topic">BEFORE A FLOOD</span>
+                </div>
+
+                <div class="quiz-question-card">
+                    <div class="question-information">
+                        <span id="question-number">QUESTION 1 OF 5</span>
+                        <span id="question-score">0 / 50 Points</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+
+                    <h2 id="question-text">Question goes here</h2>
+
+                    <div class="answer-options" id="answer-options"></div>
+
+                    <div class="answer-feedback" id="answer-feedback" hidden></div>
+
+                    <button class="next-btn" id="next-btn" disabled>
+                        Check Answer
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="result-area" id="result-area" hidden>
+                <div class="result-icon">
+                    <i class="bi bi-trophy-fill"></i>
+                </div>
+
+                <span class="small-label">QUIZ COMPLETED</span>
+                <h2 id="result-title">Well Done!</h2>
+                <p id="result-message">You have completed the quiz.</p>
+
+                <div class="result-score">
+                    <div>
+                        <span>Your Score</span>
+                        <h3 id="final-score">0 / 5</h3>
+                    </div>
+
+                    <div>
+                        <span>Points Earned</span>
+                        <h3 id="earned-points">+0</h3>
+                    </div>
+                </div>
+
+                <p class="result-note" id="result-note"></p>
+
+                <button class="start-quiz-btn result-button" id="retry-btn">
+                    Try Again
+                </button>
+
+                <button class="back-btn result-back" id="result-back-btn">
+                    Back to All Quizzes
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/side_bar.js"></script>
+    <script src="js/quiz.js"></script>
+
+
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+    <script src="js/back_to_top.js"></script>
+</body>
+
+</html>
